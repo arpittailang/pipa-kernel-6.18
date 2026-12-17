@@ -101,3 +101,23 @@ investigated, evidenced and fixed.
   the flashed kernel's vermagic `...-Elaina-4k` and would block vendor modules from loading.
 - FIX: staging python keeps the modules.dep relative path when copying; all build steps export
   LOCALVERSION= so setlocalversion does not append "+".
+
+## P618-010 (CI Image booted: display VERIFIED 1800x2880, KGSL VERIFIED clean)
+
+- CI run for d3625baf8 succeeded (ci-output 7ba5cca, release `...Elaina-4k` without the dirty +).
+  112/114 SHA256SUMS verified; pipa.config and modules.load differ only by CRLF checkout
+  (LF-normalized hashes match).
+- Flashed boot_b = pipa618 boot.img (menguizzz ramdisk + DSP firmware cpio) with the CI Image
+  (kernel inside byte-identical to ci-out/Image). Boots in ~35 s to boot_completed=1.
+- DISPLAY (VERIFIED): /dev/dri/card0 is now msm_drm (simpledrm disabled), SurfaceFlinger
+  activeMode=1800x2880 @120 Hz (was the 1024x768 dummy), screencap 1800x2880 with real content
+  (avg R38 G37 B43 after wake).
+- KGSL (VERIFIED): dmesg has 0 "CP | Protected mode error", 0 "GPU hang detected", 0 "gpu fault"
+  (was 32/32/46-class on the earlier 6.18 boot).
+- ADSP still fails: `adsp.mdt failed with error -2`. Root cause of the ramdisk embed not
+  working: after Android pivot_root there is no /lib at all (probe: ls /lib -> No such file),
+  so initramfs firmware is gone before remoteproc starts. Next fix: point
+  firmware_class.path at /vendor/firmware_mnt/image (already holds adsp/cdsp/slpi) via the
+  boot cmdline, or place the firmware in the vendor image.
+- Still open: boot-time DSI reads return ENODATA (panel status/maker), touch probe retries until
+  the panel re-enables (~154 s).
