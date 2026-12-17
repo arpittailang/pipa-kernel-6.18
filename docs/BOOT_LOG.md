@@ -1,0 +1,42 @@
+# pipa 6.18 BOOT_LOG
+
+Chronological record of the 6.18 bring-up on the Xiaomi Pad 6 (pipa, SM8250),
+continuing arpittailang/pipa-kernel-6.18 = fork of
+mengguizzz/pipa-mainline-ack6.18 (branch android17-6.18-lts).
+Device serial fdf27f27, slot B. No rollbacks on this goal: every failure is
+investigated, evidenced and fixed.
+
+## P618-001 (first 6.18 boot: menguizzz boot.img)
+
+- boot.img (SHA-256 9F8090C178B0ABA20617939927BF4BE4623D9F7019BE8614E16A967CBB643F10)
+  flashed to boot_b: header v3, gzip kernel 23,340,476 B -> Image 73,525,760 B,
+  "Linux version 6.18.68-android16-6-g3a452cfdd7ca-Elaina-4k #38 SMP PREEMPT".
+- RESULT: boots to Android, sys.boot_completed=1, adb works.
+- DISPLAY: black. Evidence: screencap 1024x768 all-black; SurfaceFlinger
+  activeMode=1024x768 dummy; /dev/dri only card1; DRM connector card1-DSI-1
+  connected [1800x2880].
+
+## P618-002 (display root cause: simpledrm owns card0)
+
+- dmesg: `[0.314] [drm] Initialized simpledrm 1.0.0 for 9c000000.framebuffer on minor 0`
+  then `[0.830] [drm] Initialized msm_drm 1.13.0 for ae01000.display-controller on minor 1`.
+- msm_drm registers fine and its fb is 1800x2880 (`pipa-fb: surface=1800x2880`),
+  panel prepare/enable succeed (PPS, DSC, `panel enable end ret=0`, 120 Hz scan sync).
+- drm_hwcomposer (the vendor composer) opens card0 = simpledrm -> dummy
+  1024x768@60 display; msm_drm on card1 is never used.
+- FIX: disable the simple-framebuffer node in sm8250-xiaomi-pipa.dts and
+  CONFIG_DRM_SIMPLEDRM in pipa_defconfig (the 6.12 project applied the same
+  config fix for the same reason). Needs a CI build + boot to verify.
+
+## P618-003 (touch/panel DSI read failures at boot)
+
+- dmesg at boot: `msm_dsi_host_cmd_rx:Invalid response cmd buf=00 00 00 00`,
+  `pipa-panel-status: after-display-on power=0x00 ret=-61`, `could not read
+  lockdown info`, then `drm_panel.c: panel_prepared failed: -11`.
+- The -11 is the TOUCH FOLLOWER (nt36xxx panel_prepared -> -EAGAIN because the
+  display-maker read failed), not the panel itself: at t=154 s the same reads
+  succeed (`power=0x9e signal=0x80`) and the panel fully enables. Open item:
+  why DSI reads return ENODATA early after boot.
+- Also found: MIUI's abnormal-killer treats a composer/SF exit as a stability
+  event ("MIUI reboot for Abnormal Killer Exit Process
+  vendor.qti.hardware.display.composer") - do not pkill display HALs.

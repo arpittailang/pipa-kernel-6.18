@@ -163,6 +163,8 @@
 
 		framebuffer: framebuffer@9c000000 {
 			compatible = "simple-framebuffer";
+			/* msm_drm must own card0: simpledrm here pushes HWC's card to card1 */
+			status = "disabled";
 			reg = <0x0 0x9c000000 0x0 0x2300000>;
 			width = <1800>;
 			height = <2880>;

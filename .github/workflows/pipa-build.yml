@@ -1,0 +1,127 @@
+name: pipa-build
+
+# Builds the pipa 6.18 kernel (Image, DTBs, modules) with the config that
+# matches the running kernel's version string, and publishes the results to
+# the ci-output branch so they can be fetched without artifact auth:
+#   git fetch origin ci-output
+#   ci-out/Image, ci-out/modules/ (with modules.load), ci-out/*.dtb,
+#   ci-out/pipa.config, ci-out/SHA256SUMS, and ci-out/build.log on failure.
+
+on:
+  push:
+    branches: [android17-6.18-lts]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Toolchain (clang/lld 20.1.8, pahole, rust)
+        run: |
+          set -euo pipefail
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor --yes -o /usr/share/keyrings/llvm.gpg
+          echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/noble/ llvm-toolchain-noble-20 main" | sudo tee /etc/apt/sources.list.d/llvm.list
+          sudo apt-get update
+          sudo apt-get install -y clang-20 lld-20 llvm-20 libclang-20-dev bc bison flex libssl-dev libelf-dev lz4 zstd cpio libdw-dev dwarves e2fsprogs kmod ccache
+          echo /usr/lib/llvm-20/bin >> "$GITHUB_PATH"
+          clang --version | head -1
+          rustup toolchain install 1.83.0 --profile minimal
+          rustup default 1.83.0
+          rustup component add rust-src
+          rustc --version
+          cargo install --locked bindgen-cli --version 0.69.4
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-pipa-618-${{ github.sha }}
+          restore-keys: ccache-pipa-618-
+
+      - name: Build kernel (Image, dtbs, modules)
+        run: |
+          set -o pipefail
+          export CCACHE_DIR="$HOME/.cache/ccache" CCACHE_MAXSIZE=3G
+          ccache -z
+          make LLVM=1 CC="ccache clang" ARCH=arm64 pipa_defconfig
+          make LLVM=1 CC="ccache clang" ARCH=arm64 -j"$(nproc)" Image dtbs 2>&1 | tee build.log
+          make LLVM=1 CC="ccache clang" ARCH=arm64 -j"$(nproc)" modules 2>&1 | tee -a build.log
+          ccache -s
+
+      - name: Stage modules in dependency order
+        run: |
+          set -euo pipefail
+          REL=$(make -s LLVM=1 ARCH=arm64 kernelrelease)
+          echo "REL=$REL" >> "$GITHUB_ENV"
+          STAGE="$PWD/stage-ci"
+          rm -rf "$STAGE" ci-modules
+          mkdir -p "$STAGE" ci-modules
+          make LLVM=1 ARCH=arm64 INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 modules_install
+          depmod -b "$STAGE" "$REL"
+          MODDIR="$STAGE/lib/modules/$REL"
+          python3 - "$MODDIR" <<'PY'
+          import os, shutil, sys
+          moddir = sys.argv[1]
+          dep = {}
+          for line in open(os.path.join(moddir, 'modules.dep')):
+              lhs, rhs = line.strip().split(':', 1)
+              dep[os.path.basename(lhs)] = [os.path.basename(x) for x in rhs.split() if x]
+          order, seen = [], set()
+          def visit(n):
+              if n in seen:
+                  return
+              seen.add(n)
+              for x in dep.get(n, []):
+                  visit(x)
+              order.append(n)
+          for n in sorted(dep):
+              visit(n)
+          for n in order:
+              shutil.copy(os.path.join(moddir, n), os.path.join('ci-modules', n))
+          with open('ci-modules/modules.load', 'w') as f:
+              f.write('\n'.join(n[:-3] for n in order) + '\n')
+          print('staged modules:', len(order))
+          PY
+          ls ci-modules | head -20
+
+      - name: Publish Image, DTBs and modules to ci-output
+        run: |
+          set -euo pipefail
+          git config user.email ci@ci
+          git config user.name ci
+          git fetch origin ci-output
+          git checkout -B ci-output FETCH_HEAD
+          rm -rf ci-out
+          mkdir -p ci-out/modules
+          cp arch/arm64/boot/Image ci-out/Image
+          cp .config ci-out/pipa.config
+          cp arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa*.dtb ci-out/ || true
+          cp ci-modules/* ci-out/modules/
+          (cd ci-out && sha256sum Image pipa.config modules/* *.dtb 2>/dev/null > SHA256SUMS || sha256sum Image pipa.config modules/* > SHA256SUMS)
+          git add -f ci-out
+          git commit -qm "pipa 6.18 ci output for ${GITHUB_SHA} ($REL)"
+          git push -f origin ci-output
+
+      - name: Publish build failure log to ci-output
+        if: failure()
+        run: |
+          git config user.email ci@ci
+          git config user.name ci
+          git fetch origin ci-output
+          git checkout -B ci-output FETCH_HEAD
+          mkdir -p ci-out
+          tail -c 300000 build.log > ci-out/build.log || true
+          git add -f ci-out/build.log
+          git commit -qm "build failure log for ${GITHUB_SHA}"
+          git push -f origin ci-output
