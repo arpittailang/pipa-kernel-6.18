@@ -142,3 +142,16 @@ investigated, evidenced and fixed.
 - PERMANENT FIX for DSP firmware: vendor image edit (copy adsp/cdsp/slpi into /vendor/firmware
   with firmware_file label, rebuild erofs, flash vendor_b) - not yet done; the runtime overlay
   works for this session only.
+
+## P618-012 (venus up on 6.18; vendor modules are 6.12-era; ADSP overlay)
+
+- /vendor/lib/modules are 6.12 modules: vermagic `6.12.119-android16-6-g3a452cfdd7ca-ab2026120101-4k`
+  (proof: grep -a vermagic venus-core.ko). They can never load on 6.18 (insmod: Exec format error).
+- CI 6.18 modules (vermagic `6.18.68-...-Elaina-4k SMP preempt mod_unload modversions aarch64`)
+  load fine via insmod: venus_core, venus_dec, venus_enc, videocc_sm8250 -> /dev/video0 and
+  /dev/video1 exist (venus decoder/encoder). camera.ko is not part of this tree's module set
+  (external repo on 6.12); camera provider still SIGABRTs (userspace sensor layer).
+- ADSP runtime overlay (P618-011) is active this session; audioserver runs but spams
+  `Could not find android.hardware.audio.core.IModule/default in the VINTF manifest`.
+- Permanent fixes queued: DSP firmware into the vendor image, 6.18 modules into
+  /vendor/lib/modules (vendor image edit), then reboot-persistent verification.
