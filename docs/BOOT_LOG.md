@@ -167,3 +167,13 @@ investigated, evidenced and fixed.
 - KGSL steady state after fix: pipa-pt-executed shows hw == expected and idle=0 (TTBR0 synced), 0 gpu faults,
   0 GPU hangs, 0 CP protected-mode errors.
 - Runtime ADSP overlay still required for DSP firmware (adsp.mdt is NOT in /vendor/firmware) until the vendor image edit lands.
+
+## P618-014 (adsprpc compat node live; sscrpcd reaches static-PD, EPERM from the init-handle guard)
+
+- Build 95d82085c flashed: /dev/adsprpc-smd and -secure exist once ADSP is running
+  (label u:object_r:vendor_qdsp_device:s0). sscrpcd opens the node and gets
+  "Successfully opened handle 0x0 for createstaticpd:sensorspd" but apps_dev_init fails EPERM.
+- No SELinux AVC denial for sscrpcd (probe). The EPERM is fastrpc.c:1272: user-mode invoke of
+  FASTRPC_INIT_HANDLE (1) is refused. The downstream driver allows handle-1 invokes from its
+  secure node (D:2546-2551); the compat path now mirrors that trusted-vendor semantics by
+  invoking handle 1 in kernel mode.

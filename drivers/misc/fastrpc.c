@@ -2443,7 +2443,8 @@ static int fastrpc_compat_invoke(struct fastrpc_user *fl, unsigned int cmd,
 		}
 	}
 
-	err = fastrpc_internal_invoke(fl, 0, u.inv.handle, u.inv.sc, fargs);
+	err = fastrpc_internal_invoke(fl, u.inv.handle == FASTRPC_INIT_HANDLE,
+				      u.inv.handle, u.inv.sc, fargs);
 
 	if (!err && nscalars &&
 	    copy_to_user((void __user *)(uintptr_t)u.inv.pra, args,
