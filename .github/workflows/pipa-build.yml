@@ -37,9 +37,9 @@ jobs:
           clang --version | head -1
           rustup toolchain install 1.83.0 --profile minimal
           rustup default 1.83.0
-          rustup component add rust-src
+          rustup component add rust-src rustfmt
           rustc --version
-          cargo install --locked bindgen-cli --version 0.69.4
+          cargo install --locked bindgen-cli --version 0.72.0
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
 
       - name: ccache

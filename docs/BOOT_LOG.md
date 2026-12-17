@@ -40,3 +40,8 @@ investigated, evidenced and fixed.
 - Also found: MIUI's abnormal-killer treats a composer/SF exit as a stability
   event ("MIUI reboot for Abnormal Killer Exit Process
   vendor.qti.hardware.display.composer") - do not pkill display HALs.
+
+## P618-004 (CI run 1 failed: bindgen too old)
+
+- build.log (ci-output c110675): `error: unexpected argument '--with-attribute-custom-enum' found` at rust/Makefile:377 -> bindgen-cli 0.69.4 lacks the flag (added in bindgen 0.71.0 per upstream changelog).
+- FIX: workflow installs bindgen-cli 0.72.0 and rustfmt for 1.83.0.
