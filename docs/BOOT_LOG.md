@@ -81,3 +81,13 @@ investigated, evidenced and fixed.
 - tools/pipa/mk-fw-cpio.py generates a chained newc cpio with lib/firmware/ entries (validated:
   54 entries, trailer ok) to append to the boot ramdisk at the next flash - the kernel unpacks
   concatenated initramfs archives, so adsp.mdt etc. become visible to remoteproc.
+
+## P618-008 (CI run failed at BTF generation)
+
+- build.log (ci-output c852350 for b9c237c): `Reached the limit of per-CPU variables: 4096` then
+  `FAILED: load BTF from .tmp_vmlinux1.BTF.1: No such file or directory` / `Failed to generate BTF
+  for vmlinux` - Ubuntu 24.04 pahole (dwarves 1.25) cannot encode this kernel's BTF. The tree does
+  not pin a pahole minimum.
+- FIX: CONFIG_DEBUG_INFO_BTF and DEBUG_INFO_BTF_MODULES disabled for bring-up (reversible; BTF is
+  only needed for BPF CO-RE tooling, not for boot or vendor modules). Re-enable once a newer
+  dwarves/pahole is available on the runner.
