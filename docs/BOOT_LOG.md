@@ -155,3 +155,15 @@ investigated, evidenced and fixed.
   `Could not find android.hardware.audio.core.IModule/default in the VINTF manifest`.
 - Permanent fixes queued: DSP firmware into the vendor image, 6.18 modules into
   /vendor/lib/modules (vendor image edit), then reboot-persistent verification.
+
+## P618-013 (composer/text-jerking VALIDATED; GPU firmware path corrected)
+
+- Evidence trail: SF was aborting with `no suitable EGLConfig found` (SkiaGLRenderEngine::chooseEglConfig) while KGSL retried every 5 s:
+  `loading /vendor/firmware_mnt/image/a650_sqe.fw failed with error -13` / `request_firmware(a650_sqe.fw) failed: -2`.
+  The firmware path experiments (P618-011) had overridden firmware_class.path away from /vendor/firmware, which already
+  carries a650_sqe.fw; without SQE firmware the GPU init never completes, EGL exposes no configs, SF aborts -> flicker/scrambling.
+- FIX: reflashed boot_b with the plain CI boot image (no cmdline override). Clean boot VERIFIED:
+  boot_completed=1, surfaceflinger started once (no crash-loop; crash buffer empty for it), activeMode=1800x2880.
+- KGSL steady state after fix: pipa-pt-executed shows hw == expected and idle=0 (TTBR0 synced), 0 gpu faults,
+  0 GPU hangs, 0 CP protected-mode errors.
+- Runtime ADSP overlay still required for DSP firmware (adsp.mdt is NOT in /vendor/firmware) until the vendor image edit lands.
