@@ -937,6 +937,23 @@ static irqreturn_t nvt_ts_work_func(int irq, void *data)
 		goto XFER_ERROR;
 	}
 
+	/*
+	 * Layout bring-up aid: dump the first reports whose status byte
+	 * changes so the real NT36532 report layout can be matched against
+	 * the POINT_DATA_LEN assumptions. Bounded, then silent.
+	 */
+	{
+		static u8 dbg_last;
+		static int dbg_count;
+
+		if (point_data[1] != dbg_last && dbg_count < 24) {
+			dbg_last = point_data[1];
+			dbg_count++;
+			print_hex_dump(KERN_ERR, "NVT-raw: ", DUMP_PREFIX_NONE,
+				       16, 1, point_data, POINT_DATA_LEN + 1, false);
+		}
+	}
+
 	/* ESD protect by FW handshake */
 	if (nvt_fw_recovery(point_data)) {
 #if NVT_TOUCH_ESD_PROTECT
