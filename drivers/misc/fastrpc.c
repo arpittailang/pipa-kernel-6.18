@@ -2351,7 +2351,7 @@ static int fastrpc_compat_invoke(struct fastrpc_user *fl, unsigned int cmd,
 				 unsigned long arg)
 {
 	struct fastrpc_invoke_args *fargs = NULL;
-	struct adsp_remote_arg *args = NULL;
+	union adsp_remote_arg *args = NULL;
 	union {
 		struct adsp_ioctl_invoke inv;
 		struct adsp_ioctl_invoke_fd inv_fd;
