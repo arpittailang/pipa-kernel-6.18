@@ -543,7 +543,7 @@ u32 a6xx_preemption_pre_ibsubmit(struct adreno_device *adreno_dev,
 	cmds += adreno_prepare_preib_preempt_scratch(adreno_dev, drawctxt, cmds);
 
 	/* Add a KMD post amble to clear the perf counters during preemption */
-	if (!adreno_dev->perfcounter)
+	if (!adreno_dev->perfcounter && !a6xx_perfctr_sram_init_blocked(adreno_dev))
 		cmds += adreno_prepare_preib_postamble_scratch(adreno_dev, cmds);
 
 done:

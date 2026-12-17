@@ -434,6 +434,16 @@ void a6xx_reset_preempt_records(struct adreno_device *adreno_dev);
  */
 bool a6xx_irq_pending(struct adreno_device *adreno_dev);
 
+/**
+ * a6xx_perfctr_sram_init_blocked - Check if the CP may write RBBM_PERFCTR_SRAM_INIT_CMD
+ * @adreno_dev: Handle to the adreno device
+ *
+ * Return true if the target's protect table blocks CP writes to
+ * A6XX_RBBM_PERFCTR_SRAM_INIT_CMD. A blocked write can never complete, so the
+ * perf-counter SRAM clear-and-wait sequence must not be submitted.
+ */
+bool a6xx_perfctr_sram_init_blocked(struct adreno_device *adreno_dev);
+
 #ifdef CONFIG_QCOM_KGSL_CORESIGHT
 void a6xx_coresight_init(struct adreno_device *device);
 #else

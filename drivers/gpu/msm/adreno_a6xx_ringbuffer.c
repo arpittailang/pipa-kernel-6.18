@@ -85,8 +85,14 @@ static int a6xx_rb_context_switch(struct adreno_device *adreno_dev,
 
 	if (adreno_drawctxt_get_pagetable(rb->drawctxt_active) != pagetable) {
 
-		/* Clear performance counters during context switches */
-		if (!adreno_dev->perfcounter) {
+		/*
+		 * Clear performance counters during context switches. Skip the
+		 * clear-and-wait when the protect table blocks CP writes to the
+		 * init register: the write can never complete and the status
+		 * wait would never be satisfied.
+		 */
+		if (!adreno_dev->perfcounter &&
+		    !a6xx_perfctr_sram_init_blocked(adreno_dev)) {
 			cmds[count++] = cp_type4_packet(A6XX_RBBM_PERFCTR_SRAM_INIT_CMD, 1);
 			cmds[count++] = 0x1;
 		}
@@ -95,7 +101,8 @@ static int a6xx_rb_context_switch(struct adreno_device *adreno_dev,
 			pagetable, &cmds[count]);
 
 		/* Wait for performance counter clear to finish */
-		if (!adreno_dev->perfcounter) {
+		if (!adreno_dev->perfcounter &&
+		    !a6xx_perfctr_sram_init_blocked(adreno_dev)) {
 			cmds[count++] = cp_type7_packet(CP_WAIT_REG_MEM, 6);
 			cmds[count++] = 0x3;
 			cmds[count++] = A6XX_RBBM_PERFCTR_SRAM_INIT_STATUS;

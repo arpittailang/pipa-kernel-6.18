@@ -271,6 +271,35 @@ static void a6xx_protect_init(struct adreno_device *adreno_dev)
 	}
 }
 
+/*
+ * a6xx_protect_range_covers() - Check if a protect span covers a register
+ * @regs: protect table of the target
+ * @reg: register dword offset
+ *
+ * Protect spans block CP writes to covered registers (struct
+ * adreno_protected_regs documents noaccess=0 as "can be read but not
+ * written"), so a covered register can never be written by the CP.
+ */
+static bool a6xx_protect_range_covers(const struct adreno_protected_regs *regs,
+		u32 reg)
+{
+	int i;
+
+	for (i = 0; regs[i].reg; i++) {
+		if (reg >= regs[i].start && reg <= regs[i].end)
+			return true;
+	}
+	return false;
+}
+
+bool a6xx_perfctr_sram_init_blocked(struct adreno_device *adreno_dev)
+{
+	const struct adreno_a6xx_core *a6xx_core = to_a6xx_core(adreno_dev);
+
+	return a6xx_protect_range_covers(a6xx_core->protected_regs,
+			A6XX_RBBM_PERFCTR_SRAM_INIT_CMD);
+}
+
 static inline unsigned int
 __get_rbbm_clock_cntl_on(struct adreno_device *adreno_dev)
 {
