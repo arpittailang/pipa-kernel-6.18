@@ -121,3 +121,24 @@ investigated, evidenced and fixed.
   boot cmdline, or place the firmware in the vendor image.
 - Still open: boot-time DSI reads return ENODATA (panel status/maker), touch probe retries until
   the panel re-enables (~154 s).
+
+## P618-011 (ADSP booted; firmware must live in /vendor/firmware; sensors blocked on adsprpc ABI)
+
+- Boot cmdline experiment: appending firmware_class.path=/vendor/firmware_mnt/image to boot.img
+  works (last cmdline entry wins, verified in /sys/module/firmware_class/parameters/path), but the
+  adsp request happens at t=0.72 s (kernel auto-boot) before any filesystem mount, and a later
+  manual echo start > /sys/class/remoteproc/remoteproc2/state still fails:
+  `loading /vendor/firmware_mnt/image/adsp.mdt failed with error -13` - the vfat files
+  (r--r----- system:system) are not readable by the firmware loader context.
+- /data/local/tmp/dspfw as fw path: also -13 (shell_data_file label).
+- Overlay test (runtime, reversible): overlayfs on /vendor/firmware with upperdir in /data,
+  files chmod 644 + chcon firmware_file -> echo start > state => `Booting fw image adsp.mdt,
+  size 8220`, `remote processor adsp is now up`, state=running. PROVEN: firmware in
+  /vendor/firmware with firmware_file label is the working configuration.
+- Sensor stack still blocked: sscrpcd cannot open the downstream adsprpc device node
+  (`open_device_node failed ... No such file or directory`, then `sscrpcd daemon will restart
+  after 25ms`). /dev has fastrpc-adsp (mainline) only. Same downstream-ABI blocker as 6.12
+  (ATT156-158): needs the downstream adsprpc driver port or a shim.
+- PERMANENT FIX for DSP firmware: vendor image edit (copy adsp/cdsp/slpi into /vendor/firmware
+  with firmware_file label, rebuild erofs, flash vendor_b) - not yet done; the runtime overlay
+  works for this session only.
