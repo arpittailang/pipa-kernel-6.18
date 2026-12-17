@@ -44,4 +44,14 @@ investigated, evidenced and fixed.
 ## P618-004 (CI run 1 failed: bindgen too old)
 
 - build.log (ci-output c110675): `error: unexpected argument '--with-attribute-custom-enum' found` at rust/Makefile:377 -> bindgen-cli 0.69.4 lacks the flag (added in bindgen 0.71.0 per upstream changelog).
+- FIX: workflow installs bindgen-cli 0.72.0 and rustfmt for 1.83.0. Verified fixed: run 2 reached BINDGEN successfully.
+
+## P618-005 (CI run 2 failed: EXTRA_FIRMWARE_DIR outside the tree)
+
+- build.log (ci-output d1c823c): `make[6]: *** No rule to make target '../firmware-pipa/novatek/nt36532_csot.bin', needed by 'drivers/base/firmware_loader/builtin/novatek/nt36532_csot.bin.gen.o'` - the defconfig embeds novatek touch + ath11k + regulatory firmware from a directory outside the repo, absent on CI runners.
+- FIX: vendored the 7 files into `firmware-pipa/` in the repo and set `CONFIG_EXTRA_FIRMWARE_DIR="firmware-pipa"`.
+
+## P618-004 (CI run 1 failed: bindgen too old)
+
+- build.log (ci-output c110675): `error: unexpected argument '--with-attribute-custom-enum' found` at rust/Makefile:377 -> bindgen-cli 0.69.4 lacks the flag (added in bindgen 0.71.0 per upstream changelog).
 - FIX: workflow installs bindgen-cli 0.72.0 and rustfmt for 1.83.0.
