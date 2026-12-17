@@ -71,3 +71,13 @@ investigated, evidenced and fixed.
   timed out`. /vendor/firmware does not carry adsp.mdt. This blocks sensors,
   Dolby/audio effects. Next fix: carry the firmware in the boot ramdisk
   (/lib/firmware) like the 6.12 project did, or place it in the vendor image.
+
+## P618-007 (DSP firmware secured for the ramdisk)
+
+- Root probe read /vendor/firmware_mnt/image (vfat sde30, shell-denied): adsp.b00-b18+mdt (19.1 MB),
+  cdsp.b00-b11+mdt (5.5 MB), slpi.b00-b20+mdt (7 MB). Copied to /data/local/tmp/dspfw via the probe,
+  tared (15,268,379 B, SHA-256 d7b8a8d9665aaffb205457f63be7365d2296f2567dcea70ae9d5a6fc6771df25),
+  pulled and extracted to firmware-pipa/dsp/ on the PC.
+- tools/pipa/mk-fw-cpio.py generates a chained newc cpio with lib/firmware/ entries (validated:
+  54 entries, trailer ok) to append to the boot ramdisk at the next flash - the kernel unpacks
+  concatenated initramfs archives, so adsp.mdt etc. become visible to remoteproc.
