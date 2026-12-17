@@ -266,3 +266,28 @@ investigated, evidenced and fixed.
   (cctx->remote_heap_addr) and returns -ENOMEM without it (observed for audiopd every second).
 - Conclusion: sensors needs (1) a create_static path that maps the vendor-provided ION memory,
   and (2) an explanation of the PD attach rejection; both are separate kernel changes.
+
+## P618-018 (DSP firmware made persistent in the vendor image; verified after reboot)
+
+- Hypothesis (CONFIRMED): ADSP could only start because /vendor/firmware was a runtime
+  overlayfs (upperdir /data/fw_up) with no on-device script recreating it; putting the firmware
+  into the vendor image makes ADSP start without any overlay.
+- Change (vendor_b content, not in this git tree): extracted the flashed vendor_b fresh
+  (fsck.erofs --extract, 2270 entries), removed the 6.12-only modules that cannot load on 6.18
+  (camera.ko 37.4 MB, venus-core/dec/enc.ko, videocc-sm8250.ko - all vermagic 6.12.119), copied
+  adsp.* (20 files, 20031436 B, SHA-256 verified equal to /vendor/firmware_mnt/image) into
+  /firmware, and rebuilt with mkfs.erofs --all-root --mount-point=/vendor
+  --file-contexts=<merged_fc> -z lz4hc,level=9.
+- Artifact: vendor_p618.img 613928960 B, SHA-256
+  CE7B54830E57666A4A1435BAE3AADF8C71908B5B2BF68F06DB939D3A48316DF7, flashed to vendor_b via
+  fastbootd (OKAY). Rebooted: boot_completed=1.
+- Verified after reboot: /vendor/firmware/adsp.mdt exists in the vendor erofs with label
+  vendor_firmware_file and no overlay is mounted; a650_sqe.fw is still present; after
+  `echo start > /sys/class/remoteproc/remoteproc2/state` adsp reaches running with the firmware
+  from /vendor/firmware (no /data overlay). fastbootd resized vendor_b to the image size
+  (613928960 B); rollback to v6 (621293568 B) requires fastbootd to grow it again (group has free
+  space).
+- Not fixed: ADSP still does not start at boot - remoteproc auto-boots at 0.62 s before /vendor is
+  mounted, so adsp.mdt is still ENOENT at that point; a late userspace start trigger is needed
+  (e.g. pipa-boot-bake.sh writing remoteproc2/state, since /sys/kernel/boot_adsp does not exist on
+  this kernel). Also unchanged: sscrpcd attach pd=2 still returns EPERM.
