@@ -249,3 +249,20 @@ investigated, evidenced and fixed.
   it is gone after a reboot.
 - Open: DSP error 0x8000041a is undecoded; the attach requirements (sensor PD authentication /
   PDR-service-locator, remote heap for static PDs) are not established.
+
+## P618-017 (investigation: SLPI vs ADSP for the sensors PD) - no write
+
+- SLPI remoteproc0 starts from the same firmware overlay (`echo start` -> running, mainline
+  /dev/fastrpc-sdsp appears). But the vendor stack still targets ADSP domain 0: with
+  /dev/adsprpc-smd temporarily hidden and /dev/sdsprpc-smd present (symlink, restored), the
+  restarted sscrpcd still logs "default domain:0" and attaches pd=2. The domain is chosen by the
+  vendor daemon, not by node presence (VERIFIED).
+- Firmware strings: "sensor_pd" appears only in slpi firmware blobs (slpi.b15); adsp blobs carry
+  "msm/adsp" and "audio_pd" but no "sensor_pd" string. PD names are supplied by userspace, so this
+  does not by itself prove which DSP hosts the sensor PD (UNKNOWN).
+- attach to pd=0 (attachguestos) returns 0x8000041a (undecoded DSP error); attach pd=2 returns
+  -1 EPERM. Downstream create_static for audio/sensors passes the PD memory from an ION fd
+  (adsprpc.c:2682-2775), while the compat layer's create_static requires a DT remote heap
+  (cctx->remote_heap_addr) and returns -ENOMEM without it (observed for audiopd every second).
+- Conclusion: sensors needs (1) a create_static path that maps the vendor-provided ION memory,
+  and (2) an explanation of the PD attach rejection; both are separate kernel changes.
