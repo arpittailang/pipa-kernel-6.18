@@ -55,3 +55,19 @@ investigated, evidenced and fixed.
 
 - build.log (ci-output c110675): `error: unexpected argument '--with-attribute-custom-enum' found` at rust/Makefile:377 -> bindgen-cli 0.69.4 lacks the flag (added in bindgen 0.71.0 per upstream changelog).
 - FIX: workflow installs bindgen-cli 0.72.0 and rustfmt for 1.83.0.
+
+## P618-006 (KGSL CP hang on 6.18 + fastboot drop explained)
+
+- dmesg (this boot): `kgsl kgsl-3d0: CP | Protected mode error | WRITE | addr=50e | status=60050e`,
+  `MISC: GPU hang detected`, `ndroid.systemui: gpu fault ctx 5 ctx_type GL ts 4160 status 00800005`,
+  `adreno-a6xx-gmu: Suspended GMU` - the same CP-protect 0x50e defect fixed on 6.12
+  (patch 0004). FIX: ported the same predicate to 555a3a8b8 (a6xx_perfctr_sram_init_blocked,
+  guards in adreno_a6xx_ringbuffer.c and adreno_a6xx_preempt.c).
+- The earlier fastboot drop was NOT a spontaneous kernel crash: pstore console
+  (ps_618_prev) shows the framework's abnormal-killer reboot after the composer
+  pkill, and cmdline sets reboot=panic_warm -> bootloader target.
+- ADSP does not come up on 6.18: `remoteproc2: Direct firmware load for adsp.mdt
+  failed with error -2` (same for cdsp, slpi) then `wait for /sys/kernel/boot_adsp/boot
+  timed out`. /vendor/firmware does not carry adsp.mdt. This blocks sensors,
+  Dolby/audio effects. Next fix: carry the firmware in the boot ramdisk
+  (/lib/firmware) like the 6.12 project did, or place it in the vendor image.
