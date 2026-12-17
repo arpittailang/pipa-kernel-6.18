@@ -91,3 +91,13 @@ investigated, evidenced and fixed.
 - FIX: CONFIG_DEBUG_INFO_BTF and DEBUG_INFO_BTF_MODULES disabled for bring-up (reversible; BTF is
   only needed for BPF CO-RE tooling, not for boot or vendor modules). Re-enable once a newer
   dwarves/pahole is available on the runner.
+
+## P618-009 (CI: modules staging failed; release string had a dirty "+")
+
+- Run 50126030795 (3014d82f2): steps 1-5 succeeded (Image, dtbs and all modules built). Step 6 failed:
+  `FileNotFoundError: .../6.18.68-...-Elaina-4k+/6lowpan.ko` - the staging python flattened modules to
+  basenames while modules.dep paths have subdirectories (same class of bug as 6.12 ATT171).
+- Also observed: the release gained a "+" suffix (setlocalversion dirty marker), which would not match
+  the flashed kernel's vermagic `...-Elaina-4k` and would block vendor modules from loading.
+- FIX: staging python keeps the modules.dep relative path when copying; all build steps export
+  LOCALVERSION= so setlocalversion does not append "+".

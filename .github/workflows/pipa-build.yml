@@ -29,6 +29,7 @@ jobs:
       - name: Toolchain (clang/lld 20.1.8, pahole, rust)
         run: |
           set -euo pipefail
+          export LOCALVERSION=
           curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor --yes -o /usr/share/keyrings/llvm.gpg
           echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/noble/ llvm-toolchain-noble-20 main" | sudo tee /etc/apt/sources.list.d/llvm.list
           sudo apt-get update
@@ -52,6 +53,7 @@ jobs:
       - name: Build kernel (Image, dtbs, modules)
         run: |
           set -o pipefail
+          export LOCALVERSION=
           export CCACHE_DIR="$HOME/.cache/ccache" CCACHE_MAXSIZE=3G
           ccache -z
           make LLVM=1 CC="ccache clang" ARCH=arm64 pipa_defconfig
@@ -62,6 +64,7 @@ jobs:
       - name: Stage modules in dependency order
         run: |
           set -euo pipefail
+          export LOCALVERSION=
           REL=$(make -s LLVM=1 ARCH=arm64 kernelrelease)
           echo "REL=$REL" >> "$GITHUB_ENV"
           STAGE="$PWD/stage-ci"
@@ -73,9 +76,10 @@ jobs:
           python3 - "$MODDIR" <<'PY'
           import os, shutil, sys
           moddir = sys.argv[1]
-          dep = {}
+          dep, path = {}, {}
           for line in open(os.path.join(moddir, 'modules.dep')):
               lhs, rhs = line.strip().split(':', 1)
+              path[os.path.basename(lhs)] = lhs
               dep[os.path.basename(lhs)] = [os.path.basename(x) for x in rhs.split() if x]
           order, seen = [], set()
           def visit(n):
@@ -88,7 +92,7 @@ jobs:
           for n in sorted(dep):
               visit(n)
           for n in order:
-              shutil.copy(os.path.join(moddir, n), os.path.join('ci-modules', n))
+              shutil.copy(os.path.join(moddir, path[n]), os.path.join('ci-modules', n))
           with open('ci-modules/modules.load', 'w') as f:
               f.write('\n'.join(n[:-3] for n in order) + '\n')
           print('staged modules:', len(order))
@@ -98,6 +102,7 @@ jobs:
       - name: Publish Image, DTBs and modules to ci-output
         run: |
           set -euo pipefail
+          export LOCALVERSION=
           git config user.email ci@ci
           git config user.name ci
           git fetch origin ci-output
