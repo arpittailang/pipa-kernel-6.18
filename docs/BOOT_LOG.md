@@ -223,3 +223,29 @@ investigated, evidenced and fixed.
   compat layer.
 - Raw evidence: capture/p0-20261218 on the PC (dmesg, logcat, bugreport, boot_b/vendor_boot_b
   dumps, config, pstore, STATE.md). No partition was written and no data wipe was performed.
+
+## P618-016 (attach-payload experiment FAIL; 6.18 venus modules load)
+
+- Hypothesis (LIKELY): the DSP rejects the PROCESS_GROUP attach because the compat layer sent the
+  fastrpc session id (fl->client_id = 1/3) instead of the caller tgid; the downstream driver sends
+  `int tgid = fl->tgid` for ATTACH/ATTACH_SENSORS (adsprpc.c:2544-2555).
+- Evidence (kprobe on fastrpc_internal_invoke via tracefs, no rebuild needed): sscrpcd attach
+  `kernel=1 handle=1 sc=0x10000 pd=2` returns `-1` (EPERM); pd comes from fl->pd at +108.
+  The kernel guard fastrpc.c:1270 is bypassed in kernel mode and logs nothing, so the -1 is the
+  DSP's response (ctx->retval), not a kernel check.
+- Change: fastrpc_init_attach sends task_tgid_nr(current) (commit d103a8fdc).
+- Build: pipa-build run 50169024009 SUCCESS; ci-output 561176ad for d103a8fdc; Image SHA-256
+  03128123...; boot image c78363774c1ef4c1142151397e3e2090a470bf4f493861c93528af7d5f23a40f
+  (ramdisk unchanged 56d5232a...) flashed to boot_b (fastboot OKAY); booted (uname build
+  2026-12-17 22:10:40 UTC).
+- Result: FAIL. After boot (firmware overlay remounted at runtime, ADSP started) attach pd=2 still
+  returns -1; attach pd=0 (attachguestos daemon) returns 0x8000041a (an undecoded DSP error code).
+  The tgid payload is therefore not the cause of the pd=2 EPERM. The change is kept (it matches the
+  downstream ABI) but it is not a fix.
+- Same boot, separate result: the 6.18 venus modules from the CI artifact (venus-core, venus-dec,
+  venus-enc, videocc-sm8250) insmod cleanly (rc=0) and create /dev/video0 (qcom-venus-decoder) and
+  /dev/video1 (qcom-venus-encoder). H.264 encode via screenrecord still fails to configure
+  (err=-2147483648), so video is NOT functional yet. The DSP firmware overlay is runtime-only:
+  it is gone after a reboot.
+- Open: DSP error 0x8000041a is undecoded; the attach requirements (sensor PD authentication /
+  PDR-service-locator, remote heap for static PDs) are not established.
