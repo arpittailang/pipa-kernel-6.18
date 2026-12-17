@@ -291,3 +291,22 @@ investigated, evidenced and fixed.
   mounted, so adsp.mdt is still ENOENT at that point; a late userspace start trigger is needed
   (e.g. pipa-boot-bake.sh writing remoteproc2/state, since /sys/kernel/boot_adsp does not exist on
   this kernel). Also unchanged: sscrpcd attach pd=2 still returns EPERM.
+
+## P618-019 (late ADSP start from the vendor boot script; verified after reboot)
+
+- Problem (from P618-018): remoteproc auto-boots adsp at 0.6 s before /vendor is mounted, and
+  the vendor init writes /sys/kernel/boot_adsp/boot, which does not exist on this kernel.
+- Change (vendor_b content): in /vendor/bin/pipa-boot-bake.sh (late_start, su, runs after
+  boot_completed) after `sleep 5` add `echo start > /sys/class/remoteproc/remoteproc2/state`.
+  Vendor image rebuilt as in P618-018 (same mkfs command, same file-contexts).
+- Artifact: vendor_p619.img 613928960 B, SHA-256
+  1A7E5791E58182EF019704E02BF7B0D8B247FA01C3C8EB2DB6B488D02F24E75B, flashed via fastbootd
+  (OKAY), rebooted.
+- Result PASS after reboot: adsp = running without any manual trigger (dmesg "remote processor
+  adsp is now up" at 68 s), /dev/adsprpc-smd present. No overlay is involved. slpi and cdsp
+  remain offline (their firmware is not in the vendor image).
+- Unchanged: sscrpcd attach pd=2 still fails with EPERM; the attachguestos daemon (pd=0) fails
+  with ENOENT (DSP error 0x8000041a). "media modules loaded: 0" (the bake script still insmods the
+  removed 6.12 module names, silently).
+- Note: a first sed attempt failed (toybox sed has no `0,/re/` address); its unmodified image
+  ead543f6... was NOT flashed. Only 1A7E5791 was written.
