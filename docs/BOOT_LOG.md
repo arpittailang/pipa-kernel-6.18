@@ -177,3 +177,49 @@ investigated, evidenced and fixed.
   FASTRPC_INIT_HANDLE (1) is refused. The downstream driver allows handle-1 invokes from its
   secure node (D:2546-2551); the compat path now mirrors that trusted-vendor semantics by
   invoking handle 1 in kernel mode.
+
+## P618-015 (Phase 0 re-established on the HEAD build; P618-014 still fails on device; ledger)
+
+- Stack identity (VERIFIED, device fdf27f27, slot _b, boot_completed=1, Enforcing): the running
+  kernel IS the HEAD build - boot_b kernel Image SHA-256 765248520b2d... equals ci-out/Image equals
+  the published ci-output 9e60638 blob ("ci output for 44ddead99"), and the running /proc/config.gz
+  equals ci-out/pipa.config (0 differences). Release 6.18.68-android16-6-g3a452cfdd7ca-Elaina-4k,
+  built 2026-12-17 21:28:43 UTC. So P618-014's change (44ddead99) is in the running kernel.
+- vendor_b = v6 image (SHA-256 bf83cb22..., 621293568 B, exact). Boot ramdisk = menguizzz 992-entry
+  ramdisk, no firmware. vendor_boot_b head SHA-256 9D8B9E2A... (header v3, vendor_ramdisk_size 0,
+  dtb_size 0, cmdline carries firmware_class.path=/vendor/firmware); no local artifact matches it.
+- P618-014 validation on device: FAIL - sscrpcd still logs, every ~1 s,
+  `remote_handle_open: Successfully opened handle 0x0 for ...createstaticpd:sensorspd` then
+  `apps_dev_init failed for domain 0, errno Operation not permitted`. No avc denial for sscrpcd,
+  and no "kernel RPC message" warning in this boot's dmesg, so the fastrpc.c:1270 guard is not the
+  proven source of this EPERM (exact source UNPROVEN). `dumpsys sensorservice` = "No Sensors on the
+  device". The kernel also logs `No session available` and fastrpc-cb
+  `mem mmap error fd 11/13 ... size 262144` / `remote heap memory region is not added`.
+- ION: the vendor libadsprpc requests legacy ION ioctl 0xc0044901; the kernel ion device answers
+  `pipa-ion: unsupported ioctl=0xc0044901` (VERIFIED in dmesg).
+- DSP firmware: ADSP is running this boot only because /vendor/firmware is an overlayfs with
+  upperdir /data/fw_up (adsp/cdsp/slpi files copied at boot, firmware_file label). No init rc or
+  script on the device references this overlay, so it is a runtime construct, not a
+  reboot-persistent vendor-image solution. The GPU firmware path in /vendor/firmware is unaffected.
+- Modules: /vendor/lib/modules still holds 6.12-era modules (vermagic
+  6.12.119-android16-...-ab2026120101-4k) - they cannot load on 6.18; `lsmod` is empty. Venus and
+  camera are therefore unavailable from the vendor image.
+- Camera: 0 devices; provider SIGABRT in CamX::HwEnvironment::Initialize() (camera.qcom.so); it is
+  oneshot and no longer restarting.
+- Display: activeMode 1800x2880 @120 Hz, panel status reads ret=0 errors=0x00, 0 GPU fault / GPU
+  hang / CP protected-mode lines this boot; 0 presentOrValidate errors in this capture (the
+  scattering symptom is intermittent and was NOT reproduced here).
+- Power/CPU (short snapshot): adsprpcd 11.1 %, adsprpcd audiopd 7.4 %, sscrpcd 7.4 % - the adsprpc
+  retry loops burn ~25 % continuously. RAM 7.3/7.7 GB used. vendor.qrtr-ns, hyperos4-eye-comfort
+  and pipa-charge-thermal keep restarting.
+- Repo: android17-6.18-lts at 44ddead99 = origin. Working tree dirty: staged ci-out artifacts
+  (= ci-output 9e60638) and 13 unstaged uapi/netfilter/litmus files (unrelated, untouched).
+- Ledger (ranked): 1) sensors chain - adsprpc compat EPERM + ION ioctl + non-persistent DSP
+  firmware; 2) vendor modules are 6.12 on a 6.18 kernel; 3) camera provider abort; 4) video
+  untested / venus modules unusable; 5) display scattering (intermittent); 6) CPU burn (follows 1);
+  7) early DSI reads / touch probe retries.
+- Next single action: decode apps_dev_init in the vendor libadsprpc.so (static analysis, no device
+  change) to identify the exact ioctl/handle/scalars that return EPERM before instrumenting the
+  compat layer.
+- Raw evidence: capture/p0-20261218 on the PC (dmesg, logcat, bugreport, boot_b/vendor_boot_b
+  dumps, config, pstore, STATE.md). No partition was written and no data wipe was performed.
