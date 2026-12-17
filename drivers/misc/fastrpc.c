@@ -281,6 +281,8 @@ struct fastrpc_channel_ctx {
 	/* Audio PD reserved remote heap region */
 	phys_addr_t remote_heap_addr;
 	u64 remote_heap_size;
+	/* Heap allocated for the vendor ABI when DT has no remote heap */
+	struct fastrpc_buf *compat_remote_heap;
 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
 	struct fastrpc_device *secure_fdevice;
 	struct fastrpc_device *fdevice;
@@ -480,6 +482,8 @@ static void fastrpc_channel_ctx_free(struct kref *ref)
 
 	cctx = container_of(ref, struct fastrpc_channel_ctx, refcount);
 
+	if (cctx->compat_remote_heap)
+		fastrpc_buf_free(cctx->compat_remote_heap);
 	idr_destroy(&cctx->ctx_idr);
 	kfree(cctx);
 }
@@ -1359,6 +1363,7 @@ static int fastrpc_init_create_static_process_impl(struct fastrpc_user *fl,
 	struct fastrpc_invoke_args *args;
 	struct fastrpc_phy_page pages[1];
 	struct fastrpc_channel_ctx *cctx = fl->cctx;
+	struct fastrpc_buf *heap = NULL;
 	char *name;
 	int err;
 	struct {
@@ -1371,10 +1376,33 @@ static int fastrpc_init_create_static_process_impl(struct fastrpc_user *fl,
 	bool sent_heap = false;
 
 	if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
-		err = -ENOMEM;
-		dev_err(fl->sctx->dev,
-			"remote heap memory region is not added\n");
-		return err;
+		/*
+		 * The vendor ABI supplies the heap size (init->memlen) and
+		 * expects the kernel to hand the PD a mapped region.  The DT
+		 * of this platform has no reserved remote heap, so allocate
+		 * one for the channel lifetime.
+		 */
+		if (!init->memlen) {
+			dev_err(fl->sctx->dev,
+				"remote heap memory region is not added\n");
+			return -ENOMEM;
+		}
+		heap = cctx->compat_remote_heap;
+		if (!heap) {
+			err = fastrpc_buf_alloc(fl, fl->sctx->dev,
+						init->memlen, &heap);
+			if (err)
+				return err;
+			spin_lock_irqsave(&cctx->lock, flags);
+			if (cctx->compat_remote_heap) {
+				spin_unlock_irqrestore(&cctx->lock, flags);
+				fastrpc_buf_free(heap);
+				heap = cctx->compat_remote_heap;
+			} else {
+				cctx->compat_remote_heap = heap;
+				spin_unlock_irqrestore(&cctx->lock, flags);
+			}
+		}
 	}
 
 	args = kcalloc(FASTRPC_CREATE_STATIC_PROCESS_NARGS, sizeof(*args), GFP_KERNEL);
@@ -1414,8 +1442,13 @@ static int fastrpc_init_create_static_process_impl(struct fastrpc_user *fl,
 	 */
 	spin_lock_irqsave(&cctx->lock, flags);
 	if (!cctx->audio_init_mem) {
-		pages[0].addr = cctx->remote_heap_addr;
-		pages[0].size = cctx->remote_heap_size;
+		if (heap) {
+			pages[0].addr = heap->dma_addr;
+			pages[0].size = heap->size;
+		} else {
+			pages[0].addr = cctx->remote_heap_addr;
+			pages[0].size = cctx->remote_heap_size;
+		}
 		cctx->audio_init_mem = true;
 		inbuf.pageslen = 1;
 		sent_heap = true;
