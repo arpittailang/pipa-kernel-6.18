@@ -489,3 +489,21 @@ Owner priority order set on 2026-12-18: (1) auto sensor orientation, (2) jitteri
   retired timestamp).
 - Owner context: 4.19 + Coco ROM worked perfectly; the same userspace on 6.18 breaks - so the
   defect is in the 6.18 kernel/driver layer, not the ROM.
+
+## P618-029 (4.19 vs 6.18: the wait-timestamp path is unchanged; next is a snapshot-on-ANR trace)
+
+- Owner states 4.19 + Coco ROM worked perfectly and the same userspace breaks on 6.18.
+- Compared the 4.19 reference source (_ref/ksrc_exact/drivers/gpu/msm/adreno_drawctxt.c) with
+  6.18: adreno_drawctxt_wait is byte-for-byte the same logic (context->events, wait_callback,
+  wait_event_interruptible_timeout, cancel on timeout); kgsl_ioctl_device_waittimestamp_ctxtid
+  is at the same kgsl.c:2017 with the same body and adreno_waittimestamp has the same
+  detached/invalid/EPROTO handling. So the deprecated wait ioctl semantics did not change
+  between 4.19 and 6.18 (VERIFIED by source comparison).
+- The vendor driver passes msecs=0x7530 (30000 ms) for the wait (kprobe, P618-018 vintage), so
+  any context timestamp that does not retire guarantees a 5 s input ANR.
+- Reproduced again: during an aggressive CC open/tap/close loop SystemUI was ANR-killed at
+  11:29:28 and 11:29:58 (-800). A 90 s kgsl event trace around it wrapped before the stuck wait,
+  so the exact stuck context/timestamp is not yet captured (UNPROVEN).
+- Next: snapshot-on-ANR capture - enable a small kgsl event set with a 64 MB buffer and dump the
+  trace the moment `am_anr systemui` appears in the events log, so the buffer keeps the seconds
+  before the ANR without wrapping loss.
