@@ -387,3 +387,17 @@ Owner priority order set on 2026-12-18: (1) auto sensor orientation, (2) jitteri
 - Hypothesis (LIKELY): wake/sleep synchronous commits (panel enable/disable) cause the present
   failures and the transient visual corruption; steady-state jank comes from the 120 Hz budget
   being nearly saturated (UNPROVEN). No functional change made.
+
+## P618-024 (UI renderers are hardware-accelerated; wake disable/enable timings)
+
+- Launcher (com.miui.home) renders with Impeller (Vulkan) on "Adreno (TM) 650"; SystemUI renders
+  with Skia (OpenGL). Both pipelines are hardware-accelerated, so neither the icon jitter nor the
+  notification text issue is explained by a software-rendering fallback (VERIFIED via dumpsys
+  gfxinfo).
+- Wake breakdown (kprobe, this boot): msm_atomic_commit_tail in the composer process 594 ms,
+  of which drm_atomic_helper_commit_modeset_disables 593.8 ms and modeset_enables 300.8 ms;
+  drm_atomic_helper_wait_for_fences <= 4.1 ms. Steady-state commit tails (kworkers) stay at
+  p50 ~8.1 ms, max 9.5 ms.
+- So the long blocks are the panel disable/enable sequences (the nt36532 driver has several
+  120 ms waits), not fence waits; whether the sequences can be shortened without panel risk is
+  UNPROVEN.
