@@ -1108,3 +1108,29 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
 - Conclusion for v6: BT, audio and Dolby need the vendor HAL generation updated to AIDL (or
   ported); the Venus/msm_vidc item (P618-053) is separate and only needed for hardware video.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-055 (Bluetooth ROOT CAUSE FIXED: btpower driver was not linked into vmlinux)
+
+- Owner reported that BT (and video) worked with the 4.19 kernel on the same ROM.
+  Investigation found a kernel build gap, not (for BT) a HAL generation gap:
+  - drivers/Makefile descended into drivers/bluetooth/ only through
+    `obj-$(CONFIG_BT) += bluetooth/` and CONFIG_BT=m. The built-in
+    pipa-bluetooth-power driver (CONFIG_PIPA_BT_POWER=y) was therefore never linked
+    into vmlinux: no bt_power symbols in /proc/kallsyms, no
+    /sys/bus/platform/drivers/bt_power, no /dev/btpower.
+  - The vendor BT HAL opens /dev/btpower (string found in
+    /vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so);
+    /vendor/etc/selinux/vendor_file_contexts labels /dev/btpower vendor_bt_device and
+    /vendor/etc/ueventd.rc sets 0660 bluetooth system - the ROM expected the node.
+- FIX (kernel): added `obj-$(CONFIG_PIPA_BT_POWER) += bluetooth/` to drivers/Makefile
+  (e6cf20053) and made bt_disable_asd static for the built-in build (-Wmissing-prototypes,
+  e2b5e6b80).
+- CI 01826602d, Image sha256 db436db46b7b...; repacked with magiskboot keeping the
+  KernelSU ramdisk (boot_b_btfix_e2b5e6b80.img sha256 c69a068a...), kernel inside the
+  repacked image verified equal to the CI Image, flashed to boot_b only.
+- VERIFIED on device: /dev/btpower exists (crw-rw---- bluetooth system), rfkill
+  "btpower" registered, `cmd bluetooth_manager enable` -> State: ON,
+  "Bluetooth crashed 0 times" (before: crash loop, state OFF).
+- Rollback: previous boot_b saved as capture/ksu-patch/boot_b_current.img.
+- Pairing/audio streaming still needs a physical test (owner). Audio output is a
+  separate issue (P618-054).
