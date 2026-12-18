@@ -2710,7 +2710,21 @@ static int fastrpc_compat_device_register(struct device *dev,
 					  bool is_secured)
 {
 	struct fastrpc_device *fdev;
+	const char *name;
 	int err;
+
+	switch (cctx->domain_id) {
+	case ADSP_DOMAIN_ID:
+		name = is_secured ? "adsprpc-smd-secure" : "adsprpc-smd";
+		break;
+	case SDSP_DOMAIN_ID:
+		if (is_secured)
+			return 0;
+		name = "sdsprpc-smd";
+		break;
+	default:
+		return 0;
+	}
 
 	fdev = devm_kzalloc(dev, sizeof(*fdev), GFP_KERNEL);
 	if (!fdev)
@@ -2720,7 +2734,7 @@ static int fastrpc_compat_device_register(struct device *dev,
 	fdev->cctx = cctx;
 	fdev->miscdev.minor = MISC_DYNAMIC_MINOR;
 	fdev->miscdev.fops = &fastrpc_compat_fops;
-	fdev->miscdev.name = is_secured ? "adsprpc-smd-secure" : "adsprpc-smd";
+	fdev->miscdev.name = name;
 
 	err = misc_register(&fdev->miscdev);
 	if (err)
@@ -2748,6 +2762,16 @@ static int fastrpc_cb_probe(struct platform_device *pdev)
 		return -EINVAL;
 
 	of_property_read_u32(dev->of_node, "qcom,nsessions", &sessions);
+
+	/*
+	 * The vendor userspace keeps one /dev/adsprpc-smd* file open per
+	 * daemon (sscrpcd x2, adsprpcd, adsprpcd_audiopd) and each open holds
+	 * a session until close. With one session per compute-cb the pool is
+	 * exhausted instantly, so duplicate each cb session once when the DT
+	 * does not say otherwise.
+	 */
+	if (!sessions)
+		sessions = 2;
 
 	spin_lock_irqsave(&cctx->lock, flags);
 	if (cctx->sesscount >= FASTRPC_MAX_SESSIONS) {
@@ -2991,11 +3015,11 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
 	data->rpdev = rpdev;
 	dev_set_drvdata(&rpdev->dev, data);
 
-	if (domain_id == ADSP_DOMAIN_ID) {
+	if (domain_id == ADSP_DOMAIN_ID || domain_id == SDSP_DOMAIN_ID) {
 		if (fastrpc_compat_device_register(rdev, data, false))
-			dev_warn(rdev, "failed to register adsprpc-smd\n");
+			dev_warn(rdev, "failed to register compat device\n");
 		if (fastrpc_compat_device_register(rdev, data, true))
-			dev_warn(rdev, "failed to register adsprpc-smd-secure\n");
+			dev_warn(rdev, "failed to register secure compat device\n");
 	}
 
 	err = of_platform_populate(rdev->of_node, NULL, NULL, rdev);
