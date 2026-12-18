@@ -371,3 +371,19 @@ Owner priority order set on 2026-12-18: (1) auto sensor orientation, (2) jitteri
   jumbled text / jitter is not possible; evidence is limited to logs, UI dumps and counters.
 - Next: instrument the HWC call duration (code=38) and check whether the failed presents
   correlate with GPU composition fallback or a fence that never signals.
+
+## P618-023 (display timing measurements: steady-state commits at the 120 Hz budget edge)
+
+- kprobe timings (tracefs), kernel acf6a5df8:
+  - dsi_host_transfer n=207, p50 0.05 ms, max 16.7 ms; dpu_encoder_trigger_kickoff_pending max 0.9 ms.
+  - Steady state (Settings scroll, 356 commit tails): msm_atomic_commit_tail p50 8.15 ms, p90 8.33 ms,
+    max 12.1 ms - the 120 Hz frame period is 8.33 ms, so there is essentially no headroom and
+    occasional overruns.
+  - Wake path (screen off/on): msm_atomic_commit_tail executed synchronously in the composer
+    process with max 604.3 ms and 290.3 ms; wait_flush, flush_commit, commit_planes and
+    commit_kickoff all <= 11.4 ms in kworkers.
+- presentOrValidateDisplay presentFence:-1 errors (P618-021/022) correlate with the wake/modeset
+  transitions, where the composer blocks for hundreds of ms; steady-state frames are ~8 ms.
+- Hypothesis (LIKELY): wake/sleep synchronous commits (panel enable/disable) cause the present
+  failures and the transient visual corruption; steady-state jank comes from the 120 Hz budget
+  being nearly saturated (UNPROVEN). No functional change made.
