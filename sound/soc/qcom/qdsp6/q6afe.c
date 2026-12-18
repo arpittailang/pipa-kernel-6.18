@@ -1683,13 +1683,22 @@ int q6afe_port_start(struct q6afe_port *port)
 	struct q6afe *afe = port->afe;
 	int port_id = port->id;
 	int ret, param_id = port->cfg_type;
+	size_t cfg_size = sizeof(port->port_cfg);
 	struct apr_pkt *pkt;
 	int pkt_size;
 	void *p;
 
+	/*
+	 * The DSP validates the parameter size against the payload it knows.
+	 * The union here also carries CDC-DMA and USB configs that the older
+	 * firmware does not know, so send the exact size of the TDM config.
+	 */
+	if (param_id == AFE_PARAM_ID_TDM_CONFIG)
+		cfg_size = sizeof(port->port_cfg.tdm_cfg);
+
 	ret  = q6afe_port_set_param_v2(port, &port->port_cfg, param_id,
 				       AFE_MODULE_AUDIO_DEV_INTERFACE,
-				       sizeof(port->port_cfg));
+				       cfg_size);
 	if (ret) {
 		dev_err(afe->dev, "AFE enable for port 0x%x failed %d\n",
 			port_id, ret);
