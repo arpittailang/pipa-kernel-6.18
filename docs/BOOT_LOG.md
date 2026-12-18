@@ -847,3 +847,21 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   cannot be created on this audio HAL - same audio-effects gap class as the earlier Dolby
   finding.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-043 (owner: installed the working KSU modules from resources/, except adreno)
+
+- Installed with `ksud module install` (root), excluding `adreno819_pipa_full_driver.zip`
+  as instructed:
+  - `pipa_pen_keyboard_hyperos_fix` v5.4 (Pen & Keyboard HyperOS fix: 120 Hz boot,
+    pen Mode 14, palm rejection, pogo keyboard; overlays product/system_ext/vendor)
+  - `pipa_charge_thermal_compat` v1.3 (charge thermal keeper)
+  - `pipa_bt_a2dp_primary_policy_v1_1` v1.1 (A2DP DSP policy bridge)
+- Rebooted; `ksud module list` shows all three enabled (pen module mounted). Owner asked to
+  verify pen/keyboard and charging behavior.
+- Bluetooth after reboot: still OFF. `vendor.bluetooth-1-0-qti` still SIGKILLed in a loop
+  (4 times since boot) and the AIDL `IBluetoothHci` lookup still fails (P618-042), so the
+  A2DP module cannot take effect until the BT HAL gap is fixed.
+- Other owner-reported items still open: YouTube/Vanced video playback error (Venus decode
+  modules are 6.12-only), camera app crash (CamX), Dolby/effects, no sound, rotation sensor
+  (no sensors service). These are the v6 ROM work items tracked in COCO_ROM_V6_FIX_PLAN.md.
+- No kernel change, no flash, no data wipe in this entry.
