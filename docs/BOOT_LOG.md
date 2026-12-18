@@ -1253,3 +1253,25 @@ exists (vendor_dsp_device), sscrpcd reaches domain 2 past GETINFO.
   qcom_pdr_msg.c, qcom_pd_mapper.c). Missing: fastrpc as a PDR client gating attach,
   plus the reserved-heap/vmids assignment. Next session: wire those before more
   userspace-side guesses.
+
+## P618-060 (PDR lookup wired; locator does not list the sensor PD yet)
+
+Kernel: f229b084e (PDR clients for msm/adsp/sensor_pd + msm/slpi/sensor_pd), 48876950d
+(bounded 2 s retry because pdr_add_lookup is -ENXIO until the SERVREG locator is up).
+
+- The lookup at probe (13 s, SLPI already up) and a forced re-probe at 107 s both end in
+  pdr_locate_service -ENXIO: the locator answers but its domain list has no entry matching
+  the requested service path. pdr_notify_lookup_failure() silently keeps the entry for
+  -ENXIO, so the state callback never fires and the PD state is still unknown.
+- Argument order matters: pdr_locate_service sends pds->service_name as the locator query
+  and matches returned entries against pds->service_path. We pass
+  pdr_add_lookup(pdr, "msm/slpi/sensor_pd", "tms/servreg"); the SERVREG model suggests the
+  service is "tms/servreg" and the domain is "msm/slpi/sensor_pd", i.e. the arguments may
+  be swapped. Unverified - next build should try the swap.
+- vendor.pd_mapper is a userspace daemon (/vendor/bin/pd-mapper, class core) on this ROM,
+  not the kernel qcom_pd_mapper. Its domain registry (JSON) could not be located on any
+  readable mount, so the exact service/domain strings are still unconfirmed.
+- sscrpcd (createstaticpd:sensorspd, domain 2) keeps failing: kernel-side invoke returns
+  the DSP error 0x8000041a (or -1), the vendor lib prints "Error 0x200: apps_dev_init
+  failed for domain 2". Not yet known whether this is only the PD-not-up attach or also
+  the missing reserved heap/vmids.
