@@ -791,3 +791,32 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   zero-checked the tail, so the vendor's larger cmdsize returned -EFAULT, the timestamp was
   never queued, and RenderThread waited forever in waittimestamp -> SystemUI input ANR.
 - No data wipe, no SELinux change, slot B only.
+
+## P618-041 (alarm-triggered SystemUI restart loop: missing MiPalette in the island plugin - not a kernel crash)
+
+- Report: owner opened the clock app, an alarm ran, then the tablet showed the clock appearing
+  and disappearing every ~2 s and could not be unlocked.
+- Evidence (root shell): no kernel panic, no GPU fault, no KGSL error in dmesg; uptime kept
+  increasing (no kernel reboot). The events log shows com.android.systemui crashing and
+  restarting every ~3.5 s (PIDs 2735, 25862, 26181, 26487, 26791, ..., 32212) with:
+  `java.lang.Error: MiPalette unavailable on debug/root build` at
+  `miui.systemui.dynamicisland.module.utils.MiPaletteUtils.ensureAvailable` caused by
+  `ClassNotFoundException: miuix.mipalette.MiPalette` on the plugin classpath
+  `[MIUISystemUIPlugin.apk, /system/lib64, /system_ext/lib64]`.
+  Trigger chain: alarm data -> `DynamicIslandWindowView.addDynamicIslandDataSuspend` ->
+  `IslandTemplateFactory` -> MiPalette.
+- Class location scan (unzip over every /product, /system_ext, /system apk/jar): MiPalette is
+  packaged in `/system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk` and several MIUI apps, but
+  NOT in `MIUISystemUIPlugin.apk`, whose classloader does not include the host APK. This is a
+  ROM packaging/version mismatch in the COCO ROM, independent of the kernel (same APK set runs
+  under 4.19). Earlier logs (p0, p22, p23, p24 captures) contain zero MiPalette occurrences, so
+  this is the first time the alarm island template was built.
+- Recovery applied: `am force-stop com.android.deskclock` -> SystemUI stable again (same PID
+  for 45+ s), tablet usable.
+- Mitigation attempt REFUTED: `setprop persist.sys.feature.island 0` + SystemUI restart - the
+  property is reset to 1 at SystemUI start, so the island cannot be disabled this way.
+  Remaining options are ROM-side (patch the plugin APK classpath) or avoid alarm island data
+  (not desirable). If it loops again: force-stop the clock app or reboot.
+- Not caused by the KernelSU root or by the P618-039/040 KGSL change: the exception is a
+  userspace class-loading failure in the ROM plugin.
+- No kernel change, no flash, no data wipe in this entry.
