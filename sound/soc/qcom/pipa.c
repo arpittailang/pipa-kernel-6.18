@@ -152,6 +152,40 @@ static const struct snd_soc_ops pipa_wcd_ops = {
 	.shutdown = pipa_wcd_shutdown,
 };
 
+/* The QTI audio HAL reads "CVD Version" as a byte array (string). The
+ * downstream voice driver provided it; without it acdb_init_v2() fails and
+ * the HAL dereferences a NULL ACDB handle. Report the DSP default version.
+ */
+#define PIPA_CVD_VERSION_STRING_MAX_SIZE 20
+static const char pipa_cvd_version[] = "0.0";
+
+static int pipa_cvd_version_info(struct snd_kcontrol *kcontrol,
+				 struct snd_ctl_elem_info *uinfo)
+{
+	uinfo->type = SNDRV_CTL_ELEM_TYPE_BYTES;
+	uinfo->count = PIPA_CVD_VERSION_STRING_MAX_SIZE;
+	return 0;
+}
+
+static int pipa_cvd_version_get(struct snd_kcontrol *kcontrol,
+				struct snd_ctl_elem_value *ucontrol)
+{
+	memset(ucontrol->value.bytes.data, 0, PIPA_CVD_VERSION_STRING_MAX_SIZE);
+	memcpy(ucontrol->value.bytes.data, pipa_cvd_version,
+	       sizeof(pipa_cvd_version) - 1);
+	return 0;
+}
+
+static const struct snd_kcontrol_new pipa_controls[] = {
+	{
+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
+		.name = "CVD Version",
+		.access = SNDRV_CTL_ELEM_ACCESS_READ,
+		.info = pipa_cvd_version_info,
+		.get = pipa_cvd_version_get,
+	},
+};
+
 static int pipa_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -170,6 +204,8 @@ static int pipa_probe(struct platform_device *pdev)
 	if (!data)
 		return -ENOMEM;
 	snd_soc_card_set_drvdata(card, data);
+	card->controls = pipa_controls;
+	card->num_controls = ARRAY_SIZE(pipa_controls);
 	ret = qcom_snd_parse_of(card);
 	if (ret)
 		return ret;
