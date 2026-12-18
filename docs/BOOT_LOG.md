@@ -1428,3 +1428,25 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   q6tdm_hw_params no longer forwards them, matching the firmware's expected
   payload, and logs the TDM config (rate, channels, width, slots, mask) for the
   next capture.
+
+## P618-071 (speaker TDM port starts; slot mapping unsupported; crackle remains)
+
+- Kprobe on q6afe_port_set_param_v2 showed the real split: the TDM config
+  (0x1029d, module 0x1020c, 36 bytes) is ACCEPTED, and the port slot mapping
+  param (0x10297, module 0x1028a, 28 bytes) is what the firmware rejects with
+  ADSP_EBADPARM. Payload was ver=1 ch=2 bw=24 align=0 map={0,1,0xffff...}.
+- Tried live through module params: zero-padded map, bit width 32, data
+  align 1, data format 1, 2 slots, 4 channels/mask 0xf - all still rejected.
+  With the parameter skipped the port starts and sound is audible, so this
+  firmware simply does not accept slot mapping on TDM RX. skip_scfg now
+  defaults to true in the driver; the TDM slot mask still carries the
+  channel layout (identity for slots 0/1).
+- Stock DT facts recovered from the official vendor_boot DTB and dtbo
+  overlays: the amps are 4x awinic,aw882xx_smartpa at 0x34..0x37 with
+  aw-rx-port-id = 0x9020, aw-tx-port-id = 0x9021 and sound-channel 0..3;
+  the stock DTB has no TDM sync properties and the 4.19 q6afe never set the
+  TDM ctrl fields, so those DT values in the port came from this port.
+- Remaining: the speaker output crackles. Candidate causes: 24-bit data in
+  32-bit TDM slots vs the amp ACF profile expectation, the upstream aw88261
+  driver never programming awinic,audio-channel (vendor driver did), or amp
+  gain at 0 dB clipping.

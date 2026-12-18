@@ -1678,11 +1678,13 @@ EXPORT_SYMBOL_GPL(q6afe_cdc_dma_port_prepare);
  * Return: Will be an negative on packet size on success.
  */
 /*
- * Debug knob while bringing up TDM: the 4.19 firmware rejects the slot
- * mapping parameter on some ports with ADSP_EBADPARM.  When set, the
- * parameter is not sent.
+ * The 4.19 firmware rejects the TDM slot mapping parameter on TDM RX ports
+ * with ADSP_EBADPARM (AFE enable for port 0x9020 failed -22), so it is not
+ * sent by default.  The TDM config already carries the slot mask; for two
+ * channels in slots 0/1 the default mapping is the identity.  Keep a knob
+ * to send it again if a future firmware accepts it.
  */
-static bool skip_scfg;
+static bool skip_scfg = true;
 module_param(skip_scfg, bool, 0644);
 
 int q6afe_port_start(struct q6afe_port *port)
