@@ -918,22 +918,12 @@
 	};
 
 	/*
-	 * The QTI audio HAL opens fixed PCM device ids and routes each one
-	 * through the mixer control of the same frontend name. Its
-	 * low-latency path opens PCM 9 and sets "MultiMedia5 Mixer", so the
-	 * MultiMedia5 frontend has to sit at dai-link index 9; the other
-	 * frontends fill indices 2..8.
+	 * The QTI audio HAL opens fixed PCM device ids; on kona the
+	 * dai-link order is the PCM number. Follow the downstream kona.c
+	 * order for the ids this port uses: PCM 4 = MultiMedia3, PCM 7 =
+	 * MultiMedia4 (offload), PCM 9 = MultiMedia5 (low latency). The
+	 * remaining slots are filled with the other frontends.
 	 */
-	mm3-dai-link {
-		link-name = "MultiMedia3";
-		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA3>; };
-	};
-
-	mm4-dai-link {
-		link-name = "MultiMedia4";
-		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA4>; };
-	};
-
 	mm6-dai-link {
 		link-name = "MultiMedia6";
 		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA6>; };
@@ -944,6 +934,11 @@
 		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA7>; };
 	};
 
+	mm3-dai-link {
+		link-name = "MultiMedia3";
+		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA3>; };
+	};
+
 	mm8-dai-link {
 		link-name = "MultiMedia8";
 		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA8>; };
@@ -952,6 +947,11 @@
 	mm9-dai-link {
 		link-name = "MultiMedia9";
 		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA9>; };
+	};
+
+	mm4-dai-link {
+		link-name = "MultiMedia4";
+		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA4>; };
 	};
 
 	mm10-dai-link {
