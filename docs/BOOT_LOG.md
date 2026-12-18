@@ -961,3 +961,27 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
 - v6 assurance: modules will only be baked after the 5-point checklist in
   docs/KSU_MODULES_V6.md passes on the target kernel.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-048 (144 Hz pinned and modules cleaned; first drafts for BT/audio/video modules)
+
+- 144 Hz now ACTIVE: the pen module's service.sh was modified (backup kept as
+  service.sh.orig-120pin) to pin the 144 Hz display mode instead of 120 Hz
+  (trigger_144hz, watchdog re-triggers when baseModeId != 2). After reboot:
+  `mActiveSfDisplayMode ... peakRefreshRate=144.00002` and
+  `settings peak_refresh_rate=144.0`. The Settings chooser entry still depends on the
+  ROM's yingtian.xml fpsList (ROM rebuild item).
+- Module cleanup: `pipa_bt_a2dp_primary_policy_v1_1` and `pipa_charge_thermal_compat`
+  marked remove and gone after reboot (both failed functional validation, P618-047).
+  Remaining: `pipa_pen_keyboard_hyperos_fix` (now pinning 144 Hz) and `meta-overlayfs`
+  (enabled, empty image; its install flow is the only supported way to add /product files).
+- First drafts written for the v6 modules in `resources/ksu-modules/v6/` (not installed):
+  - `pipa_bt_aidl_gap`: sepolicy rules for the observed bluetooth denials; README states
+    it cannot provide the missing AIDL IBluetoothHci HAL (BT stays broken).
+  - `pipa_audio_effects_trim`: install-time overlay of audio_effects.xml without the
+    effect that crashes misound; README states it does not restore sound (AIDL audio module
+    missing).
+  - `pipa_video_codec_probe`: collects media_codecs XMLs and reports the VP9 hardware
+    decoder entries; no overlay yet.
+- BT APEX check: Bluetooth.apk (CP2A.260605.016) contains no HIDL HCI client (only RIL HIDL
+  base), confirming there is no property/config fallback to the HIDL vendor HAL.
+- No kernel change, no flash, no data wipe in this entry.
