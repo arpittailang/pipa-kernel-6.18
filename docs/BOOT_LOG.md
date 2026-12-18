@@ -650,3 +650,35 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   P618-028/P618-034. The exact 6.18 timestamp-allocation site (gpuobj_free /
   kgsl_mem_timestamp_queue vs 4.19) is the next code check, UNPROVEN.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-036 (p22 re-analysis: stuck ts was queued, never submitted; 4.19 has no BINDOBJ path)
+
+- Re-analysed the pulled p22 capture (`capture/ksu-patch/p22-trace.txt`, trigger `stuck-wait`) and
+  compared the timestamp paths in both trees.
+- Trace evidence:
+  - The only ctx=4 activity in the 17 s before the stuck wait is sync draw objects:
+    `adreno_cmdbatch_queued: ctx=4 ts=0 flags=none` repeated (queue depth 1 each time, from
+    `kgsl_ioctl_gpu_command` with ret=0). No ctx=4 cmdbatch is queued, submitted or retired in
+    the whole window.
+  - The wait `ctx=4 curr_ts=37629 ts=37630` slept (did not return -EINVAL) and only ended with
+    -ERESTARTSYS (-512), so `kgsl_add_event` accepted it. Per `kgsl_events.c` the future-ts
+    check only passes when `ts <= drawctxt->timestamp` (QUEUED), so 37630 was already assigned
+    to a drawobj but never reached a ringbuffer (no `kgsl_issueibcmds` /
+    `adreno_cmdbatch_submitted` for it anywhere in the trace).
+- Source comparison (no difference found in the ABI paths):
+  - gpuobj free-on-timestamp identical: 4.19 `kgsl.c:2238-2258` vs 6.18 `kgsl.c:2686-2706`.
+  - `kgsl_add_event` queued-ts validation identical: 4.19 `kgsl_events.c:250-256` vs 6.18
+    `kgsl_events.c:252-258`.
+  - `get_timestamp` identical: 4.19 `adreno_dispatch.c:1010-1028` vs 6.18
+    `adreno_dispatch.c:912-930`.
+- 6.18-only retirement dependency: BINDOBJ. `drawctxt_queue_bindobj` assigns a timestamp
+  (6.18 `adreno_dispatch.c:1069-1082`) and `drawqueue_retire_bindobj` only retires it after
+  `kgsl_drawobj_bind_callback` sets `KGSL_BINDOBJ_STATE_DONE` (6.18
+  `adreno_dispatch.c:253-276`). `GPU_AUX_COMMAND`/`kgsl_drawobj_bind`/`BINDOBJ` do not
+  exist anywhere in the 4.19 tree, so a bind op whose MMU completion never fires can hold a
+  timestamp queued forever on 6.18 but cannot on 4.19. LIKELY, mechanism UNPROVEN.
+- Next: p23 capture - trace from before a SystemUI restart (whole process lifetime), probes on
+  `_retire_timestamp`/`_retire_timestamp_only`/`kgsl_drawobj_bind_callback`/
+  `adreno_dispatcher_issuecmds`/`adreno_ringbuffer_submitcmd` plus gpu_command and
+  waittimestamp args/returns, 128 MB buffer, dump at the stuck wait.
+- No kernel change, no flash, no data wipe in this entry.
