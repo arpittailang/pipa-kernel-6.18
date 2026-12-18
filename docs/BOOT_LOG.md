@@ -750,3 +750,17 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   semantics), i.e. `size = min(size, sizeof(obj))` in `kgsl_drawobj_cmd_add_cmdlist` (and the
   same guard for memlist/synclist), keeping the existing stride of `sizeof(obj)`.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-039 (B4a: clamp cmdlist size to struct size - built via CI, pending flash/test)
+
+- Change (single KGSL change): `kgsl_drawobj_cmd_add_cmdlist` in
+  `drivers/gpu/msm/kgsl_drawobj.c` now clamps `size = min(size, sizeof(struct
+  kgsl_command_object))` before `copy_struct_from_user`. Rationale in P618-038: 4.19
+  `kgsl_copy_from_user` copied only the min prefix and never touched the tail; 6.18 read and
+  zero-checked the tail, which faults for the vendor's larger `cmdsize`.
+- Port gate: recorded in `docs/PORT_GATE.md` section 1 (KGSL). One owner, no new node, no
+  config change.
+- Expected verification: after CI build + flash to slot B, a p24-style capture shows
+  `cmdsize=64/96/128` submissions returning 0 (or a different, diagnosable error) instead of
+  -EFAULT, and no infinite waittimestamp on the next timestamp.
+- No flash, no data wipe yet in this entry.

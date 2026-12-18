@@ -16,7 +16,17 @@ decision; GATE FAIL = do not build.
 - Conflicts: single owner of `/dev/kgsl-3d0`; no other GPU driver enabled.
 - Load test: boots; GPU firmware loads; 0 CP protected-mode errors after the port fixes
   (P618-013). Open defect: vendor blobs block in waittimestamp (P618-028..030).
-- Gate: HOLD until the ANR snapshot identifies the stuck timestamp (needs root).
+- 2026-12-18: ANR root cause localized (P618-037/038). The vendor's multi-IB
+  `IOCTL_KGSL_GPU_COMMAND` submissions fail with -EFAULT because 6.18
+  `kgsl_drawobj_cmd_add_cmdlist` uses `copy_struct_from_user()` (reads and zero-checks the
+  bytes past `sizeof(struct kgsl_command_object)` when `cmdsize` is larger), while 4.19
+  `kgsl_copy_from_user()` copied only `min(cmdmsize, sizeof(obj))` and never read the tail.
+  Single-IB submits (cmdsize=32) succeed, multi-IB (64/96/128/160) always fail. The vendor
+  then waits forever on the timestamp it never got.
+- Change under test: clamp `size` to `sizeof(struct kgsl_command_object)` in
+  `kgsl_drawobj_cmd_add_cmdlist` (restores 4.19 semantics, stride unchanged). Built via CI,
+  flash slot B, verify the -EFAULT disappears in a p24-style capture. One KGSL change only.
+- Gate: HOLD until the clamped-size build passes the multi-IB submission test.
 
 ## 2. ADSP RPC - fastrpc compat vs downstream adsprpc
 
