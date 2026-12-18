@@ -34,6 +34,18 @@ struct q6afe_dai_data {
 	struct q6afe_dai_priv_data priv[AFE_PORT_MAX];
 };
 
+/*
+ * Runtime overrides for the TDM port configuration while bringing it up.
+ * -1 keeps the value parsed from DT.  The stock pipa DT has no TDM sync
+ * properties at all, so the downstream kernel ran with zeros.
+ */
+static int tdm_sync_mode = -1;
+static int tdm_sync_src = -1;
+static int tdm_data_align = -1;
+module_param(tdm_sync_mode, int, 0644);
+module_param(tdm_sync_src, int, 0644);
+module_param(tdm_data_align, int, 0644);
+
 static int q6slim_hw_params(struct snd_pcm_substream *substream,
 			    struct snd_pcm_hw_params *params,
 			    struct snd_soc_dai *dai)
@@ -275,9 +287,12 @@ static int q6tdm_hw_params(struct snd_pcm_substream *substream,
 	tdm->bit_width = params_width(params);
 	tdm->sample_rate = params_rate(params);
 	tdm->num_channels = params_channels(params);
-	tdm->data_align_type = dai_data->priv[dai->id].data_align;
-	tdm->sync_src = dai_data->priv[dai->id].sync_src;
-	tdm->sync_mode = dai_data->priv[dai->id].sync_mode;
+	tdm->data_align_type = tdm_data_align >= 0 ? tdm_data_align :
+			      dai_data->priv[dai->id].data_align;
+	tdm->sync_src = tdm_sync_src >= 0 ? tdm_sync_src :
+			dai_data->priv[dai->id].sync_src;
+	tdm->sync_mode = tdm_sync_mode >= 0 ? tdm_sync_mode :
+			 dai_data->priv[dai->id].sync_mode;
 	/*
 	 * The downstream 4.19 driver never forwarded data_out_enable,
 	 * invert_sync or data_delay to the DSP (they stay 0 in the AFE TDM
@@ -285,9 +300,10 @@ static int q6tdm_hw_params(struct snd_pcm_substream *substream,
 	 * ADSP_EBADPARM at port start, so keep them zero here too.
 	 */
 	dev_info(dai->dev,
-		 "TDM hw_params: rate %u, channels %u, bit width %u, %u slots of %u bits, mask 0x%x\n",
+		 "TDM hw_params: rate %u, channels %u, bit width %u, %u slots of %u bits, mask 0x%x, sync %u/%u, align %u\n",
 		 tdm->sample_rate, tdm->num_channels, tdm->bit_width,
-		 tdm->nslots_per_frame, tdm->slot_width, tdm->slot_mask);
+		 tdm->nslots_per_frame, tdm->slot_width, tdm->slot_mask,
+		 tdm->sync_mode, tdm->sync_src, tdm->data_align_type);
 
 	return 0;
 }
