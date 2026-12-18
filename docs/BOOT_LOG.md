@@ -900,3 +900,24 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   6.18 (kernel ABI/vermagic differ); the maintained path is the 6.18 Venus driver, which is
   already loaded. The 4.19 msm_vidc stack would have to be fully ported to 6.18.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-045 (144 Hz option: ROM reads yingtian.xml; /product KSU overlay not applied; BT not adb-fixable)
+
+- The ROM's device_features file is `/product/etc/device_features/yingtian.xml` (a different
+  device codename), not pipa.xml - so the pen module's pipa.xml overlay can never affect
+  Settings. The 144 Hz entry is absent from its `fpsList` (only 120/90/60).
+- Prepared an overlaid yingtian.xml with `<item>144</item>` added to fpsList and placed it in
+  the pen module at `product/etc/device_features/yingtian.xml`, then rebooted.
+  VERIFIED NOT APPLIED after reboot: `/product/etc/device_features/` still has only the
+  original yingtian.xml (md5 04439cf0..., 42215 B) and no pipa.xml; i.e. KernelSU here does not
+  mount the module's /product overlay (`mount` shows no overlayfs either). The 144 Hz
+  settings entry therefore needs a /product-capable mount (metamodule/overlayfs) or a ROM
+  rebuild, not adb.
+- `settings peak_refresh_rate` is reset to 120 at boot even after setting 144 (a MIUI service
+  reapplies it); `persist.sys.smartpower.limit.max.refresh.rate` stayed 144. The kernel does
+  support 144 Hz (DisplayMode id=2).
+- Bluetooth: no AIDL `android.hardware.bluetooth.IBluetoothHci` implementation exists
+  anywhere in the ROM (only the HIDL `android.hardware.bluetooth@1.0-service-qti` binary and
+  its VINTF entry). Adb cannot create a HAL implementation, so BT requires a ROM-side AIDL BT
+  HAL (v6 item). Same for audio (HIDL audio@6.0 vs AIDL audio core module).
+- No kernel change, no flash, no data wipe in this entry.
