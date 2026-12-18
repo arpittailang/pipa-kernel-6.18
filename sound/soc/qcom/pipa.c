@@ -15,6 +15,24 @@ struct pipa_data {
 	bool prepared;
 };
 
+/*
+ * Runtime knobs for the speaker TDM link while bringing up the port:
+ * the ADSP firmware rejects the AFE TDM config with EBADPARM when a value
+ * it validates is off, and rebuilding the kernel for each guess is slow.
+ * Defaults are the values used by the current port.  Writable through
+ * /sys/module/snd_soc_pipa/parameters/.
+ */
+static int tdm_slots = 4;
+static int tdm_slot_width = 32;
+static int tdm_rx_mask = 0x3;
+static int tdm_channels = 2;
+static int tdm_map[8] = { 0, 1, 2, 3 };
+module_param(tdm_slots, int, 0644);
+module_param(tdm_slot_width, int, 0644);
+module_param(tdm_rx_mask, int, 0644);
+module_param(tdm_channels, int, 0644);
+module_param_array(tdm_map, int, NULL, 0644);
+
 static int pipa_fixup(struct snd_soc_pcm_runtime *rtd,
 		      struct snd_pcm_hw_params *params)
 {
@@ -37,7 +55,10 @@ static int pipa_fixup(struct snd_soc_pcm_runtime *rtd,
 		snd_mask_set_format(format, SNDRV_PCM_FORMAT_S16_LE);
 		return 0;
 	}
-	channels->min = channels->max = 2;
+	if (snd_soc_rtd_to_cpu(rtd, 0)->id == TERTIARY_TDM_RX_0)
+		channels->min = channels->max = tdm_channels;
+	else
+		channels->min = channels->max = 2;
 	snd_mask_none(format);
 	snd_mask_set_format(format, SNDRV_PCM_FORMAT_S24_LE);
 	return 0;
@@ -48,22 +69,26 @@ static int pipa_hw_params(struct snd_pcm_substream *substream,
 {
 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
 	struct snd_soc_dai *cpu = snd_soc_rtd_to_cpu(rtd, 0);
-	/*
-	 * q6afe takes TDM slot indices here, not byte offsets: two active
-	 * channels in slots 0 and 1 of the four-slot frame.
-	 */
-	const unsigned int slots[] = { 0, 1 };
-	int ret;
+	unsigned int slots[ARRAY_SIZE(tdm_map)];
+	int num, i, ret;
 
-	/* Four slots on the wire, two active channels in the first two. */
-	ret = snd_soc_dai_set_tdm_slot(cpu, 0, 0x3, 4, 32);
+	num = clamp(tdm_channels, 1, (int)ARRAY_SIZE(tdm_map));
+	for (i = 0; i < num; i++)
+		slots[i] = (tdm_map[i] >= 0 && tdm_map[i] < tdm_slots) ?
+			   tdm_map[i] : i;
+
+	ret = snd_soc_dai_set_tdm_slot(cpu, 0, tdm_rx_mask,
+				      tdm_slots, tdm_slot_width);
 	if (ret)
 		return ret;
-	ret = snd_soc_dai_set_channel_map(cpu, 0, NULL, 2, slots);
+	ret = snd_soc_dai_set_channel_map(cpu, 0, NULL, num, slots);
 	if (ret)
 		return ret;
+	dev_info(rtd->dev, "speaker TDM: %d slots of %d bits, mask 0x%x, %d channels\n",
+		 tdm_slots, tdm_slot_width, tdm_rx_mask, num);
 	return snd_soc_dai_set_sysclk(cpu, Q6AFE_LPASS_CLK_ID_TER_TDM_IBIT,
-				      48000 * 4 * 32, SNDRV_PCM_STREAM_PLAYBACK);
+				      48000 * tdm_slots * tdm_slot_width,
+				      SNDRV_PCM_STREAM_PLAYBACK);
 }
 
 static void pipa_shutdown(struct snd_pcm_substream *substream)
