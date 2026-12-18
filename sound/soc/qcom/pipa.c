@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /* Xiaomi Pad 6: QDSP6 tertiary TDM playback to four AW88261 amplifiers. */
 #include <dt-bindings/sound/qcom,q6afe.h>
+#include <dt-bindings/sound/qcom,q6asm.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <sound/pcm_params.h>
@@ -186,6 +187,114 @@ static const struct snd_kcontrol_new pipa_controls[] = {
 	},
 };
 
+/*
+ * PCM device ids the vendor HAL opens (audio_platform_info.xml pcm_ids) and
+ * the frontend that must back each one, in downstream kona dai-link order:
+ * MultiMedia1 -> 0 (deep buffer), MultiMedia2 -> 1, MultiMedia6 -> 2,
+ * MultiMedia7 -> 3, MultiMedia3 -> 4, MultiMedia8 -> 5, MultiMedia9 -> 6,
+ * MultiMedia4 -> 7 (offload), MultiMedia10 -> 8, MultiMedia5 -> 9 (low
+ * latency).  The rtd index is the PCM number, so the links are placed in
+ * this order before the backends.
+ */
+static const u32 pipa_fe_order[] = {
+	MSM_FRONTEND_DAI_MULTIMEDIA1,
+	MSM_FRONTEND_DAI_MULTIMEDIA2,
+	MSM_FRONTEND_DAI_MULTIMEDIA6,
+	MSM_FRONTEND_DAI_MULTIMEDIA7,
+	MSM_FRONTEND_DAI_MULTIMEDIA3,
+	MSM_FRONTEND_DAI_MULTIMEDIA8,
+	MSM_FRONTEND_DAI_MULTIMEDIA9,
+	MSM_FRONTEND_DAI_MULTIMEDIA4,
+	MSM_FRONTEND_DAI_MULTIMEDIA10,
+	MSM_FRONTEND_DAI_MULTIMEDIA5,
+};
+
+/*
+ * The pipa DTB cannot be rebuilt, so its sound node may list only some of the
+ * frontends.  q6asm registers all of them now; add a DPCM frontend link for
+ * every missing one and put all frontends first so their rtd index (the PCM
+ * device id) follows pipa_fe_order.
+ */
+static int pipa_reorder_fe_links(struct device *dev, struct snd_soc_card *card)
+{
+	struct snd_soc_dai_link *links, *link, *fe = NULL, *found;
+	int old_links = card->num_links;
+	int num_be = 0, i, j, n;
+
+	for_each_card_prelinks(card, i, link) {
+		if (link->no_pcm)
+			num_be++;
+		else if (!fe)
+			fe = link;
+	}
+	if (!fe)
+		return -EINVAL;
+
+	links = devm_kcalloc(dev, ARRAY_SIZE(pipa_fe_order) + num_be,
+			     sizeof(*links), GFP_KERNEL);
+	if (!links)
+		return -ENOMEM;
+
+	n = 0;
+	for (i = 0; i < ARRAY_SIZE(pipa_fe_order); i++) {
+		found = NULL;
+		for_each_card_prelinks(card, j, link) {
+			if (!link->no_pcm && link->id == pipa_fe_order[i]) {
+				found = link;
+				break;
+			}
+		}
+		if (found) {
+			links[n] = *found;
+		} else {
+			struct snd_soc_dai_link_component *cpus, *platforms;
+
+			cpus = devm_kcalloc(dev, 1, sizeof(*cpus), GFP_KERNEL);
+			platforms = devm_kcalloc(dev, 1, sizeof(*platforms),
+						GFP_KERNEL);
+			if (!cpus || !platforms)
+				return -ENOMEM;
+			links[n] = *fe;
+			links[n].name = devm_kasprintf(dev, GFP_KERNEL,
+						      "mm%u-dai-link",
+						      pipa_fe_order[i] + 1);
+			links[n].stream_name = devm_kasprintf(dev, GFP_KERNEL,
+							     "MultiMedia%u",
+							     pipa_fe_order[i] + 1);
+			if (!links[n].name || !links[n].stream_name)
+				return -ENOMEM;
+			cpus[0].of_node = fe->cpus->of_node;
+			cpus[0].dai_name = devm_kasprintf(dev, GFP_KERNEL,
+							 "MultiMedia%u",
+							 pipa_fe_order[i] + 1);
+			if (!cpus[0].dai_name)
+				return -ENOMEM;
+			platforms[0].of_node = fe->platforms->of_node;
+			links[n].cpus = cpus;
+			links[n].num_cpus = 1;
+			links[n].platforms = platforms;
+			links[n].num_platforms = 1;
+			links[n].codecs = &snd_soc_dummy_dlc;
+			links[n].num_codecs = 1;
+			links[n].dynamic = 1;
+			links[n].ignore_suspend = 1;
+			links[n].nonatomic = 1;
+			links[n].ignore_pmdown_time = 0;
+		}
+		links[n].id = pipa_fe_order[i];
+		n++;
+	}
+	for_each_card_prelinks(card, i, link)
+		if (link->no_pcm)
+			links[n++] = *link;
+
+	card->dai_link = links;
+	card->num_links = n;
+	dev_info(dev, "registered %d frontend and %d backend links (%d from DT)\n",
+		 (int)ARRAY_SIZE(pipa_fe_order), num_be, old_links);
+	return 0;
+}
+
 static int pipa_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -207,6 +316,9 @@ static int pipa_probe(struct platform_device *pdev)
 	card->controls = pipa_controls;
 	card->num_controls = ARRAY_SIZE(pipa_controls);
 	ret = qcom_snd_parse_of(card);
+	if (ret)
+		return ret;
+	ret = pipa_reorder_fe_links(dev, card);
 	if (ret)
 		return ret;
 	for_each_card_prelinks(card, i, link) {

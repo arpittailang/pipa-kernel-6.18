@@ -1362,3 +1362,35 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   while attach used the tgid. create_static itself now succeeds (ret 0). Next fix: all
   compat payloads use the caller tgid via fastrpc_pgid(); kernel invokes keep header
   pid 0.
+
+## P618-065 (sensor orientation CONFIRMED; audio port research and driver-side FE expansion)
+
+- Sensor orientation is confirmed working by the owner on the 03ef0bbeb build:
+  sensorservice lists bmi3x0 Accelerometer (Non-wakeup) active with recent events,
+  accelerometer_rotation = 1. The remaining AEE_EINVALIDPROCESS invokes belong to the
+  adsprpcd / attachguestos listeners, not to the accelerometer path. The full payload
+  tgid fix (48257d1b2, ci-output 3c434910e) was built but not flashed at confirmation
+  time.
+- Audio research (agents over the 4.19 OSS drop, the vendor .ko modules, the live DT
+  dump and the resources folder):
+  - The 4.19 audio source is NOT in the OSS drop (no techpack/audio, no bolero/wcd938x/
+    aw882xx). The shipping stack exists only as vendor modules (audio_q6, audio_afe,
+    audio_machine_kona, audio_aw882xx, ...) in official_vendor/lib/modules. The 6.18
+    tree already has q6core/q6afe/q6asm/q6adm/q6routing, the pipa machine driver,
+    WCD938x over SoundWire, RX/TX/VA macros and 4x AW88261.
+  - The live DTB sound node has only mm1/mm2 FE links (the 10-FE DTS edits were never
+    deployable because the DTB lives in vendor_boot). The vendor HAL opens fixed PCM
+    ids from audio_platform_info.xml: PCM 9 = MultiMedia5 (low latency), PCM 7 =
+    MultiMedia4 (offload), so the HAL cannot open its normal streams.
+  - Fix (no DTB): q6asm registers all ten FE DAIs whether or not DT lists them, and
+    pipa.c now rebuilds the link list - frontends first in kona order (MM1, MM2, MM6,
+    MM7, MM3, MM8, MM9, MM4, MM10, MM5 -> PCM 0..9), missing links synthesized from
+    the existing FE link, backends after them.
+  - Dolby: no Dolby-named KSU module exists in resources. The audio modules there are
+    pipa_audio_effects_trim (drops the effect that crashes com.miui.misound; it cannot
+    restore sound) and the A2DP policy bridge zip, which port_vendor/build.prop:397
+    itself labels the "user-validated Dolby BT fix". The Dolby stack itself is in the
+    vendor partition: DMS 2.0 HIDL service, libdlbdsservice/libdapparamstorage,
+    soundfx libhwdap/libswdap/libmisoundfx, dax-default.xml, and the ADSP
+    capi_v2_dap_cpdp.so plus MiSound resource images. Kernel dependencies are the
+    audio PD fastrpc chain (now working) and the q6/APR path.

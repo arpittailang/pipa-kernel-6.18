@@ -1255,15 +1255,17 @@ static int of_q6asm_parse_dai_data(struct device *dev,
 	struct snd_soc_dai_driver *dai_drv;
 	struct snd_soc_pcm_stream empty_stream;
 	struct device_node *node;
-	int ret, id, dir, idx = 0;
+	int ret, id, dir, idx;
 
 
-	pdata->num_dais = of_get_child_count(dev->of_node);
-	if (!pdata->num_dais) {
-		dev_err(dev, "No dais found in DT\n");
-		return -EINVAL;
-	}
-
+	/*
+	 * Register every frontend the template provides, not only the ones
+	 * listed in DT.  The vendor HAL opens fixed PCM device ids and the
+	 * pipa DTB cannot be rebuilt, so the machine driver decides which
+	 * frontend backs which link.  DT children still override direction
+	 * and compress attributes for the ids they list.
+	 */
+	pdata->num_dais = ARRAY_SIZE(q6asm_fe_dais_template);
 	pdata->dais = devm_kcalloc(dev, pdata->num_dais, sizeof(*dai_drv),
 				   GFP_KERNEL);
 	if (!pdata->dais)
@@ -1271,15 +1273,17 @@ static int of_q6asm_parse_dai_data(struct device *dev,
 
 	memset(&empty_stream, 0, sizeof(empty_stream));
 
+	for (idx = 0; idx < pdata->num_dais; idx++)
+		pdata->dais[idx] = q6asm_fe_dais_template[idx];
+
 	for_each_child_of_node(dev->of_node, node) {
 		ret = of_property_read_u32(node, "reg", &id);
-		if (ret || id >= MAX_SESSIONS || id < 0) {
+		if (ret || id >= pdata->num_dais || id < 0) {
 			dev_err(dev, "valid dai id not found:%d\n", ret);
 			continue;
 		}
 
-		dai_drv = &pdata->dais[idx++];
-		*dai_drv = q6asm_fe_dais_template[id];
+		dai_drv = &pdata->dais[id];
 
 		ret = of_property_read_u32(node, "direction", &dir);
 		if (ret)
