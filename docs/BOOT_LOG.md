@@ -1347,3 +1347,11 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   adsp_region 12 MiB, sdsp_region 8 MiB) is absent in the 6.18 DT; create_static uses the
   compat heap fallback. Next test after flashing: does sscrpcd get past apps_dev_init on
   SLPI, and which error does create_static return.
+- RESULT (flashed 73754eefe): the PD attach is no longer the blocker. INIT_ATTACH on the
+  rebinded fds returns 0 for all three daemons (sscrpcd 441 sensorspd, sscrpcd 919
+  attachguestos, adsprpcd 1258); the old AEE_EALREADY / -1 are gone. The daemon then opens
+  module handles and fails with 0x80000434 = AEE_EINVALIDPROCESS on every user-mode
+  invoke (handle 0/3/4/5, e.g. adsp_listener_init2). Cause: the header pid field carried
+  fl->client_id (the session id) for non-kernel invokes, while the downstream DSP looks
+  the process group up by the tgid that attach used. Fixed next: compat non-kernel
+  invokes send the caller tgid, kernel invokes send 0 (adsprpc.c:2167-2172).

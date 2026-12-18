@@ -1262,8 +1262,16 @@ static int fastrpc_invoke_send(struct fastrpc_session_ctx *sctx,
 	msg->client_id = fl->client_id;
 	msg->tid = current->pid;
 
-	if (kernel && !fl->from_compat)
+	if (kernel)
 		msg->client_id = 0;
+	else if (fl->from_compat)
+		/*
+		 * The downstream ABI puts the caller tgid in this header
+		 * field (adsprpc.c: msg->pid = fl->tgid) and the DSP looks
+		 * the process group up by it, so a session id is reported
+		 * as AEE_EINVALIDPROCESS.
+		 */
+		msg->client_id = task_tgid_nr(current);
 
 	msg->ctx = ctx->ctxid | fl->pd;
 	msg->handle = handle;
