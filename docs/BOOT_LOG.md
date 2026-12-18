@@ -1004,3 +1004,18 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   1. Downgrade the Bluetooth APEX and the audio framework to HIDL-capable versions, or
   2. Build/ship AIDL BT and audio core HAL shims over the existing HIDL vendor HALs.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-050 (owner correction: the 144 Hz Settings entry was visible on the same ROM with 4.19)
+
+- Owner confirms the 60/120/144/auto entry under Display settings was visible on the SAME
+  COCO ROM running the 4.19 kernel. That means the entry is not gated by the stock
+  yingtian.xml content alone; on that install the pen module's pipa.xml (and refresh
+  settings) were actually overlaid, which requires a working /product mount.
+- Revised conclusion: the difference between the working 4.19 install and the current one
+  is the module-mount mechanism (the previous install could overlay /product; KernelSU on
+  the 6.18 boot does not, and the meta-overlayfs attempt did not mount /product either -
+  P618-046).
+- Current state: the panel itself runs 144 Hz (P618-048: active mode 144.00002,
+  peak_refresh_rate=144) but the Settings chooser entry is still missing.
+- Next step: make a /product overlay work (meta-overlayfs supported flow, or a Magisk-style
+  mount in the v6 ROM), then the existing pipa.xml/yingtian.xml edit can take effect.
