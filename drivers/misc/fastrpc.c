@@ -1249,6 +1249,17 @@ cleanup_fdlist:
 	return ret;
 }
 
+/*
+ * The downstream fastrpc shell keys its process groups by the caller tgid
+ * (adsprpc.c uses fl->tgid for the attach, create, mmap and release
+ * payloads), while the upstream ABI uses the fastrpc session id.  The
+ * compat device exists to speak the downstream ABI, so translate there.
+ */
+static int fastrpc_pgid(struct fastrpc_user *fl)
+{
+	return fl->from_compat ? task_tgid_nr(current) : fl->client_id;
+}
+
 static int fastrpc_invoke_send(struct fastrpc_session_ctx *sctx,
 			       struct fastrpc_invoke_ctx *ctx,
 			       u32 kernel, uint32_t handle)
@@ -1259,19 +1270,8 @@ static int fastrpc_invoke_send(struct fastrpc_session_ctx *sctx,
 	int ret;
 
 	cctx = fl->cctx;
-	msg->client_id = fl->client_id;
+	msg->client_id = kernel ? 0 : fastrpc_pgid(fl);
 	msg->tid = current->pid;
-
-	if (kernel)
-		msg->client_id = 0;
-	else if (fl->from_compat)
-		/*
-		 * The downstream ABI puts the caller tgid in this header
-		 * field (adsprpc.c: msg->pid = fl->tgid) and the DSP looks
-		 * the process group up by it, so a session id is reported
-		 * as AEE_EINVALIDPROCESS.
-		 */
-		msg->client_id = task_tgid_nr(current);
 
 	msg->ctx = ctx->ctxid | fl->pd;
 	msg->handle = handle;
@@ -1449,7 +1449,7 @@ static int fastrpc_init_create_static_process_impl(struct fastrpc_user *fl,
 		err = PTR_ERR(name);
 		goto err;
 	}
-	inbuf.client_id = fl->client_id;
+	inbuf.client_id = fastrpc_pgid(fl);
 	inbuf.namelen = init->namelen;
 	inbuf.pageslen = 0;
 
@@ -1564,7 +1564,7 @@ static int fastrpc_init_create_process_impl(struct fastrpc_user *fl,
 		goto err;
 	}
 
-	inbuf.client_id = fl->client_id;
+	inbuf.client_id = fastrpc_pgid(fl);
 	inbuf.namelen = strlen(current->comm) + 1;
 	inbuf.filelen = init->filelen;
 	inbuf.pageslen = 1;
@@ -1685,17 +1685,16 @@ static int fastrpc_release_current_dsp_process(struct fastrpc_user *fl)
 {
 	struct fastrpc_invoke_args args[1];
 	/*
-	 * The downstream PROCESS_GROUP release payload is the caller tgid
-	 * (adsprpc.c releases with fl->tgid), symmetric with the attach
-	 * payload.  Sending the fastrpc session id instead leaves the DSP
-	 * process group alive, so every later attach to it fails with
-	 * AEE_EALREADY (0x8000041a).
+	 * The downstream ABI releases with the same process-group id it
+	 * attached with (adsprpc.c releases fl->tgid).  A mismatched id
+	 * leaves the DSP process group alive, so every later attach to it
+	 * fails with AEE_EALREADY (0x8000041a).
 	 */
-	int tgid = task_tgid_nr(current);
+	int pgid = fastrpc_pgid(fl);
 	u32 sc;
 
-	args[0].ptr = (u64)(uintptr_t) &tgid;
-	args[0].length = sizeof(tgid);
+	args[0].ptr = (u64)(uintptr_t) &pgid;
+	args[0].length = sizeof(pgid);
 	args[0].fd = -1;
 	sc = FASTRPC_SCALARS(FASTRPC_RMID_INIT_RELEASE, 1, 0);
 
@@ -1982,7 +1981,7 @@ static int fastrpc_req_munmap_impl(struct fastrpc_user *fl, struct fastrpc_buf *
 	int err;
 	u32 sc;
 
-	req_msg.client_id = fl->client_id;
+	req_msg.client_id = fastrpc_pgid(fl);
 	req_msg.size = buf->size;
 	req_msg.vaddr = buf->raddr;
 
@@ -2076,7 +2075,7 @@ static int fastrpc_req_mmap_impl(struct fastrpc_user *fl,
 		return err;
 	}
 
-	req_msg.client_id = fl->client_id;
+	req_msg.client_id = fastrpc_pgid(fl);
 	req_msg.flags = req->flags;
 	req_msg.vaddr = req->vaddrin;
 	req_msg.num = sizeof(pages);
@@ -2162,7 +2161,7 @@ static int fastrpc_req_mem_unmap_impl(struct fastrpc_user *fl, struct fastrpc_me
 		return -EINVAL;
 	}
 
-	req_msg.client_id = fl->client_id;
+	req_msg.client_id = fastrpc_pgid(fl);
 	req_msg.len = map->len;
 	req_msg.vaddrin = map->raddr;
 	req_msg.fd = map->fd;
@@ -2213,7 +2212,7 @@ static int fastrpc_mem_map_impl(struct fastrpc_user *fl,
 		return err;
 	}
 
-	req_msg.client_id = fl->client_id;
+	req_msg.client_id = fastrpc_pgid(fl);
 	req_msg.fd = req->fd;
 	req_msg.offset = req->offset;
 	req_msg.vaddrin = req->vaddrin;

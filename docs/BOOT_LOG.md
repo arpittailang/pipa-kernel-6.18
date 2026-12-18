@@ -1355,3 +1355,10 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   fl->client_id (the session id) for non-kernel invokes, while the downstream DSP looks
   the process group up by the tgid that attach used. Fixed next: compat non-kernel
   invokes send the caller tgid, kernel invokes send 0 (adsprpc.c:2167-2172).
+- RESULT 2 (flashed 03ef0bbeb): the header tgid alone is not enough - user invokes
+  still return AEE_EINVALIDPROCESS. The session-id key is also in the create,
+  create_static, mmap, munmap, mem_map and mem_unmap payloads (inbuf.client_id,
+  req_msg.client_id), so the DSP registered the process group under the session id
+  while attach used the tgid. create_static itself now succeeds (ret 0). Next fix: all
+  compat payloads use the caller tgid via fastrpc_pgid(); kernel invokes keep header
+  pid 0.
