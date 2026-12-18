@@ -764,3 +764,30 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   `cmdsize=64/96/128` submissions returning 0 (or a different, diagnosable error) instead of
   -EFAULT, and no infinite waittimestamp on the next timestamp.
 - No flash, no data wipe yet in this entry.
+
+## P618-040 (B4a VERIFIED: cmdlist size clamp fixes the -EFAULT and the Control Center hang)
+
+- Build: CI run for 8ee4a137d, ci-output 3f075777, Image SHA-256
+  5192bd313ca5c0c623339312bd34e21812792355415bcbb6c1afa595136c3872 (matches ci-out/SHA256SUMS).
+- Boot image: repacked from the running KernelSU boot (cmdline kernelsu.allow_shell=1 kept) with
+  magiskboot on device; kernel inside the repacked image verified by unpack+hash = the CI Image
+  hash above. Flashed image `capture/ksu-patch/boot_b_8ee4a137d.img` SHA-256
+  dd8c5bdea6731fa5aa27987abc0c24417631b5640ad2b115f59e8131bb037a57 to slot B only.
+  Recovery image remains the previous boot (42b149def52017377d3128f535640622e8451f5ee86538d3449919aa283abe37).
+- First repack attempt (16:00) had the kernel written before magiskboot unpack overwrote it, so
+  the first flash still ran the old kernel (uname -v unchanged). Corrected repack order,
+  verified the embedded kernel hash before re-flashing.
+- Boot: sys.boot_completed=1, uname -v `Fri Dec 18 10:21:25 UTC 2026` (new CI build),
+  release 6.18.68-android16-6-g3a452cfdd7ca-Elaina-4k, KernelSU root still active
+  (u:r:ksu:s0).
+- Verification capture `p25.sh` (3 min, CC loop, kprobes on kgsl_ioctl_gpu_command entry/exit):
+  - before (p24, old kernel): cmdsize/count 64/2, 96/3, 128/4, 160/5 -> -EFAULT (thousands);
+    32/1 -> 0.
+  - after (p25, new kernel): 32/1 -> 0 (4372), 64/2 -> 0 (443), 96/3 -> 0 (1600),
+    128/4 -> 0 (749), 160/5 -> 0 (2). Zero -EFAULT, zero stuck waits (no result=-512).
+  - Owner confirmed the Control Center works after the flash.
+- Result: PASS. Root cause CONFIRMED: 4.19 `kgsl_copy_from_user` copied only
+  `min(cmdsize, sizeof(struct kgsl_command_object))`; 6.18 `copy_struct_from_user` read and
+  zero-checked the tail, so the vendor's larger cmdsize returned -EFAULT, the timestamp was
+  never queued, and RenderThread waited forever in waittimestamp -> SystemUI input ANR.
+- No data wipe, no SELinux change, slot B only.

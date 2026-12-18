@@ -26,7 +26,11 @@ decision; GATE FAIL = do not build.
 - Change under test: clamp `size` to `sizeof(struct kgsl_command_object)` in
   `kgsl_drawobj_cmd_add_cmdlist` (restores 4.19 semantics, stride unchanged). Built via CI,
   flash slot B, verify the -EFAULT disappears in a p24-style capture. One KGSL change only.
-- Gate: HOLD until the clamped-size build passes the multi-IB submission test.
+- Result 2026-12-18 (P618-040): PASS. CI build 8ee4a137d (Image 5192bd31...), flashed slot B
+  (boot_b_8ee4a137d dd8c5bde...). p25 capture: every multi-IB submission (64/2, 96/3, 128/4,
+  160/5) now returns 0; zero -EFAULT; zero stuck waits; owner confirmed Control Center works.
+- Gate: PASS for the cmdlist size-compat change. Remaining KGSL items (memlist/synclist tail
+  check, dispatcher/preemption differences) stay HOLD as separate one-change builds.
 
 ## 2. ADSP RPC - fastrpc compat vs downstream adsprpc
 
