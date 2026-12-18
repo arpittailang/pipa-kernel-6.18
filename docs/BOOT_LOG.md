@@ -1019,3 +1019,21 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   peak_refresh_rate=144) but the Settings chooser entry is still missing.
 - Next step: make a /product overlay work (meta-overlayfs supported flow, or a Magisk-style
   mount in the v6 ROM), then the existing pipa.xml/yingtian.xml edit can take effect.
+
+## P618-051 (meta-overlayfs flow WORKS: /product yingtian.xml overlaid with 144 Hz)
+
+- Continued the documented meta-overlayfs flow: rebuilt the pen module zip with the
+  144 Hz service.sh and an added product/etc/device_features/yingtian.xml (with
+  <item>144</item> in fpsList), installed it through `ksud` while the metamodule was
+  active (metainstall copies content into modules.img with mirrored contexts), rebooted.
+- VERIFIED after boot (sys.boot_completed=1):
+  - /product/etc/device_features/yingtian.xml now contains <item>144</item> (overlay applied),
+  - peak_refresh_rate=144.0, persist.sys.smartpower.limit.max.refresh.rate=144,
+  - mActiveSfDisplayMode = DisplayMode id=1 peakRefreshRate=144.00002.
+  Owner to confirm the 144 Hz entry in Settings -> Display.
+- Bluetooth module (pipa_bt_aidl_gap): cannot be made functional by rewriting. The blocker is
+  the missing compiled AIDL IBluetoothHci HAL binary, not module compatibility with 6.18; a
+  KSU module can only overlay files. The draft module stays sepolicy-only and its README now
+  documents the v6 shim options (AIDL default HAL over the vendor UART, an AIDL-to-HIDL
+  proxy, or an APEX downgrade).
+- No kernel change, no flash, no data wipe in this entry.
