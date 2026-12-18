@@ -2730,9 +2730,7 @@ static int fastrpc_compat_device_register(struct device *dev,
 		name = is_secured ? "adsprpc-smd-secure" : "adsprpc-smd";
 		break;
 	case SDSP_DOMAIN_ID:
-		if (is_secured)
-			return 0;
-		name = "sdsprpc-smd";
+		name = is_secured ? "sdsprpc-smd-secure" : "sdsprpc-smd";
 		break;
 	default:
 		return 0;
