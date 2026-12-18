@@ -106,3 +106,37 @@ module item.
 
 Rollback for the video module: remove /data/adb/modules/pipa_sw_video_decode and reboot;
 /vendor/etc/media_codecs_c2.xml returns to the stock QTI codec list.
+
+## Sensors plan (2026-12-18): port the 4.19 SSC/fastrpc chain
+
+State: there is no accelerometer as a direct IIO device; SSC runs on the DSP and the
+userspace daemons reach it over fastrpc. `dumpsys sensorservice` reports "No Sensors on
+the device". `fastrpc.c:1730` "No session available" means fastrpc_session_alloc() found
+no free valid session.
+
+Comparison 4.19 (downstream `adsprpc.c`) vs 6.18 (mainline `fastrpc.c`):
+- 6.18 creates sessions only from `qcom,fastrpc-compute-cb` DT children
+  (`fastrpc_cb_probe`, fastrpc.c:2758-2762). The pipa ADSP node has exactly 3 CBs and no
+  `qcom,nsessions`, so the pool is 3, and every open of /dev/adsprpc-smd holds one until
+  close (fastrpc.c:1728-1735). sscrpcd (2 processes), adsprpcd and adsprpcd_audiopd are
+  >=4 concurrent consumers, so the pool is exhausted instantly (EBUSY lines appear the
+  moment the CBs probe).
+- 4.19 had 9 sessions ("8 compute, 1 cpz"), separate secure sessions, a reserved
+  remoteheap shared-dma-pool assigned to `qcom,adsp-remoteheap-vmid = <22 37>`,
+  PDR/service-locator PD attach for sensors/audio, and user-memory create_static.
+  Stock SSC for sensors runs on SLPI, not ADSP.
+
+Ranked experiments (cheapest first, each reversible):
+1. DT `qcom,nsessions = <2>` on an ADSP compute-cb (6 sessions, cap 14) to remove EBUSY
+   contention. Low risk.
+2. Add the 12 MiB reserved heap + `memory-region` + `qcom,vmids = <22 37>` to the ADSP
+   fastrpc node so create_static can assign the heap to the DSP. Medium risk.
+3. PDR client for the sensor PD (pdr_interface) and gate attach on PD-up. Medium-high.
+4. create_static honoring the vendor ION fd, and a legacy ION free-ioctl shim. Medium.
+5. Secure CB fidelity and hyp_assign port: NOT portable cleanly with the current SMMU
+   code; deprioritized.
+
+Live checks without reboot: count /dev/adsprpc-smd holders under /proc/*/fd, kprobe
+fastrpc_device_open / fastrpc_session_alloc / fastrpc_internal_invoke. Note: opening
+/dev/adsprpc-smd from a shell can block, so use kprobes rather than a manual open.
+
