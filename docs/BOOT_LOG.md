@@ -417,3 +417,18 @@ Owner priority order set on 2026-12-18: (1) auto sensor orientation, (2) jitteri
   (b) drive create_static first with the vendor-supplied ION memory so the PD exists before
   attach; (c) port the downstream driver. None is a quick fix; (a)/(b) need kernel work.
 - No functional change in this entry.
+
+## P618-026 (C2 encoder "Interface is not initialized" - investigation)
+
+- The QTI Codec2 implementation is 32-bit: /vendor/lib/libqcodec2_{base,basecodec,core,platform,utils,v4l2codec}.so,
+  used by media.hwcodec (vendor.qti.media.c2@1.0-service).
+- libqcodec2_v4l2codec.so contains the hardcoded device paths /dev/video32 and /dev/video33
+  (downstream venus node indices), while mainline venus exposes /dev/video0 (decoder) and
+  /dev/video1 (encoder) - a real ABI/expectation mismatch.
+- Test: created /dev/video32 -> video0 and /dev/video33 -> video1 at runtime and restarted
+  media.hwcodec. Result: c2.qti.avc.encoder is still created with "Interface is not initialized",
+  and screenrecord still fails to configure. fd sampling of media.hwcodec during creation and a
+  kprobe on v4l2_open show the process never opens any V4L2 device at all, so the failure happens
+  before device open. No linker/dlopen errors in logcat. The runtime symlinks were removed again.
+- Status: root cause UNKNOWN (needs disassembly of the QC2V4l2Codec init path with the recovered
+  .gnu_debugdata symbols). Video encode/decode NOT working; playback NOT TESTED.
