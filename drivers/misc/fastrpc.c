@@ -2921,7 +2921,7 @@ static void fastrpc_pdr_lookup(struct fastrpc_pdr *fpdr)
 	if (fpdr->pds || fpdr->retries++ > 30)
 		return;
 
-	fpdr->pds = pdr_add_lookup(fpdr->pdr, fpdr->name, "tms/servreg");
+	fpdr->pds = pdr_add_lookup(fpdr->pdr, "tms/servreg", fpdr->name);
 	if (IS_ERR(fpdr->pds)) {
 		/* The SERVREG locator is usually not up before the DSP boots */
 		fpdr->pds = NULL;
