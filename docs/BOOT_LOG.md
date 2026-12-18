@@ -507,3 +507,16 @@ Owner priority order set on 2026-12-18: (1) auto sensor orientation, (2) jitteri
 - Next: snapshot-on-ANR capture - enable a small kgsl event set with a 64 MB buffer and dump the
   trace the moment `am_anr systemui` appears in the events log, so the buffer keeps the seconds
   before the ANR without wrapping loss.
+
+## P618-030 (snapshot-on-ANR tooling ready; ANR did not reproduce in two 150 s runs)
+
+- Built /data/local/tmp/p20-snapshot-on-anr.sh (kept in capture/p0-20261218): enables only
+  kgsl_waittimestamp_entry/exit, adreno_drawctxt_wait_start/done, adreno_cmdbatch_submitted/retired,
+  kgsl_fire_event, kgsl_irq with a 64 MB buffer, and dumps the trace the moment `am_anr systemui`
+  appears in the events log.
+- Two aggressive CC open/tap/close runs (150 s each) completed without a SystemUI ANR, so no
+  snapshot was taken (no wrap: the full traces are in p20-nosnap.txt, 618 KB; zero
+  kgsl_waittimestamp events, i.e. the teardown path was not exercised in those runs).
+- The ANR is nondeterministic (3 occurrences earlier, 0 in the last two attempts). The tooling
+  is in place to capture the stuck timestamp on the next occurrence.
+- No functional change.
