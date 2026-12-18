@@ -123,6 +123,9 @@ obj-$(CONFIG_THERMAL)		+= thermal/
 obj-$(CONFIG_WATCHDOG)		+= watchdog/
 obj-$(CONFIG_MD)		+= md/
 obj-$(CONFIG_BT)		+= bluetooth/
+# The pipa btpower driver lives in drivers/bluetooth but must be built into
+# vmlinux even when CONFIG_BT=m (the vendor BT HAL uses it via /dev/btpower).
+obj-$(CONFIG_PIPA_BT_POWER)	+= bluetooth/
 obj-$(CONFIG_ACCESSIBILITY)	+= accessibility/
 obj-$(CONFIG_ISDN)		+= isdn/
 obj-$(CONFIG_EDAC)		+= edac/
