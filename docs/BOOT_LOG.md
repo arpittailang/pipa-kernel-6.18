@@ -1037,3 +1037,19 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   documents the v6 shim options (AIDL default HAL over the vendor UART, an AIDL-to-HIDL
   proxy, or an APEX downgrade).
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-052 (refresh-rate switching verified; pen-module watchdog removed)
+
+- Owner confirmed the 60/120/144 options appeared in Settings. Switching tested via adb:
+  - `cmd display set-user-preferred-display-mode`: applied 60 Hz once (mode id=3), later
+    calls for 120/144 did not re-apply; `reset-user-preferred-display-mode` is not
+    supported by this build.
+  - The settings path the UI uses WORKS: peak_refresh_rate 60 -> mode id=3 (60.000004 Hz),
+    120 -> id=0 (120.00001), 144 -> id=1 (144.00002), verified from
+    `mActiveSfDisplayMode` after each step.
+- The pen module's service.sh pinned 144 Hz every 4 s and would have overridden the
+  owner's choice. It was replaced with a neutral version (pen/keyboard init and stylus sync
+  only, md5 3d888325abb84715e05e95534ba720a8); effective on the next boot.
+- Note: /data/adb/modules is intermittently EACCES in su mount namespaces on this boot;
+  the write succeeded via `su -M` after retries.
+- No kernel change, no flash, no data wipe in this entry.
