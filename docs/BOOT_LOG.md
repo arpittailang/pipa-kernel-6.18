@@ -682,3 +682,34 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   `adreno_dispatcher_issuecmds`/`adreno_ringbuffer_submitcmd` plus gpu_command and
   waittimestamp args/returns, 128 MB buffer, dump at the stuck wait.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-037 (p23: stuck wait is the NEXT timestamp whose submission fails with -EFAULT)
+
+- Capture: `p23.sh` run as root, 128 MB buffer, tracing started before a SystemUI
+  restart (pie 21413 -> 31710) so the whole process lifetime is in the trace (97 MB captured,
+  trigger `stuck-wait`, artifacts pulled to `capture/ksu-patch/p23/`). Probes: kprobes on
+  `_retire_timestamp`/`_retire_timestamp_only`/`adreno_dispatcher_issuecmds`/
+  `adreno_ringbuffer_submitcmd`/`kgsl_drawobj_bind_callback` plus gpu_command/waittimestamp
+  args and returns; all KGSL submission/sync/mem/context/fault events enabled.
+- Evidence (RenderThread-31802, ctx=4):
+  - 1534.652: ts=40943 queued, submitted, retired normally (curr_ts=40943).
+  - From 1534.661: repeated `kgsl_ioctl_gpu_command` calls with user timestamp 40944
+    (cmds=2..4, syncs=1). Every call returns -EFAULT (kretprobe ret=-14); no
+    `adreno_cmdbatch_queued` for ts=40944 is ever emitted.
+  - Vendor logcat at the same time: `Adreno-GSL: <gsl_ldd_control:565>: ioctl fd 113 code
+    0xc040094a (IOCTL_KGSL_GPU_COMMAND) failed: errno 14 Bad address`.
+  - Afterwards `kgsl_waittimestamp_entry ctx=4 curr_ts=40943 ts=40944 timeout=4294967295`,
+    interrupted (-512) and retried forever -> SystemUI input ANR.
+  - Memory frees on past timestamps complete immediately in the same run
+    (`kgsl_mem_timestamp_queue ... free_ts=408xx` followed by
+    `kgsl_mem_timestamp_free ... free_ts=0`), so the free path itself works.
+- Conclusion: the stuck timestamp is the next *user* timestamp the vendor is trying to submit;
+  the submission fails in a `copy_from_user` of the gpu_command lists, and the vendor waits on
+  the timestamp anyway. Root cause is why the user pointer becomes unreadable on 6.18
+  (UNPROVEN: stale/unmapped ibdesc or sync buffer in the vendor, possibly tied to free timing
+  differences between the trees).
+- Next: p24 - kprobes fetch all gpu_command pointers/sizes plus the per-entry copy functions
+  (`kgsl_drawobj_cmd_add_ibdesc_list`/`_add_ibdesc`/
+  `kgsl_drawobj_sync_add_syncpoints`/`_add_sync`), and at trigger dump the RenderThread
+  process maps to check whether the failing pointer range is mapped.
+- No kernel change, no flash, no data wipe in this entry.
