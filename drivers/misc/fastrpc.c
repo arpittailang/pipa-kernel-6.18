@@ -21,6 +21,7 @@
 #include <linux/scatterlist.h>
 #include <linux/slab.h>
 #include <linux/firmware/qcom/qcom_scm.h>
+#include <linux/soc/qcom/pdr.h>
 #include <uapi/misc/fastrpc.h>
 #include <linux/of_reserved_mem.h>
 
@@ -288,6 +289,7 @@ struct fastrpc_channel_ctx {
 	struct fastrpc_device *fdevice;
 	struct fastrpc_device *compat_fdevice;
 	struct fastrpc_device *compat_secure_fdevice;
+	struct fastrpc_pdr *pdr;
 	struct list_head invoke_interrupted_mmaps;
 	bool secure;
 	bool unsigned_support;
@@ -298,6 +300,14 @@ struct fastrpc_device {
 	struct fastrpc_channel_ctx *cctx;
 	struct miscdevice miscdev;
 	bool secure;
+};
+
+struct fastrpc_pdr {
+	struct pdr_handle *pdr;
+	struct pdr_service *pds;
+	struct device *dev;
+	const char *name;
+	bool up;
 };
 
 struct fastrpc_user {
@@ -2886,6 +2896,56 @@ static int fastrpc_get_domain_id(const char *domain)
 	return -EINVAL;
 }
 
+static void fastrpc_pdr_status_cb(int state, char *service_path, void *priv)
+{
+	struct fastrpc_pdr *fpdr = priv;
+
+	switch (state) {
+	case SERVREG_SERVICE_STATE_UP:
+		fpdr->up = true;
+		break;
+	case SERVREG_SERVICE_STATE_DOWN:
+		fpdr->up = false;
+		break;
+	default:
+		break;
+	}
+	dev_info(fpdr->dev, "%s state 0x%x (%s)\n", fpdr->name, state,
+		 fpdr->up ? "up" : "down");
+}
+
+static int fastrpc_pdr_register(struct fastrpc_channel_ctx *cctx,
+			       struct device *rdev, u32 domain_id)
+{
+	struct fastrpc_pdr *fpdr;
+	const char *name;
+
+	if (domain_id == ADSP_DOMAIN_ID)
+		name = "msm/adsp/sensor_pd";
+	else if (domain_id == SDSP_DOMAIN_ID)
+		name = "msm/slpi/sensor_pd";
+	else
+		return 0;
+
+	fpdr = devm_kzalloc(rdev, sizeof(*fpdr), GFP_KERNEL);
+	if (!fpdr)
+		return -ENOMEM;
+	fpdr->dev = rdev;
+	fpdr->name = name;
+	fpdr->pdr = pdr_handle_alloc(fastrpc_pdr_status_cb, fpdr);
+	if (!fpdr->pdr)
+		return -ENOMEM;
+	fpdr->pds = pdr_add_lookup(fpdr->pdr, name, "tms/servreg");
+	if (IS_ERR(fpdr->pds)) {
+		int err = PTR_ERR(fpdr->pds);
+
+		pdr_handle_release(fpdr->pdr);
+		return err;
+	}
+	cctx->pdr = fpdr;
+	return 0;
+}
+
 static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
 				     struct device *rdev, u32 domain_id)
 {
@@ -2975,6 +3035,10 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
 
 	secure_dsp = !(of_property_read_bool(rdev->of_node, "qcom,non-secure-domain"));
 	data->secure = secure_dsp;
+
+	err = fastrpc_pdr_register(data, rdev, domain_id);
+	if (err)
+		dev_warn(rdev, "failed to register PDR client: %d\n", err);
 
 	switch (domain_id) {
 	case ADSP_DOMAIN_ID:
@@ -3084,6 +3148,11 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
 
 	if (cctx->secure_fdevice)
 		misc_deregister(&cctx->secure_fdevice->miscdev);
+
+	if (cctx->pdr) {
+		pdr_handle_release(cctx->pdr->pdr);
+		cctx->pdr = NULL;
+	}
 
 	list_for_each_entry_safe(buf, b, &cctx->invoke_interrupted_mmaps, node)
 		list_del(&buf->node);
