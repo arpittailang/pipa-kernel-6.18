@@ -520,3 +520,32 @@ Owner priority order set on 2026-12-18: (1) auto sensor orientation, (2) jitteri
 - The ANR is nondeterministic (3 occurrences earlier, 0 in the last two attempts). The tooling
   is in place to capture the stuck timestamp on the next occurrence.
 - No functional change.
+
+## P618-031 (real 4.19 source obtained; deep 4.19-vs-6.18 comparison and COCO compatibility reports)
+
+- CORRECTION to P618-029 and to earlier "4.19 identical" claims: `_ref/ksrc_exact` and
+  `_ref/kernel_5cfb321e.tar.gz` are ACK 6.12/6.18 lineage, not 4.19, so those comparisons compared
+  the 6.18 tree with itself. The real 4.19 source is now extracted at `_ref/pipa-419-oss` from
+  MiCode `Xiaomi_Kernel_OpenSource` branch `pipa-t-oss` (full tarball fetched, 170.5 MB, extracted
+  drivers/gpu/msm, drivers/gpu/drm/msm, drivers/char, drivers/media/platform/msm,
+  drivers/soc/qcom, sound/soc, techpack/display, techpack/video).
+- New reports (docs/):
+  - `419_VS_618_KERNEL_COMPARISON.md` - KGSL, display, media, camera, sensors/ADSP, audio/Dolby.
+  - `COCO_ROM_419_COMPAT_MATRIX.md` - what the COCO ROM calls, what 4.19 answered, what 6.18 lacks.
+  - `ROOT_CAUSE_AND_FIX_PLAN.md` - ranked root causes and the one-change-at-a-time fix plan.
+- Key confirmed source-level findings:
+  - KGSL: 6.18 pagetable switch uses the KGSL context id instead of CONTEXTIDR and omits
+    `cp_invalidate_state` (4.19 `adreno_iommu.c:254-349`); 6.18 removed the 4.19 software
+    fault-detect timer (4.19 `adreno_dispatch.c:150-169,2602-2628`); preemption postamble differs
+    (4.19 `adreno_a6xx_preempt.c:556-569,796-815`). Ranked LIKELY causes for the stuck
+    waittimestamp; exact mechanism still UNPROVEN without the ANR snapshot.
+  - Display: 4.19 halves DSC `pic_width` for dual-DSI (`dsi_panel.c:4558-4561`), 6.18 writes the
+    full 1800 (`dsi_host.c:1048`) while the panel declares 2 slices; 4.19 always sends 0x28/0x10
+    with delays on panel off (`dsi_panel.c:5333`, DTBO:10818), 6.18 skips them and cuts rails;
+    4.19 commit tail runs on per-CRTC SCHED_FIFO threads and waits the VSYNC IRQ, 6.18 polls the
+    CTL flush register; 4.19 exposes SDE composer properties/ioctls that 6.18 does not.
+  - COCO ROM: the confirmed gaps are SDE composer ABI, ADSP sensor PD/PDR + ION heaps,
+    /dev/video32/33 + CVP, camera KMD, and audio WSA/SLIMbus/WCD-DSP interfaces.
+- No kernel change, no flash, no data wipe in this entry. Next: run diagnostics A1-A5 from
+  `ROOT_CAUSE_AND_FIX_PLAN.md` (KGSL ANR snapshot first), then B1 (dual-DSI DSC width) as the
+  first isolated kernel experiment.
