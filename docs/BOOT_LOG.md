@@ -713,3 +713,40 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   `kgsl_drawobj_sync_add_syncpoints`/`_add_sync`), and at trigger dump the RenderThread
   process maps to check whether the failing pointer range is mapped.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-038 (ROOT CAUSE CANDIDATE: cmdsize > sizeof(kgsl_command_object) is rejected by 6.18, accepted by 4.19)
+
+- Capture: `p24.sh` run as root with 128 MB buffer from before a SystemUI restart (pie 8230 ->
+  11901), trigger `timeout-20min` (no stuck wait this run) - but the failing submissions are in
+  the trace. Artifacts: `capture/ksu-patch/p24/` (87 MB trace).
+- kprobe on `kgsl_ioctl_gpu_command` fetching `cmdlist/cmdsize/numcmds/objlist/objsize/
+  numobjs/synclist/syncsize/numsyncs/context_id/timestamp`, plus a kretprobe on the return.
+  Paired cmdsize/count -> return value over the whole run:
+  - cmdsize=32,  count=1 -> ret=0      (6655)
+  - cmdsize=64,  count=2 -> ret=-14    (2381)
+  - cmdsize=96,  count=3 -> ret=-14    (9543)
+  - cmdsize=128, count=4 -> ret=-14    (4619)
+  - cmdsize=160, count=5 -> ret=-14    (5)
+  - (one 96/3 succeeded)
+  The vendor logcat confirms: `Adreno-GSL: ioctl ... IOCTL_KGSL_GPU_COMMAND failed: errno 14
+  Bad address`.
+- Source proof of the 4.19-vs-6.18 difference:
+  - 4.19 `kgsl.h:597-606` `kgsl_copy_from_user(dest, src, ksize, usize)`: `copy =
+    min(ksize, usize)`; copies only that, never touches the remaining user bytes.
+  - 6.18 `kgsl_drawobj.c:1466-1503` `kgsl_drawobj_cmd_add_cmdlist` calls
+    `copy_struct_from_user(&obj, sizeof(obj)=24, ptr, size)`: when `size > 24` the kernel
+    copies 24 bytes and then `check_zeroed_user(ptr+24, size-24)` - it READS the tail. A fault
+    there returns -EFAULT, non-zero data returns -E2BIG.
+  - The vendor submits 32-byte-stride IB descriptors with `cmdsize = count*32` (0x20/0x40/0x60/
+    0x80/0xa0). 4.19 copied 24 bytes per entry and never read the tail, so it worked; 6.18 reads
+    the tail and the submission fails. Same pattern exists in
+    `kgsl_ioctl_gpu_command` -> `kgsl_drawobj_cmd_add_memlist` (objsize) and
+    `kgsl_drawobj_sync_add_synclist` (syncsize).
+- Consequence: the vendor retries the failed submit, never gets timestamp 40944 (or 37xxx)
+  queued, then blocks forever in `IOCTL_KGSL_DEVICE_WAITTIMESTAMP_CTXTID` on that timestamp ->
+  RenderThread ANR -> Control Center / StatusBar / NotificationShade hangs.
+- Candidate single fix (NOT built or flashed yet): in the 6.18 list parsers, clamp the effective
+  user size to the kernel struct size before `copy_struct_from_user` (restoring 4.19
+  semantics), i.e. `size = min(size, sizeof(obj))` in `kgsl_drawobj_cmd_add_cmdlist` (and the
+  same guard for memlist/synclist), keeping the existing stride of `sizeof(obj)`.
+- No kernel change, no flash, no data wipe in this entry.
