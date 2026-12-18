@@ -839,6 +839,30 @@
 	dai@1 {
 		reg = <MSM_FRONTEND_DAI_MULTIMEDIA2>;
 	};
+	dai@2 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA3>;
+	};
+	dai@3 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA4>;
+	};
+	dai@4 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA5>;
+	};
+	dai@5 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA6>;
+	};
+	dai@6 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA7>;
+	};
+	dai@7 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA8>;
+	};
+	dai@8 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA9>;
+	};
+	dai@9 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA10>;
+	};
 };
 
 &q6afedai {
@@ -891,6 +915,53 @@
 	mm2-dai-link {
 		link-name = "MultiMedia2";
 		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA2>; };
+	};
+
+	/*
+	 * The QTI audio HAL opens fixed PCM device ids and routes each one
+	 * through the mixer control of the same frontend name. Its
+	 * low-latency path opens PCM 9 and sets "MultiMedia5 Mixer", so the
+	 * MultiMedia5 frontend has to sit at dai-link index 9; the other
+	 * frontends fill indices 2..8.
+	 */
+	mm3-dai-link {
+		link-name = "MultiMedia3";
+		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA3>; };
+	};
+
+	mm4-dai-link {
+		link-name = "MultiMedia4";
+		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA4>; };
+	};
+
+	mm6-dai-link {
+		link-name = "MultiMedia6";
+		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA6>; };
+	};
+
+	mm7-dai-link {
+		link-name = "MultiMedia7";
+		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA7>; };
+	};
+
+	mm8-dai-link {
+		link-name = "MultiMedia8";
+		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA8>; };
+	};
+
+	mm9-dai-link {
+		link-name = "MultiMedia9";
+		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA9>; };
+	};
+
+	mm10-dai-link {
+		link-name = "MultiMedia10";
+		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA10>; };
+	};
+
+	mm5-dai-link {
+		link-name = "MultiMedia5";
+		cpu { sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA5>; };
 	};
 
 	speaker-dai-link {

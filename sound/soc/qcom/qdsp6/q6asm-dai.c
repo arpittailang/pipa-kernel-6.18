@@ -1241,6 +1241,8 @@ static struct snd_soc_dai_driver q6asm_fe_dais_template[] = {
 	Q6ASM_FEDAI_DRIVER(6),
 	Q6ASM_FEDAI_DRIVER(7),
 	Q6ASM_FEDAI_DRIVER(8),
+	Q6ASM_FEDAI_DRIVER(9),
+	Q6ASM_FEDAI_DRIVER(10),
 };
 
 static const struct snd_soc_dai_ops q6asm_dai_ops = {
