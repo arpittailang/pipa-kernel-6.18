@@ -584,3 +584,15 @@ Owner priority order set on 2026-12-18: (1) auto sensor orientation, (2) jitteri
   - A2 (DSC PPS bytes) and A3 (panel off-sequence) NOT TESTED yet.
 - No data wipe, no SELinux change. boot_b was written from a hash-verified image with the
   previous boot_b retained as recovery.
+
+## P618-033 (A1 attempt: no ANR snapshot; CC interaction hang reproduced without am_anr)
+
+- Ran the p20 snapshot-on-ANR script as root (kgsl_waittimestamp/drawctxt/cmdbatch/irq events,
+  64 MB buffer) and drove 15 Control Center open/tap/close cycles.
+- Result: the host adb shell running the loop did not return within 240 s (the UI hang
+  reproduced), but no `am_anr systemui` event was logged, so no snapshot was taken (trace had
+  17 lines, zero KGSL events). The script itself was then found frozen with tracing_on=1 -
+  consistent with device suspend stopping its sleep timer - and was killed and cleaned up
+  (tracing_on=0, events disabled).
+- A1 is NOT CAPTURED yet. Next: keep the screen awake (`svc power stayon true`) and also trigger
+  the snapshot on input-dispatch timeout events, not only on am_anr.
