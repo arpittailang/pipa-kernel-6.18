@@ -401,3 +401,19 @@ Owner priority order set on 2026-12-18: (1) auto sensor orientation, (2) jitteri
 - So the long blocks are the panel disable/enable sequences (the nt36532 driver has several
   120 ms waits), not fence waits; whether the sequences can be shortened without panel risk is
   UNPROVEN.
+
+## P618-025 (why sensors attach is rejected: the stock stack waits on PDR)
+
+- The stock pipa DT (official vendor_boot DTB, _ref/official_vendor_boot_dtb.txt) declares
+  `qcom,fastrpc-adsp-sensors-pdr` and `qcom,fastrpc-adsp-audio-pdr` on the ADSP fastrpc node.
+  The downstream driver (sensors_src/adsprpc.c:5168) waits for the sensor PD through the
+  service-locator/PDR framework ("msm/adsp/sensor_pd") when that property is set, before the
+  attach invoke.
+- Our 6.18 fastrpc has no PDR/service-locator client. With the PD not brought up, the DSP
+  rejects attach: pd=2 -> -1 (EPERM); pd=0 -> 0x8000041a (undecoded). The kernel guard is
+  bypassed (kernel=1) and payload now matches downstream (tgid).
+- This is the central reason the adsprpc-compat approach stalls for sensors (and audio).
+  Options, in increasing scope: (a) a minimal PDR/service-locator client for the sensor PD;
+  (b) drive create_static first with the vendor-supplied ION memory so the PD exists before
+  attach; (c) port the downstream driver. None is a quick fix; (a)/(b) need kernel work.
+- No functional change in this entry.
