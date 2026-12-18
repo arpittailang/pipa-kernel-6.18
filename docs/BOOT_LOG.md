@@ -1134,3 +1134,46 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
 - Rollback: previous boot_b saved as capture/ksu-patch/boot_b_current.img.
 - Pairing/audio streaming still needs a physical test (owner). Audio output is a
   separate issue (P618-054).
+
+## P618-056 (audio HAL crash fixed, deep-buffer PCM opens; SystemUI crash loop fixed; DTB flash rolled back)
+
+- Audio HAL SIGSEGV ROOT CAUSE (tombstone_25, symbolized): the QTI HAL calls
+  acdb_init_v2(), which needs the BYTES mixer control "CVD Version". The 6.18
+  downstream-voice stack did not provide it, acdb init failed and
+  platform_init() called acdb_loader_deallocate_ACDB() with a NULL handle ->
+  SIGSEGV in libacdbloader (audio.primary.kona / sound_trigger.primary.kona).
+  FIX: added a read-only "CVD Version" bytes control ("0.0") to the pipa
+  machine driver (ab2f1f679, CI 085f7eac0, flashed boot_b). VERIFIED: the
+  audio HAL no longer crashes; ACDB still logs "Not correctly initialized".
+- Second blocker found by kprobe on snd_pcm_hw_params: the HAL opens every
+  stream as 2ch/48k/1920 frames/2 periods/S24_3LE, and the q6asm frontend only
+  accepted S16_LE/S24_LE, so hw_params failed with EINVAL before any callback.
+  FIX: accept S24_3LE in q6asm (979e88ab1, CI 2fd4094ff, flashed boot_b).
+  VERIFIED: zero "cannot set hw params" errors afterwards; deep-buffer
+  AudioTrack runs and the HAL output thread writes frames.
+- Third blocker: the HAL opens fixed PCM ids (low-latency = PCM 9 via
+  "MultiMedia5 Mixer", offload = 7/11/12, vi-feedback = 32) but the card only
+  had PCM 0/1. Kernel change 5c61a894e extends q6asm to 10 frontends and
+  orders the dai links so index 9 is MultiMedia5. The DTB deployment failed:
+  the device DTB comes from vendor_boot (header v3, dtb at 4096), and flashing
+  vendor_boot_b with the rebuilt DTB caused a MI-logo boot loop. Rolled back
+  from vendor_boot_b_backup.img (md5 841e026252abc6381370387b74dc3007); the
+  device boots again. The dtb_size=0 vendor_boot noted in P618-015 is gone:
+  the current base DTB is a full pipa DTB from this tree.
+- No panic log survived the failed boot: /sys/fs/pstore only holds the
+  recovery-session console log (console-ramoops-0, corrupted text), so the
+  boot-loop reason (DTB merge vs kernel panic) is UNPROVEN. Next attempt must
+  read pstore before booting recovery.
+- Speaker path: the stock vendor mixer paths use "TERT_MI2S_RX Audio Mixer"
+  while the 6.18 card exposes "TERTIARY_TDM_RX_0 Audio Mixer"; the four AW88261
+  amps are configured as channels 0..3 (4-slot TDM). A temporary bind mount of
+  mixer_paths.xml with the TDM names was tested live (not persistent).
+- SystemUI crash loop (MiPalette): java.lang.Error "MiPalette unavailable on
+  debug/root build" in miui.systemui.dynamicisland, every ~4 s. ro.debuggable
+  is 1 on this port. Setting ro.debuggable=0 stopped it; a KSU module
+  `pipa_debuggable_fix` (resetprop at post-fs-data) is installed and VERIFIED
+  after reboot (ro.debuggable=0, SystemUI stable).
+- Sensors/rotation: no accelerometer as IIO device (IIO = PMIC ADC + thermal
+  only); sensors come from SSC over fastrpc, which still fails with
+  "No session available". dumpsys sensorservice: "No Sensors on the device".
+
