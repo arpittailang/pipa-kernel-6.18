@@ -1208,3 +1208,26 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   numbers come from dai_link->id instead of link order, use cpu_dai->driver->id in
   q6routing, and append the extra FE links in pipa.c. That needs no DTB update.
 
+
+## P618-058 (SLPI/SSC bring-up: SLPI boots at startup, /dev/sdsprpc-smd exists)
+
+Kernel: 5569ef5f7 (boot_* shim + firmware path), eb1290355 (SDSP compat node, 2 sessions
+per cb default), 6d1517025 (GETINFO accepts every domain). CI Images verified by sha256
+against ci-output SHA256SUMS and against the kernel inside the flashed boot image.
+
+- Root cause of "SLPI dead": init.vendor.sensors.rc writes /sys/kernel/boot_slpi/boot on
+  stock, but the 6.18 port had no such node, and the firmware search path was
+  /vendor/firmware only while slpi.mdt lives in /vendor/firmware_mnt/image.
+  pipa-ssr-compat now creates /sys/kernel/boot_{adsp,cdsp,slpi}/{boot,ssr}; boot votes are
+  queued to a kworker with bounded retries. Verified: all three DSPs are "running" after a
+  cold boot; 5c00000 glink-edge children (incl. fastrpcglink-apps-dsp) are present.
+- SELinux: the kernel domain is denied capability dac_override/dac_read_search and search
+  on firmware dirs, so the firmware load failed with -EACCES even from a kworker.
+  KSU module pipa_slpi_bringup ships the allows; note ksud's policy patcher does NOT
+  expand "self" (allow kernel kernel ... works, allow kernel self ... does not).
+- fastrpc: /dev/sdsprpc-smd is now registered for SDSP (label vendor_dsp_device comes from
+  the ROM's own file_contexts/ueventd.rc). GETINFO previously returned -EINVAL for domain 2,
+  which made sscrpcd fail with "failed to setup fastrpc session in kernel".
+- Still failing: sscrpcd (domain 2) gets past GETINFO but remote_handle_open for
+  adsp_default_listener fails (0x200, errno Success) - next item is the listener invoke /
+  PD attach path (see the ranked experiments in COCO_ROM_V6_FIX_PLAN.md).
