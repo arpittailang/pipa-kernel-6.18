@@ -921,3 +921,23 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   its VINTF entry). Adb cannot create a HAL implementation, so BT requires a ROM-side AIDL BT
   HAL (v6 item). Same for audio (HIDL audio@6.0 vs AIDL audio core module).
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-046 (meta-overlayfs: installed; manual seed caused a boot failure; recovered; overlay NOT verified)
+
+- Installed `meta-overlayfs` v1.3.1 (KernelSU-Modules-Repo/meta-overlayfs, downloaded with the
+  local gh CLI) via `ksud module install`. It runs as a metamodule (ext4 modules.img mounted
+  at /data/adb/modules/meta-overlayfs/mnt) but its image starts EMPTY, so no module content is
+  overlaid (verified: /product still plain erofs, no overlayfs mounts).
+- Tried to seed the 144 Hz yingtian.xml into the metamodule image manually. RESULT: next boot
+  failed - black screen with red flashes. Recovered without flashing: KernelSU's early adbd
+  came up after ~2 min, removed the seeded directory from the image, rebooted, and the system
+  boots again (sys.boot_completed=1).
+- Lesson: do NOT seed the metamodule image by hand. The supported flow is installing the
+  modules through the metamodule (its metainstall.sh migrates content), which was not done.
+- Verification status before the final ROM build approval:
+  - KGSL cmdlist clamp: VERIFIED (P618-040, multi-IB submits pass, Control Center works).
+  - 144 Hz Settings option: NOT verified (needs /product overlay through the supported flow
+    or a ROM rebuild; kernel supports 144 Hz).
+  - Bluetooth / audio: NOT overlay-fixable - the ROM has no AIDL BT HAL and no AIDL audio
+    core module (only HIDL implementations), so a v6 ROM change is required.
+- The device is currently booted with the metamodule installed but empty (no effect).
