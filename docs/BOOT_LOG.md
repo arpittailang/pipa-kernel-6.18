@@ -1053,3 +1053,25 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
 - Note: /data/adb/modules is intermittently EACCES in su mount namespaces on this boot;
   the write succeeded via `su -M` after retries.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-053 (VP9 4.19 vs 6.18 comparison via agent; port scope recorded)
+
+- Agent comparison (OLD=_ref/pipa-419-oss, NEW=pipa-kernel-6.18) of the video decode paths:
+  - NEW: mainline Venus (drivers/media/platform/qcom/venus). SM8250 uses HFI 6.X/IRIS2
+    (hfi_platform_v6.c), VP9 decode IS advertised (dec_codecs = H264|HEVC|VP8|VP9|MPEG2,
+    hfi_platform_v6.c:259-271; VP9 caps :86-111; V4L2_PIX_FMT_VP9 in vdec.c:65-70), dynamic
+    device nodes /dev/video0 (dec) and video1 (enc).
+  - OLD: downstream Qualcomm msm_vidc in techpack/video (IRIS2), fixed nodes /dev/video32
+    (dec), 33 (enc), 34 (cvp) (msm_v4l2_vidc.c:28,481), driver name msm_vidc_driver, and many
+    vendor-private V4L2_CID_MPEG_VIDC_* controls that Venus does not implement.
+  - Failure point in logcat: the vendor codec2 HAL (libqcodec2_v4l2codec.so) opens
+    /dev/video32 unconditionally -> "Failed to query capability" -> "could not find caps for
+    c2.qti.vp9.decoder". It never queries Venus' capabilities.
+- Assessment: (b) - the vendor userspace HAL expects the downstream msm_vidc ABI. There is no
+  VP9 gap in Venus. A port of msm_vidc (techpack/video) from 4.19 to 6.18 is a large driver
+  port (V4L2/media/ION/DMA-ABI changes, downstream HFI, firmware interface) and cannot be
+  finished or validated in this session; it belongs in the v6 ROM plan.
+- Small compat experiment possible later (kernel): fixed minor numbers 32/33 + driver-name
+  compat for Venus - but the earlier symlink test (BOOT_LOG:421-434) showed the HAL process
+  still never opened a V4L2 node, so this is not expected to be sufficient.
+- No kernel change, no flash, no data wipe in this entry.
