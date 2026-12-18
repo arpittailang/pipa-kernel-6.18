@@ -820,3 +820,30 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
 - Not caused by the KernelSU root or by the P618-039/040 KGSL change: the exception is a
   userspace class-loading failure in the ROM plugin.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-042 (owner session: ReVanced Manager installed; BT/USB/sound triage)
+
+- Owner report: display flicker, scattered text, Control Center/status bar issues RESOLVED
+  (the P618-039/040 KGSL fix). Open: Bluetooth won't turn on, no USB file-transfer popup,
+  "safe mode" crashing, sound effects crashing.
+- Action taken: installed `vanced.to_revanced_manager_plus_v3.6.25.apk` from the Pipa folder
+  via `adb install -r` -> Success.
+- Bluetooth (root evidence): `/vendor/etc/vintf/manifest.xml` declares the HIDL HAL
+  `android.hardware.bluetooth@1.0::IBluetoothHci/default` (hwbinder), but the Android 16/17
+  framework asks servicemanager for the AIDL `android.hardware.bluetooth.IBluetoothHci/default`
+  ("Could not find ... in the VINTF manifest. No alternative instances declared in VINTF").
+  Result: `vendor.bluetooth-1-0-qti` is SIGKILLed by the bluetooth uid in a loop,
+  `BluetoothSystemServer` crashes on every enable (10 crashes logged, state OFF). This is a
+  system/vendor HAL generation gap (HIDL vendor vs AIDL framework), not a kernel driver fault.
+- USB: `sys.usb.config=adb` by default and no chooser popup. `svc usb setFunctions mtp`
+  switches the gadget to MTP and Windows immediately enumerates `Xiaomi Pad 6` as a WPD
+  device (Status OK) while adb stays connected - so file transfer itself works; only the
+  popup/default function selection is missing. USB connect events also line up with
+  SystemUI crashes (charging island -> MiPalette, P618-041), which matches the reported
+  "safe mode" crash loop.
+- Sound effects: `com.miui.misound` crashes with `java.lang.RuntimeException: Cannot
+  initialize effect engine for type: ec7178ec-e5e1-4432-a3f4-4657e6795210 Error: -3`
+  (AudioEffect). Vendor soundfx libs are present (including `libmisoundfx.so`); the effect
+  cannot be created on this audio HAL - same audio-effects gap class as the earlier Dolby
+  finding.
+- No kernel change, no flash, no data wipe in this entry.
