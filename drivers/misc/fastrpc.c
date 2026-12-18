@@ -326,6 +326,8 @@ struct fastrpc_user {
 	int client_id;
 	int pd;
 	bool is_secure_dev;
+	/* Opened through the vendor ABI compat node */
+	bool from_compat;
 	/* Lock for lists */
 	spinlock_t lock;
 	/* lock for allocations */
@@ -1252,7 +1254,7 @@ static int fastrpc_invoke_send(struct fastrpc_session_ctx *sctx,
 	msg->client_id = fl->client_id;
 	msg->tid = current->pid;
 
-	if (kernel)
+	if (kernel && !fl->from_compat)
 		msg->client_id = 0;
 
 	msg->ctx = ctx->ctxid | fl->pd;
@@ -1736,6 +1738,8 @@ static int fastrpc_device_open(struct inode *inode, struct file *filp)
 	INIT_LIST_HEAD(&fl->user);
 	fl->cctx = cctx;
 	fl->is_secure_dev = fdevice->secure;
+	fl->from_compat = fdevice == cctx->compat_fdevice ||
+			  fdevice == cctx->compat_secure_fdevice;
 
 	fl->sctx = fastrpc_session_alloc(fl);
 	if (!fl->sctx) {
