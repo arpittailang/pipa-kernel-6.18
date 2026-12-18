@@ -1394,3 +1394,23 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
     soundfx libhwdap/libswdap/libmisoundfx, dax-default.xml, and the ADSP
     capi_v2_dap_cpdp.so plus MiSound resource images. Kernel dependencies are the
     audio PD fastrpc chain (now working) and the q6/APR path.
+
+## P618-066 (audio frontends live; speaker crackle and TDM slot-map bug)
+
+- Flashed 04f45a945 (driver-side FE expansion): /proc/asound/pcm now lists
+  00-00..00-09 exactly in the kona order (PCM 9 = MultiMedia5, PCM 7 =
+  MultiMedia4). The card registers without DTB changes.
+- Owner reports the speaker now plays but the sound is crackling and far too
+  loud. The AW88261 amps default to 0 dB (AW88261_VOL_DEFAULT_VALUE = 0) and
+  the vendor amp controls the HAL sets do not exist in the upstream driver;
+  SPK0-3 PCM Playback Volume was set to 200 (~25 dB down) with tinymix for
+  immediate relief.
+- TDM slot-map bug found: q6afe takes TDM SLOT INDICES in its channel map
+  (q6afe-dai.c q6tdm_set_channel_map stores ch_mapping[i] = slot[i]), but
+  pipa_hw_params passed {0, 4} as if they were byte offsets. Slot 4 does not
+  exist in the four-slot frame. Fixed to {0, 1} (two channels in slots 0/1).
+- Still open: the four amps have awinic,audio-channel 0..3 in DT, but the
+  upstream aw88261 driver only stores the value and never programs the RX
+  slot (the vendor aw882xx driver did). The vendor mixer paths also set
+  TERT_TDM_RX_0 Channels/Format/SampleRate names that 6.18 exposes as
+  TERTIARY_TDM_RX_0 (routing names do match). Details in AUDIO_PORT_PLAN.md.

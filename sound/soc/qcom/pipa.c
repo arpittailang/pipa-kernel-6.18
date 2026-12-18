@@ -48,14 +48,18 @@ static int pipa_hw_params(struct snd_pcm_substream *substream,
 {
 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
 	struct snd_soc_dai *cpu = snd_soc_rtd_to_cpu(rtd, 0);
-	const unsigned int offsets[] = { 0, 4 };
+	/*
+	 * q6afe takes TDM slot indices here, not byte offsets: two active
+	 * channels in slots 0 and 1 of the four-slot frame.
+	 */
+	const unsigned int slots[] = { 0, 1 };
 	int ret;
 
-	/* Four slots on the wire, two active channels at byte offsets 0 and 4. */
+	/* Four slots on the wire, two active channels in the first two. */
 	ret = snd_soc_dai_set_tdm_slot(cpu, 0, 0x3, 4, 32);
 	if (ret)
 		return ret;
-	ret = snd_soc_dai_set_channel_map(cpu, 0, NULL, 2, offsets);
+	ret = snd_soc_dai_set_channel_map(cpu, 0, NULL, 2, slots);
 	if (ret)
 		return ret;
 	return snd_soc_dai_set_sysclk(cpu, Q6AFE_LPASS_CLK_ID_TER_TDM_IBIT,
