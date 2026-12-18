@@ -463,3 +463,29 @@ Owner priority order set on 2026-12-18: (1) auto sensor orientation, (2) jitteri
   the real finger, GPU blur/render artifact in the CC, or an intermittent event not captured.
 - Needed to continue: the owner's slowmo/cc videos in capture/, or a repro run with the owner
   present. Everything else in this step is exhausted.
+
+## P618-028 (root cause found for "app restarts when opening CC": SystemUI ANR on a KGSL wait)
+
+- Owner reports the app restarts when opening Control Center. Events buffer shows SystemUI
+  ANR + kill + restart twice: 11:18:48 ANR -> 11:18:53 am_kill systemui ("user request after
+  error") -> restart, and 11:19:53 ANR -> 11:19:56 kill -> restart. Subject both times:
+  "Input dispatching timed out (NotificationShade is not responding. Waited 5000ms for
+  MotionEvent ... TOUCHSCREEN ... action=OUTSIDE ...)".
+- ANR trace (/data/anr/anr_2026-12-18_11-19-53-024, pulled to capture/p0-20261218/anr-latest.txt):
+  - main thread: ViewRootImpl.performTraversals -> destroyHardwareResources ->
+    RenderProxy::destroy -> std::future::get -> futex wait.
+  - RenderThread: eglDestroySurfaceImpl -> libGLESv2_adreno.so -> gsl_command_waittimestamp ->
+    ioctl_kgsl_cmdstream_waittimestampevent -> __ioctl (blocked in the kernel KGSL driver).
+- So the userspace chain is: CC surface teardown -> EGL surface destroy -> Adreno/GLES driver
+  waits for a KGSL timestamp that does not retire -> RenderThread stuck -> main thread stuck ->
+  input dispatch times out -> ANR -> SystemUI killed/restarted (the observed flicker/restart).
+- KGSL dmesg: no GPU fault/hang/recovery lines; gpu_busy_percentage 0 %, GPU at max freq
+  670 MHz, no faults recorded. KGSL ioctl is 6.18 drivers/gpu/msm/kgsl.c:2017 ->
+  adreno_ringbuffer_waittimestamp() (6.18 adreno_ringbuffer.c:387), which waits for a RB event
+  via wait_event_timeout and returns -ETIMEDOUT/-EAGAIN afterwards.
+- Hypothesis (LIKELY): the vendor Adreno driver's wait-timestamp request is not retired on the
+  6.18 KGSL (lost completion / semantic difference vs the 4.19 driver), so teardown blocks.
+  Exact defect UNPROVEN; next evidence is a kprobe of the wait (context id, timestamp, timeout,
+  retired timestamp).
+- Owner context: 4.19 + Coco ROM worked perfectly; the same userspace on 6.18 breaks - so the
+  defect is in the 6.18 kernel/driver layer, not the ROM.
