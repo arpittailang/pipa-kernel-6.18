@@ -42,9 +42,15 @@ struct q6afe_dai_data {
 static int tdm_sync_mode = -1;
 static int tdm_sync_src = -1;
 static int tdm_data_align = -1;
+static int tdm_bit_width = -1;
+static int tdm_data_format = -1;
+static int tdm_pad_zero;
 module_param(tdm_sync_mode, int, 0644);
 module_param(tdm_sync_src, int, 0644);
 module_param(tdm_data_align, int, 0644);
+module_param(tdm_bit_width, int, 0644);
+module_param(tdm_data_format, int, 0644);
+module_param(tdm_pad_zero, int, 0644);
 
 static int q6slim_hw_params(struct snd_pcm_substream *substream,
 			    struct snd_pcm_hw_params *params,
@@ -293,6 +299,16 @@ static int q6tdm_hw_params(struct snd_pcm_substream *substream,
 			dai_data->priv[dai->id].sync_src;
 	tdm->sync_mode = tdm_sync_mode >= 0 ? tdm_sync_mode :
 			 dai_data->priv[dai->id].sync_mode;
+	if (tdm_bit_width > 0)
+		tdm->bit_width = tdm_bit_width;
+	if (tdm_data_format >= 0)
+		tdm->data_format = tdm_data_format;
+	if (tdm_pad_zero) {
+		int i;
+
+		for (i = tdm->num_channels; i < AFE_PORT_MAX_AUDIO_CHAN_CNT; i++)
+			tdm->ch_mapping[i] = 0;
+	}
 	/*
 	 * The downstream 4.19 driver never forwarded data_out_enable,
 	 * invert_sync or data_delay to the DSP (they stay 0 in the AFE TDM

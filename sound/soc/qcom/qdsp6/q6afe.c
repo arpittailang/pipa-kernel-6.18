@@ -1677,6 +1677,14 @@ EXPORT_SYMBOL_GPL(q6afe_cdc_dma_port_prepare);
  *
  * Return: Will be an negative on packet size on success.
  */
+/*
+ * Debug knob while bringing up TDM: the 4.19 firmware rejects the slot
+ * mapping parameter on some ports with ADSP_EBADPARM.  When set, the
+ * parameter is not sent.
+ */
+static bool skip_scfg;
+module_param(skip_scfg, bool, 0644);
+
 int q6afe_port_start(struct q6afe_port *port)
 {
 	struct afe_port_cmd_device_start *start;
@@ -1705,7 +1713,7 @@ int q6afe_port_start(struct q6afe_port *port)
 		return ret;
 	}
 
-	if (port->scfg) {
+	if (port->scfg && !skip_scfg) {
 		ret  = q6afe_port_set_param_v2(port, port->scfg,
 					AFE_PARAM_ID_PORT_SLOT_MAPPING_CONFIG,
 					AFE_MODULE_TDM, sizeof(*port->scfg));
