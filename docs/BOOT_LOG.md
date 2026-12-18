@@ -623,3 +623,9 @@ vendor expected to be allocated or a syncobj/timeline value the 6.18 driver does
 UNPROVEN. Next: dump `/sys/kernel/debug/kgsl/events` and per-context submit/retire counters at
 the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
 `419_VS_618_KERNEL_COMPARISON.md`).
+- Vendor syncobj usage (string scan of `_ref/port_vendor/lib64/libgsl.so`): the driver
+  references `IOCTL_KGSL_TIMELINE_CREATE/DESTROY/QUERY/SIGNAL/WAIT`,
+  `IOCTL_KGSL_SYNCSOURCE_CREATE_FENCE/SIGNAL_FENCE`, `gsl_command_issueib_timeline_sync`,
+  `gsl_multiple_wait_timelines`, `gsl_timeline_*` and `gsl_syncobj_*` alongside the legacy
+  `IOCTL_KGSL_DEVICE_WAITTIMESTAMP(_CTXTID)`. So the stuck 38236 may be a timeline/syncobj
+  value, not a cmdbatch timestamp - to be decided with the events dump.
