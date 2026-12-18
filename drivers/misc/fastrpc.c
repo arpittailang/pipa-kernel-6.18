@@ -305,9 +305,11 @@ struct fastrpc_device {
 struct fastrpc_pdr {
 	struct pdr_handle *pdr;
 	struct pdr_service *pds;
+	struct delayed_work retry_work;
 	struct device *dev;
 	const char *name;
 	bool up;
+	unsigned int retries;
 };
 
 struct fastrpc_user {
@@ -2914,6 +2916,27 @@ static void fastrpc_pdr_status_cb(int state, char *service_path, void *priv)
 		 fpdr->up ? "up" : "down");
 }
 
+static void fastrpc_pdr_lookup(struct fastrpc_pdr *fpdr)
+{
+	if (fpdr->pds || fpdr->retries++ > 30)
+		return;
+
+	fpdr->pds = pdr_add_lookup(fpdr->pdr, fpdr->name, "tms/servreg");
+	if (IS_ERR(fpdr->pds)) {
+		/* The SERVREG locator is usually not up before the DSP boots */
+		fpdr->pds = NULL;
+		schedule_delayed_work(&fpdr->retry_work, 2 * HZ);
+	}
+}
+
+static void fastrpc_pdr_retry_work(struct work_struct *work)
+{
+	struct fastrpc_pdr *fpdr = container_of(work, struct fastrpc_pdr,
+					       retry_work.work);
+
+	fastrpc_pdr_lookup(fpdr);
+}
+
 static int fastrpc_pdr_register(struct fastrpc_channel_ctx *cctx,
 			       struct device *rdev, u32 domain_id)
 {
@@ -2935,14 +2958,10 @@ static int fastrpc_pdr_register(struct fastrpc_channel_ctx *cctx,
 	fpdr->pdr = pdr_handle_alloc(fastrpc_pdr_status_cb, fpdr);
 	if (!fpdr->pdr)
 		return -ENOMEM;
-	fpdr->pds = pdr_add_lookup(fpdr->pdr, name, "tms/servreg");
-	if (IS_ERR(fpdr->pds)) {
-		int err = PTR_ERR(fpdr->pds);
-
-		pdr_handle_release(fpdr->pdr);
-		return err;
-	}
+	INIT_DELAYED_WORK(&fpdr->retry_work, fastrpc_pdr_retry_work);
 	cctx->pdr = fpdr;
+	fastrpc_pdr_lookup(fpdr);
+
 	return 0;
 }
 
@@ -3150,6 +3169,7 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
 		misc_deregister(&cctx->secure_fdevice->miscdev);
 
 	if (cctx->pdr) {
+		cancel_delayed_work_sync(&cctx->pdr->retry_work);
 		pdr_handle_release(cctx->pdr->pdr);
 		cctx->pdr = NULL;
 	}
