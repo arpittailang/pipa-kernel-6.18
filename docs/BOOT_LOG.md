@@ -865,3 +865,38 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   modules are 6.12-only), camera app crash (CamX), Dolby/effects, no sound, rotation sensor
   (no sensors service). These are the v6 ROM work items tracked in COCO_ROM_V6_FIX_PLAN.md.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-044 (evidence: modules partially ineffective, YouTube codec+audio failure, 144 Hz capped)
+
+- KSU modules (P618-043) are active but partially ineffective on this ROM: the pen module
+  overlays `/product/etc/device_features/pipa.xml`, and no `pipa.xml` exists anywhere on
+  this ROM (find over product/system_ext/system/vendor/odm is empty). The vendor HIDL/AIDL gaps
+  below are unaffected by these modules.
+- YouTube (com.vanced.android.youtube, ReVanced) playback error captured from logcat:
+  - video: `CCodec: allocate(c2.qti.vp9.decoder)` fails -
+    `QC2CompStore: could not find caps for component c2.qti.vp9.decoder`,
+    `QC2Interface: Interface(c2.qti.vp9.decoder) is not initialized` ->
+    `MediaCodecRenderer: Failed to initialize decoder` -> "There was a problem while
+    playing".
+  - audio: `Cannot create AudioTrack` / `UnsupportedOperationException` from
+    AudioTrack creation - no audio sink at all.
+  - Note: the Venus modules are OUR 6.18 builds and ARE loaded (lsmod: venus_core,
+    venus_dec, venus_enc, videocc_sm8250; vermagic matches 6.18.68...; /dev/video0/1 exist;
+    venus firmware present), so the failure is in the codec2 component caps/audio, not in
+    module loading.
+- No sound (owner): audioserver (pid 924, u:r:audioserver:s0) cannot find
+  `android.hardware.audio.core.IModule/default`. `/vendor` provides only HIDL
+  `android.hardware.audio@6.0::IDevicesFactory/default` (service running, pid 774). Same
+  HIDL-vs-AIDL generation gap as Bluetooth (P618-042). Dolby/misound effect crashes have the
+  same audio-HAL root.
+- 144 Hz: the kernel/display DO support it - `dumpsys display` lists
+  `supportedRefreshRates [144.00002, 120.00001, 90.0, 60.000004]` with DisplayMode id=2 at
+  144 Hz. It was capped by `settings peak_refresh_rate=120` and
+  `persist.sys.smartpower.limit.max.refresh.rate=120`; both were set to 144 (owner to
+  verify the Settings entry).
+- Open items unchanged: rotation sensor (sensors service absent), camera (CamX provider
+  crash), Bluetooth, audio.
+- Answer to "why not use the 4.19 hardware codec": a 4.19 kernel module cannot be loaded into
+  6.18 (kernel ABI/vermagic differ); the maintained path is the 6.18 Venus driver, which is
+  already loaded. The 4.19 msm_vidc stack would have to be fully ported to 6.18.
+- No kernel change, no flash, no data wipe in this entry.
