@@ -1275,3 +1275,22 @@ Kernel: f229b084e (PDR clients for msm/adsp/sensor_pd + msm/slpi/sensor_pd), 488
   the DSP error 0x8000041a (or -1), the vendor lib prints "Error 0x200: apps_dev_init
   failed for domain 2". Not yet known whether this is only the PD-not-up attach or also
   the missing reserved heap/vmids.
+
+## P618-061 (PDR order fix confirms the SLPI sensor PD is UP; attach still rejected)
+
+Kernel: b496b0b0e (service/domain argument order), 061792799 (secure SDSP node).
+
+- With pdr_add_lookup(pdr, "tms/servreg", "msm/slpi/sensor_pd") the locator matches:
+  callback reports msm/slpi/sensor_pd state 0x1fffffff (UP) at 11 s, indication
+  trans-id 1. The earlier -ENXIO was purely the swapped arguments.
+- /dev/sdsprpc-smd-secure is now registered too (061792799), but ueventd has no rule
+  for it: it is root-only 0600 with the default `device` label, so the vendor daemon
+  cannot use it. Stock file_contexts only labels the non-secure node.
+- sscrpcd (createstaticpd:sensorspd) still fails identically: attach invoke to
+  msm/slpi/sensor_pd returns 0x8000041a / -1 even with the PD UP, so PD state alone
+  does not explain the DSP rejection. The 4.19 source required the attach on the
+  SECURE minor and used handle 1 (PROCESS_GROUP) + sc 0x10000 with kernel mode - the
+  handle/sc match our trace, the secure-minor aspect is still unproven.
+- Open items for the next session: secure SDSP node permissions/label (KSU overlay of
+  ueventd.rc/file_contexts or a post-fs-data chmod/chcon), DSP-side attach semantics,
+  and the reserved heap/vmids for create_static.
