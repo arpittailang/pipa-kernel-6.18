@@ -1,0 +1,89 @@
+# COCO ROM v6 fix plan (with the pipa 6.18 kernel)
+
+Status: DRAFT for owner approval. Nothing in this document has been applied to the ROM yet.
+Kernel-side fixes are already merged and verified (see docs/BOOT_LOG.md P618-039/040).
+
+Device: Xiaomi Pad 6 (pipa, SM8250), slot B, COCO ROM (HyperOS-based),
+running 6.18.68-android16-6-g3a452cfdd7ca-Elaina-4k with KernelSU root.
+
+## Already fixed on the current build (kernel side)
+
+| Issue | Fix | Evidence |
+| --- | --- | --- |
+| Control Center / status bar hang, display flicker, scattered text | kgsl: clamp cmdlist user size to struct size (4.19 compat) | P618-038/040; multi-IB submits 0 failures after the fix; owner confirmed |
+
+## Open issues to fix in v6 (ROM side)
+
+### 1. SystemUI restart loop - dynamic island cannot load MiPalette
+
+- Symptom: clock appears/disappears every ~2 s, tablet cannot be unlocked. Triggered by
+  alarm, USB/charging, i.e. any dynamic island data.
+- Evidence: ``java.lang.Error: MiPalette unavailable on debug/root build`` at
+  ``miui.systemui.dynamicisland.module.utils.MiPaletteUtils.ensureAvailable`` caused by
+  ``ClassNotFoundException: miuix.mipalette.MiPalette``; classpath
+  ``[MIUISystemUIPlugin.apk, /system/lib64, /system_ext/lib64]``.
+  ``MiPalette`` is packaged in ``/system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk``,
+  not in ``MIUISystemUIPlugin.apk``. ``persist.sys.feature.island`` is reset to 1 at
+  SystemUI start (cannot be disabled by setprop).
+- Fix options (pick one in v6):
+  1. Align versions: use the ``MIUISystemUIPlugin.apk`` that matches the installed
+     ``MiuiSystemUI.apk`` (preferred; the plugin should come from the same ROM build).
+  2. Add the MiPalette dex to the plugin classpath: patch ``MIUISystemUIPlugin.apk``
+     (bundle the class) or place a dex containing it in ``/system_ext/lib64``.
+  3. Disable the island feature at the plugin level if a supported switch exists.
+- Constraint found: ``/system_ext`` (and ``/product``) are erofs, mounted read-only
+  (``/dev/block/dm-3 on /system_ext type erofs (ro,...)``), so option 2 cannot be applied by
+  remounting. It needs a KernelSU overlay module (``/data/adb/ksu/bin/ksud`` exists) or a ROM
+  rebuild.
+- MiPalette dex location: ``MiuiSystemUI.apk`` classes2.dex (1 entry) and classes3.dex
+  (5 entries); classes.dex has none.
+- Shim experiment design (NOT started, needs approval): extract classes2.dex+classes3.dex into
+  a jar, install it with a KernelSU module at ``system_ext/lib64/mipalette-shim.jar``, reboot,
+  then trigger an alarm and USB. Risk: duplicate classes for the plugin loader; rollback by
+  removing the module directory and rebooting (adb stays available even if SystemUI loops).
+- Acceptance test: trigger an alarm and plug USB; SystemUI PID stays stable, island renders.
+
+### 2. Bluetooth cannot be turned on
+
+- Evidence: ``/vendor/etc/vintf/manifest.xml`` declares HIDL
+  ``android.hardware.bluetooth@1.0::IBluetoothHci/default``; the Android 16/17 framework
+  requests AIDL ``android.hardware.bluetooth.IBluetoothHci/default`` and servicemanager
+  reports "Could not find ... No alternative instances declared in VINTF".
+  ``vendor.bluetooth-1-0-qti`` is SIGKILLed in a loop; BluetoothSystemServer crashes on
+  every enable (state OFF).
+- Secondary SELinux denials for the bluetooth domain:
+  ``vendor.qti.hardware.perf2.IPerf`` (service_manager find), ``vendor_default_prop``,
+  ``mcd_data_file`` (dir search), ``vendor_turbosched_prop``.
+- Fix options for v6:
+  1. Provide the AIDL BT HAL (``android.hardware.bluetooth.IBluetoothHci``) or a shim
+     that fronts the HIDL ``bluetooth@1.0`` vendor implementation.
+  2. If the ROM ships an AIDL BT service elsewhere, make sure it is started and declared
+     in the vendor manifest.
+  3. Add the missing sepolicy allow rules for the bluetooth domain.
+- Acceptance test: Settings Bluetooth toggle stays ON, ``dumpsys bluetooth_manager``
+  state ON, a headset can pair.
+
+### 3. Sound effects crash
+
+- Evidence: ``com.miui.misound`` dies with
+  ``java.lang.RuntimeException: Cannot initialize effect engine for type:
+  ec7178ec-e5e1-4432-a3f4-4657e6795210 Error: -3`` (AudioEffect). Vendor soundfx
+  libraries are present, including ``/vendor/lib64/soundfx/libmisoundfx.so``.
+- Fix options for v6: make the effect engine available (audio HAL/effect chain for the
+  MIUI/Dolby effect UUID) or ship a misound build without the unsupported effect.
+- Acceptance test: open the sound settings / play audio; no misound crash.
+
+### 4. USB chooser popup missing
+
+- Evidence: default ``sys.usb.config=adb``; ``svc usb setFunctions mtp`` works and Windows
+  enumerates ``Xiaomi Pad 6`` as a WPD device while adb stays connected.
+- So the gadget and MTP are fine; only the MIUI chooser dialog does not appear
+  (``miui.usb.dialog=1``). The dialog is likely a SystemUI/MIUI plugin surface and may be a
+  casualty of issue 1.
+- Fix: re-check after issue 1 is fixed; otherwise find the component that hosts the
+  MIUI USB dialog and repair/enable it.
+
+## Kernel items already in this tree for v6
+
+- KGSL cmdlist size clamp (4.19 UAPI compat) - verified.
+- Everything else in docs/PORT_GATE.md (display, audio, sensors, camera, video gates).
