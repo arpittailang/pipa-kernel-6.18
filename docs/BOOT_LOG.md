@@ -1075,3 +1075,36 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   compat for Venus - but the earlier symlink test (BOOT_LOG:421-434) showed the HAL process
   still never opened a V4L2 node, so this is not expected to be sufficient.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-054 (software video decode fallback WORKS; YouTube still blocked by audio sink)
+
+- Installed a new KSU module `pipa_sw_video_decode` v1.0 (source in
+  resources/ksu-modules/current/pipa_sw_video_decode): its service.sh bind-mounts a codec XML
+  without the QTI msm_vidc video decoders over /vendor/etc/media_codecs_c2.xml (chcon
+  vendor_configs_file) and restarts the QTI codec2 HAL. Reboot-persistent; rollback = remove
+  /data/adb/modules/pipa_sw_video_decode and reboot.
+- VERIFIED after reboot: bind mount active (mount: /dev/block/dm-46 on
+  /vendor/etc/media_codecs_c2.xml; context u:object_r:vendor_configs_file:s0). Before, every
+  c2.qti.* decoder failed with "QC2V4l2Driver: Opening the device: /dev/video32 returned
+  failure" and "Failed to get capabilities from component".
+- Vanced YouTube 21.35.448 then selected the AOSP software decoder c2.android.vp9.decoder and
+  decoded/rendered frames (MediaCodec stats Qin:41 Render:3, 720p/1080p; CCodec output format
+  1280x720 video/raw). Previously it picked c2.qti.vp9.decoder and failed with no caps.
+- STILL FAILS: playback ends with the "tap to retry" error because ExoPlayer cannot create an
+  audio sink - AudioTrack init fails ("Cannot create AudioTrack") as there is no usable audio
+  output HAL. Software video decode is fixed, but YouTube playback needs audio.
+- Audio root cause re-confirmed this boot: audioserver (Android 17) resolves only the AIDL
+  android.hardware.audio.core.IModule/default via VINTF; /vendor provides only HIDL
+  audio@6.0::IDevicesFactory/default. On an audioserver restart the vendor audio HAL got
+  SIGSEGV and AudioFlinger logged loadHwModule() error -2147483646 for primary/usbv2/r_submix.
+  No AIDL audio HAL binary exists anywhere on the device (searched /system, /system_ext,
+  /product, /vendor, /odm, /apex).
+- Bluetooth: same generation gap - the Android 17 BT stack asks AIDL
+  android.hardware.bluetooth.IBluetoothHci/default; the vendor HIDL bluetooth@1.0 HAL is
+  SIGKILLed by the BT process and BluetoothSystemServer crashes on enable (dumpsys
+  bluetooth_manager: 7 crashes, state OFF).
+- ADSP fastrpc still reports "No session available" (drivers/misc/fastrpc.c:1730); the DSP
+  session chain (sensors, audio effects/Dolby) tracked since P618-015 remains broken.
+- Conclusion for v6: BT, audio and Dolby need the vendor HAL generation updated to AIDL (or
+  ported); the Venus/msm_vidc item (P618-053) is separate and only needed for hardware video.
+- No kernel change, no flash, no data wipe in this entry.

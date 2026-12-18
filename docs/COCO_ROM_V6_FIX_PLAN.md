@@ -87,3 +87,22 @@ running 6.18.68-android16-6-g3a452cfdd7ca-Elaina-4k with KernelSU root.
 
 - KGSL cmdlist size clamp (4.19 UAPI compat) - verified.
 - Everything else in docs/PORT_GATE.md (display, audio, sensors, camera, video gates).
+
+## Update 2026-12-18 (P618-054): verified state after the software-decode experiment
+
+| Item | State | Evidence |
+| --- | --- | --- |
+| Video decode (software) | WORKS | KSU module `pipa_sw_video_decode` v1.0 removes the QTI msm_vidc decoders from codec2; Vanced selected `c2.android.vp9.decoder` and rendered frames (Qin:41, Render:3) |
+| YouTube playback | STILL ERRORS | ExoPlayer cannot create the audio sink (``Cannot create AudioTrack``) -> "tap to retry" |
+| Sound / Dolby | NO AUDIO OUTPUT | audioserver only accepts AIDL `audio.core.IModule`; vendor HIDL audio@6.0 HAL SIGSEGVs when opened; `loadHwModule()` fails for primary/usbv2/r_submix; no AIDL audio HAL on any partition |
+| Bluetooth | OFF, crash loop | Android 17 stack requires AIDL `IBluetoothHci`; only HIDL bluetooth@1.0 exists; BluetoothSystemServer crashes on enable |
+| Sensors / DSP effects | BROKEN | ADSP fastrpc `No session available` (fastrpc.c:1730), tracked since P618-015 |
+| Video decode (hardware) | NOT PORTED | Venus has VP9, but the vendor codec2 HAL needs the msm_vidc ABI (/dev/video32); full driver port (P618-053) |
+
+What v6 must ship for audio/BT: an AIDL audio HAL (core + effect) and an AIDL Bluetooth
+HCI HAL, or a vendor image whose HALs are AIDL. A HIDL-to-AIDL shim is possible in
+principle but needs a full Android C++ toolchain and AIDL codegen, so it is not a KSU
+module item.
+
+Rollback for the video module: remove /data/adb/modules/pipa_sw_video_decode and reboot;
+/vendor/etc/media_codecs_c2.xml returns to the stock QTI codec list.
