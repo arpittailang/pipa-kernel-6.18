@@ -432,3 +432,34 @@ Owner priority order set on 2026-12-18: (1) auto sensor orientation, (2) jitteri
   before device open. No linker/dlopen errors in logcat. The runtime symlinks were removed again.
 - Status: root cause UNKNOWN (needs disassembly of the QC2V4l2Codec init path with the recovered
   .gnu_debugdata symbols). Video encode/decode NOT working; playback NOT TESTED.
+
+## P618-027 (owner decisions; synced CC repro capture - flicker did not reproduce)
+
+- Owner decisions: sensors/auto-rotation PARKED (P618-025 remains an open blocker, no PDR port
+  now); display flicker / icon jitter / notification text / Control Center become top priority.
+- Visual evidence NOT TESTED: no slowmo_*.mp4 or cc.mp4 exists under capture/ (or anywhere under
+  D:\KiloCode, or on the device). ffmpeg was installed locally for when the files arrive.
+- Capture (PASS): 34 s ftrace window (dpu, drm, drm_msm_atomic, power, binder_transaction,
+  sched_switch/wakeup, irq, workqueue; 1,517,250 events) while the host drove the repro:
+  idle 10 s, CC open/close x3, CC open and 3 tile taps, collapse. T0 = 11:05:02.6 IST.
+  Note: ftrace uses the monotonic clock while /proc/uptime is boottime (offset ~299 s due to
+  earlier suspend), so trace timestamps map as trace = wallclock - boot_wall + ~2962.5 at T0.
+- Results in the repro window:
+  - 711 display commits, each with kickoff AND frame_done; 0 dpu_enc_underrun_cb,
+    0 dpu_enc_frame_done_timeout, 0 dpu_enc_phys_cmd_pdone_timeout, 0 dpu_enc_wait_event_timeout,
+    0 dpu_vbif_wait_xin_halt_fail (PASS - no DPU/DSI underrun or timeout).
+  - No panel disable/enable or refresh scan-sync during the repro (last panel cycle was ~170 s
+    earlier). No modeset and no refresh-rate switch logged while opening CC (isolation item d
+    answered: CC open does NOT trigger a modeset here, though MiuiRefreshRatePolicy "reset" lines
+    appear at each interaction).
+  - presentOrValidateDisplay errors in the window: 0 (3 in the whole log, one at 11:07:26 after
+    the capture) - the flicker did not reproduce in this run.
+  - Backlight sampled at 100 Hz for 4 s across two CC opens: constant 7/4095, 0 pwm events
+    (PASS - no backlight flicker in this run).
+  - getevent captured no touches because `input tap` injects through InputManager, not evdev;
+    tap delivery is therefore only observable via SystemUI reactions (earlier: flaky).
+- Interpretation: no evidence that DPU/DSI underrun, panel modeset or backlight changes cause the
+  CC flicker in this capture. Remaining hypotheses (UNPROVEN): touch-driven DSI contention from
+  the real finger, GPU blur/render artifact in the CC, or an intermittent event not captured.
+- Needed to continue: the owner's slowmo/cc videos in capture/, or a repro run with the owner
+  present. Everything else in this step is exhausted.
