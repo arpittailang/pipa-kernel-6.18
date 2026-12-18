@@ -985,3 +985,22 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
 - BT APEX check: Bluetooth.apk (CP2A.260605.016) contains no HIDL HCI client (only RIL HIDL
   base), confirming there is no property/config fallback to the HIDL vendor HAL.
 - No kernel change, no flash, no data wipe in this entry.
+
+## P618-049 (web + OS2/OS4 port check for BT and audio: downgrade or shim required)
+
+- Owner asked to find a solution on the web or port from COCO OS4 / original OS2 where it worked.
+- Web check: the AOSP Bluetooth stack still contains a HIDL HCI backend source file
+  (packages/modules/Bluetooth system/gd/hal/hci_backend_hidl.cc, "Trying to find a HIDL
+  interface"), but the installed APEX (Bluetooth@CP2A.260605.016) exposes no property or
+  string to select it (dex strings scanned: only persist.bluetooth.* feature keys, no
+  hci_backend switch). The backend is a build-time choice, so there is no runtime flag.
+- Port analysis:
+  - OS2 original (Android 14-era): its Bluetooth/audio frameworks still support HIDL, which
+    is exactly what /vendor provides (bluetooth@1.0, audio@6.0). This is why everything
+    worked there with the same vendor HALs.
+  - COCO OS4 (Android 17): the AIDL-only APEX/framework is the current blocker; the vendor
+    HAL generations are unchanged, so the port itself cannot provide the AIDL services.
+- Concrete v6 options (ROM-side, need owner decision):
+  1. Downgrade the Bluetooth APEX and the audio framework to HIDL-capable versions, or
+  2. Build/ship AIDL BT and audio core HAL shims over the existing HIDL vendor HALs.
+- No kernel change, no flash, no data wipe in this entry.
