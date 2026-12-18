@@ -26,7 +26,7 @@ Full source-level analysis: session subagent mapping (2026-12-17). Sources:
 
 | ioctl | need | translation |
 | --- | --- | --- |
-| GETINFO (nr 8, u32) | required | bind compat file to ADSP channel ctx, emulate session, return 1 (SMMU on) |
+| GETINFO (nr 8, u32) | required | bind compat file to the channel ctx of the requested domain (rebind on switch, P618-064), return 1 (SMMU on) |
 | INIT_ATTRS (nr 10) | required | flags ATTACH 0 / CREATE 1 / CREATE_STATIC 2 / ATTACH_SENSORS 3 -> `fastrpc_init_attach(fl, pd)` (pd 0/2), `fastrpc_init_create_process`, `fastrpc_init_create_static_process` |
 | INVOKE family (nr 1/4/7/11) | required | read `{handle, sc, pra}` (+fds/attrs/crc ptrs), build `fastrpc_invoke_args[nscalars]` = `{ptr, length, fd, 0}`, call `fastrpc_internal_invoke(fl, false, handle, sc, args)` |
 | MMAP_64 (nr 14) | data path | ADD_PAGES/LLC -> `fastrpc_req_mmap` (fill vaddrout back); ion fd -> `fastrpc_req_mem_map` |

@@ -1315,3 +1315,35 @@ Kernel: b496b0b0e (service/domain argument order), 061792799 (secure SDSP node).
   retval, i.e. the SLPI firmware itself refuses the vendor attach. Next suspects: the
   reserved heap/vmids for create_static and the DSP-side PD internal state; heap-less
   create_static already falls back to fastrpc_buf_alloc() in this tree.
+
+## P618-064 (vendor ABI binds the DSP domain per file: GETINFO rebind; release payload is tgid)
+
+Kernel: domain rebind in fastrpc_compat_getinfo + tgid release payload (this commit).
+Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc fd sampling.
+
+- KEY FINDING: the vendor sensor daemons do not use /dev/sdsprpc-smd. Sampling
+  /proc/{439,909,1166,1167}/fd shows sscrpcd (439 "createstaticpd:sensorspd", 909
+  "attachguestos") and both adsprpcd instances open /dev/adsprpc-smd-secure - libadsprpc
+  tries its one SECURE_DEVICE name first for every non-CDSP domain. The downstream ABI is
+  a single device node; the 4.19 driver selects the DSP in GETINFO
+  (adsprpc.c:4185-4226, fl->cid = *info). The compat GETINFO validated the domain and
+  dropped it, so all sensor traffic went to ADSP:
+  - attach pd=0 -> AEE_EALREADY (0x8000041a)
+  - attach pd=2 -> -1 (no ADSP sensor PD; msm/adsp/sensor_pd is not published)
+  The msm/slpi/sensor_pd PDR work of P618-060/061 was never consulted by the failing
+  attaches.
+- Error decoding: 0x8000041a = AEE_EALREADY (AEEStdErr.h: DSP_AEE_EOFFSET 0x80000400 +
+  0x1a "Operation is already in progress"), not a "no such process" error.
+- FIX: fastrpc_compat_getinfo() rebinds the file to the requested domain's channel
+  (fastrpc_compat_set_domain): a session is taken on the target channel, fl is moved off
+  the old channel's user list, the old session is released, and the switch is only
+  accepted while no invokes are pending. A domain->channel registry is filled at rpmsg
+  probe/remove. GETINFO still reports SMMU enabled (1).
+- SECOND FIX: the PROCESS_GROUP release invoke sent the fastrpc session id while attach
+  sends the caller tgid. Downstream release sends fl->tgid (adsprpc.c:2989-2994), so a
+  failed attach followed by close never removed the DSP process group (hence the
+  persistent AEE_EALREADY). Both now send the caller tgid.
+- Still open: the 4.19 remote-heap/vmid DT config (qcom,adsp-remoteheap-vmid = <22 37>,
+  adsp_region 12 MiB, sdsp_region 8 MiB) is absent in the 6.18 DT; create_static uses the
+  compat heap fallback. Next test after flashing: does sscrpcd get past apps_dev_init on
+  SLPI, and which error does create_static return.

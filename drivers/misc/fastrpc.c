@@ -302,6 +302,14 @@ struct fastrpc_device {
 	bool secure;
 };
 
+/*
+ * The downstream ABI has a single device node and selects the DSP domain
+ * per file with the GETINFO ioctl.  Keep the channel contexts indexed by
+ * domain so the compat layer can bind a file to the requested DSP.
+ */
+static DEFINE_MUTEX(fastrpc_domain_lock);
+static struct fastrpc_channel_ctx *fastrpc_domain_cctx[GDSP_DOMAIN_ID + 1];
+
 struct fastrpc_pdr {
 	struct pdr_handle *pdr;
 	struct pdr_service *pds;
@@ -1668,12 +1676,18 @@ static void fastrpc_session_free(struct fastrpc_channel_ctx *cctx,
 static int fastrpc_release_current_dsp_process(struct fastrpc_user *fl)
 {
 	struct fastrpc_invoke_args args[1];
-	int client_id = 0;
+	/*
+	 * The downstream PROCESS_GROUP release payload is the caller tgid
+	 * (adsprpc.c releases with fl->tgid), symmetric with the attach
+	 * payload.  Sending the fastrpc session id instead leaves the DSP
+	 * process group alive, so every later attach to it fails with
+	 * AEE_EALREADY (0x8000041a).
+	 */
+	int tgid = task_tgid_nr(current);
 	u32 sc;
 
-	client_id = fl->client_id;
-	args[0].ptr = (u64)(uintptr_t) &client_id;
-	args[0].length = sizeof(client_id);
+	args[0].ptr = (u64)(uintptr_t) &tgid;
+	args[0].length = sizeof(tgid);
 	args[0].fd = -1;
 	sc = FASTRPC_SCALARS(FASTRPC_RMID_INIT_RELEASE, 1, 0);
 
@@ -2334,16 +2348,90 @@ static_assert(sizeof(struct adsp_ioctl_munmap_64) == 16);
 static_assert(sizeof(struct adsp_ioctl_control) == 12);
 static_assert(sizeof(struct adsp_ioctl_dsp_capabilities) == 32);
 
-static int fastrpc_compat_getinfo(unsigned long arg)
+/*
+ * The downstream ABI selects the DSP domain per file descriptor with
+ * GETINFO; the 4.19 driver then sent every invoke of that file to the
+ * selected channel.  Our nodes are per domain, so move the file to the
+ * requested channel: take a session there and move it off the old one.
+ * The vendor daemons call GETINFO before any invoke, so a bind is only
+ * accepted while nothing is pending.
+ */
+static int fastrpc_compat_set_domain(struct fastrpc_user *fl, int domain_id)
+{
+	struct fastrpc_channel_ctx *old_cctx = fl->cctx;
+	struct fastrpc_session_ctx *old_sctx = fl->sctx;
+	struct fastrpc_channel_ctx *new_cctx;
+	struct fastrpc_session_ctx *new_sctx;
+	unsigned long flags;
+	int err = 0;
+
+	if (domain_id == old_cctx->domain_id)
+		return 0;
+
+	mutex_lock(&fastrpc_domain_lock);
+	new_cctx = fastrpc_domain_cctx[domain_id];
+	if (new_cctx)
+		fastrpc_channel_ctx_get(new_cctx);
+	mutex_unlock(&fastrpc_domain_lock);
+	if (!new_cctx)
+		return -ENODEV;
+	if (!new_cctx->rpdev) {
+		fastrpc_channel_ctx_put(new_cctx);
+		return -ENODEV;
+	}
+
+	spin_lock_irqsave(&fl->lock, flags);
+	if (!list_empty(&fl->pending) || !list_empty(&fl->interrupted))
+		err = -EBUSY;
+	spin_unlock_irqrestore(&fl->lock, flags);
+	if (err)
+		goto put_new;
+
+	mutex_lock(&fl->mutex);
+	fl->cctx = new_cctx;
+	new_sctx = fastrpc_session_alloc(fl);
+	if (!new_sctx) {
+		fl->cctx = old_cctx;
+		mutex_unlock(&fl->mutex);
+		fastrpc_channel_ctx_put(new_cctx);
+		return -EBUSY;
+	}
+
+	spin_lock_irqsave(&old_cctx->lock, flags);
+	list_del(&fl->user);
+	spin_unlock_irqrestore(&old_cctx->lock, flags);
+	spin_lock_irqsave(&new_cctx->lock, flags);
+	list_add_tail(&fl->user, &new_cctx->users);
+	spin_unlock_irqrestore(&new_cctx->lock, flags);
+
+	fl->sctx = new_sctx;
+	fl->pd = 0;
+	mutex_unlock(&fl->mutex);
+
+	fastrpc_session_free(old_cctx, old_sctx);
+	fastrpc_channel_ctx_put(old_cctx);
+	return 0;
+
+put_new:
+	fastrpc_channel_ctx_put(new_cctx);
+	return err;
+}
+
+static int fastrpc_compat_getinfo(struct fastrpc_user *fl, unsigned long arg)
 {
 	void __user *argp = (void __user *)arg;
 	u32 info;
+	int err;
 
 	if (copy_from_user(&info, argp, sizeof(info)))
 		return -EFAULT;
 
 	if (info > CDSP_DOMAIN_ID)
 		return -EINVAL;
+
+	err = fastrpc_compat_set_domain(fl, info);
+	if (err)
+		return err;
 
 	/* Report that the SMMU is enabled for the DSP. */
 	info = 1;
@@ -2695,7 +2783,7 @@ static long fastrpc_compat_ioctl(struct file *file, unsigned int cmd,
 		err = fastrpc_compat_munmap(fl, cmd, arg);
 		break;
 	case ADSPRPC_IOC_GETINFO:
-		err = fastrpc_compat_getinfo(arg);
+		err = fastrpc_compat_getinfo(fl, arg);
 		break;
 	case ADSPRPC_IOC_SETMODE:
 		err = fastrpc_compat_setmode(arg);
@@ -3010,6 +3098,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
 {
 	struct device *rdev = &rpdev->dev;
 	struct fastrpc_channel_ctx *data;
+	struct fastrpc_channel_ctx *old;
 	int i, err, domain_id = -1, vmcount;
 	const char *domain;
 	bool secure_dsp;
@@ -3111,6 +3200,14 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
 	if (err)
 		goto err_deregister_fdev;
 
+	mutex_lock(&fastrpc_domain_lock);
+	old = fastrpc_domain_cctx[domain_id];
+	fastrpc_channel_ctx_get(data);
+	fastrpc_domain_cctx[domain_id] = data;
+	mutex_unlock(&fastrpc_domain_lock);
+	if (old)
+		fastrpc_channel_ctx_put(old);
+
 	return 0;
 
 err_deregister_fdev:
@@ -3147,9 +3244,20 @@ static void fastrpc_notify_users(struct fastrpc_user *user)
 static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
 {
 	struct fastrpc_channel_ctx *cctx = dev_get_drvdata(&rpdev->dev);
+	struct fastrpc_channel_ctx *registered;
 	struct fastrpc_buf *buf, *b;
 	struct fastrpc_user *user;
 	unsigned long flags;
+
+	mutex_lock(&fastrpc_domain_lock);
+	registered = fastrpc_domain_cctx[cctx->domain_id];
+	if (registered == cctx)
+		fastrpc_domain_cctx[cctx->domain_id] = NULL;
+	else
+		registered = NULL;
+	mutex_unlock(&fastrpc_domain_lock);
+	if (registered)
+		fastrpc_channel_ctx_put(registered);
 
 	/* No invocations past this point */
 	spin_lock_irqsave(&cctx->lock, flags);
