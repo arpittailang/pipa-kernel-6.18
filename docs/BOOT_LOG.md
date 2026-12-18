@@ -941,3 +941,23 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   - Bluetooth / audio: NOT overlay-fixable - the ROM has no AIDL BT HAL and no AIDL audio
     core module (only HIDL implementations), so a v6 ROM change is required.
 - The device is currently booted with the metamodule installed but empty (no effect).
+
+## P618-047 (KSU module validation on this kernel; meta-overlayfs disabled)
+
+- Per owner request, validated every installed KSU module on this kernel
+  (details in docs/KSU_MODULES_V6.md):
+  - `pipa_pen_keyboard_hyperos_fix`: /vendor idc+keylayout overlays applied (md5 match),
+    /system_ext scripts present, service.sh running; /product device_features NOT applied.
+    PARTIAL.
+  - `pipa_charge_thermal_compat`: service runs but logs "battery cooling node unavailable"
+    every minute; this kernel has only cpufreq-cpu0/4/7, kgsl and ath11k_thermal cooling
+    devices. INEFFECTIVE on this kernel.
+  - `pipa_bt_a2dp_primary_policy_v1_1`: /vendor audio policy overlay applied (md5 match),
+    system.prop set; cannot be effective while Bluetooth is OFF and no audio output exists.
+    UNVERIFIED.
+- `meta-overlayfs` v1.3.1: after the P618-046 boot failure and label problems in the
+  supported flow, it is now DISABLED (disable flag present); the tablet boots normally
+  (sys.boot_completed=1). The 144 Hz device_features change could not be applied this way.
+- v6 assurance: modules will only be baked after the 5-point checklist in
+  docs/KSU_MODULES_V6.md passes on the target kernel.
+- No kernel change, no flash, no data wipe in this entry.
