@@ -348,3 +348,26 @@ investigated, evidenced and fixed.
   on/off and refresh transitions, not a panel failure; the visual scattering correlates with
   these failed presents. Root cause inside the composer service is UNPROVEN.
 - Next: instrument which HWC call (code=38) stalls and whether it waits on a DSI command/fence.
+
+## P618-022 (priority focus: auto-rotation, icon jitter, notification text, control center)
+
+Owner priority order set on 2026-12-18: (1) auto sensor orientation, (2) jittering icons,
+(3) uneven/jumbled notification-bar text, (4) control center not working.
+
+- Control center: `cmd statusbar expand-settings` opens it and uiautomator shows the complete
+  QS tree (WLAN/Mobile data/Brightness/Bluetooth/Airplane/...). Tile taps are flaky: with the
+  screen kept awake, one Airplane-mode tap did nothing, the next toggled airplane_mode_on 0->1,
+  and a later tap did not toggle it back (restored with `cmd connectivity airplane-mode disable`).
+  So the panel works but interaction is unreliable (input or frame timing), not absent.
+- Frame stats during a 6-swipe burst (SurfaceFlinger --timestats): 108 frames, 1 missed,
+  6 janky, 14 client (GPU) composition frames, average frame duration 3.57 ms, 0 refresh-rate
+  switches. A separate burst right after wake produced 70 presentOrValidateDisplay presentFence:-1
+  errors; another burst produced 1 - the failure is intermittent.
+- Composer binder calls were observed at 331-631 ms for IComposerClient code=38 (P618-021), so
+  present/validate latency spikes exist, but the exact HWC call is not identified (UNPROVEN).
+- Auto-rotation remains blocked by the sensors/ADSP attach chain (P618-015..P618-020), not by
+  display rotation config (framework reports 1800x2880 ROTATION_0, correct density).
+- Limitation: this session cannot view images, so screenshot-based visual confirmation of
+  jumbled text / jitter is not possible; evidence is limited to logs, UI dumps and counters.
+- Next: instrument the HWC call duration (code=38) and check whether the failed presents
+  correlate with GPU composition fallback or a fence that never signals.
