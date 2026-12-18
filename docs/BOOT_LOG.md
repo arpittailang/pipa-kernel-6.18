@@ -1414,3 +1414,17 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   slot (the vendor aw882xx driver did). The vendor mixer paths also set
   TERT_TDM_RX_0 Channels/Format/SampleRate names that 6.18 exposes as
   TERTIARY_TDM_RX_0 (routing names do match). Details in AUDIO_PORT_PLAN.md.
+
+## P618-067 (AFE port 0x9020 start rejected: ADSP_EBADPARM from TDM ctrl fields)
+
+- After the TDM channel-map fix the speaker path fails earlier: the HAL logs
+  `pcm_open_prepare_helper: pcm_prepare returned -1` and the kernel logs
+  `AFE enable for port 0x9020 failed -22` / `cmd = 0x100ef returned error = 0x2`
+  / `ASoC error (-22): at snd_soc_dai_prepare() on TERTIARY_TDM_RX_0`. So the
+  ADSP firmware itself rejects the AFE TDM port start.
+- Diff against the 4.19 q6afe: the 4.19 driver never set ctrl_data_out_enable,
+  ctrl_invert_sync_pulse or ctrl_sync_data_delay (they stay 0), while 6.18
+  forwards qcom,tdm-data-out/invert-sync/data-delay from DT (1/1 here).
+  q6tdm_hw_params no longer forwards them, matching the firmware's expected
+  payload, and logs the TDM config (rate, channels, width, slots, mask) for the
+  next capture.

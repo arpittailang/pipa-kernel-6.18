@@ -278,9 +278,16 @@ static int q6tdm_hw_params(struct snd_pcm_substream *substream,
 	tdm->data_align_type = dai_data->priv[dai->id].data_align;
 	tdm->sync_src = dai_data->priv[dai->id].sync_src;
 	tdm->sync_mode = dai_data->priv[dai->id].sync_mode;
-	tdm->data_out_enable = dai_data->priv[dai->id].data_out_enable;
-	tdm->invert_sync = dai_data->priv[dai->id].invert_sync;
-	tdm->data_delay = dai_data->priv[dai->id].data_delay;
+	/*
+	 * The downstream 4.19 driver never forwarded data_out_enable,
+	 * invert_sync or data_delay to the DSP (they stay 0 in the AFE TDM
+	 * config).  The 4.19-era firmware rejects non-zero ctrl fields with
+	 * ADSP_EBADPARM at port start, so keep them zero here too.
+	 */
+	dev_info(dai->dev,
+		 "TDM hw_params: rate %u, channels %u, bit width %u, %u slots of %u bits, mask 0x%x\n",
+		 tdm->sample_rate, tdm->num_channels, tdm->bit_width,
+		 tdm->nslots_per_frame, tdm->slot_width, tdm->slot_mask);
 
 	return 0;
 }
