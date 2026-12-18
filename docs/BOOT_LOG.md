@@ -1294,3 +1294,14 @@ Kernel: b496b0b0e (service/domain argument order), 061792799 (secure SDSP node).
 - Open items for the next session: secure SDSP node permissions/label (KSU overlay of
   ueventd.rc/file_contexts or a post-fs-data chmod/chcon), DSP-side attach semantics,
   and the reserved heap/vmids for create_static.
+
+## P618-062 (negative: secure-node permissions are not the attach blocker)
+
+- Runtime chmod/chown/chcon of /dev/sdsprpc-smd-secure (0660 system system,
+  vendor_dsp_device) plus /dev/subsys_{adsp,cdsp,slpi} (0660 system system) changed nothing:
+  sscrpcd keeps failing at the same attach with the same 0x200 error, and libsdsprpc.so
+  only references /dev/sdsprpc-smd (no -secure string), so the sensor daemon never opens
+  the secure node.
+- PDR: only msm/slpi/sensor_pd reports UP. msm/adsp/sensor_pd is still not published by
+  the locator (its lookup never yields a state line), so the ADSP sensor PD is not
+  running at boot on this ROM/kernel.
