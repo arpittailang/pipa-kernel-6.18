@@ -2,6 +2,9 @@
 /* Bridge legacy pipa peripheral-manager votes to real remoteproc references. */
 #include <linux/device.h>
 #include <linux/fs.h>
+#include <linux/jiffies.h>
+#include <linux/kobject.h>
+#include <linux/kstrtox.h>
 #include <linux/miscdevice.h>
 #include <linux/module.h>
 #include <linux/of.h>
@@ -9,12 +12,21 @@
 #include <linux/platform_device.h>
 #include <linux/remoteproc.h>
 #include <linux/slab.h>
+#include <linux/workqueue.h>
 
 struct pipa_subsys {
 	struct device dev;
 	struct miscdevice misc;
 	struct rproc *rproc;
 	char misc_name[32];
+};
+
+struct pipa_boot {
+	struct kobject kobj;
+	struct pipa_subsys *subsys;
+	struct delayed_work work;
+	bool vote;
+	unsigned int retries;
 };
 
 static ssize_t name_show(struct device *dev, struct device_attribute *attr,
@@ -40,6 +52,73 @@ static struct attribute *pipa_subsys_attrs[] = {
 	&dev_attr_name.attr, &dev_attr_state.attr, NULL,
 };
 ATTRIBUTE_GROUPS(pipa_subsys);
+
+static void pipa_boot_work(struct work_struct *work)
+{
+	struct pipa_boot *b = container_of(work, struct pipa_boot, work.work);
+	int ret = 0;
+
+	if (b->vote)
+		ret = rproc_boot(b->subsys->rproc);
+	else
+		rproc_shutdown(b->subsys->rproc);
+
+	if (b->vote && ret && b->retries++ < 15)
+		schedule_delayed_work(&b->work, 2 * HZ);
+	else
+		b->retries = 0;
+}
+
+static ssize_t boot_show(struct kobject *kobj, struct kobj_attribute *attr,
+			 char *buf)
+{
+	struct pipa_boot *b = container_of(kobj, struct pipa_boot, kobj);
+
+	return sysfs_emit(buf, "%d\n", b->vote);
+}
+
+static ssize_t boot_store(struct kobject *kobj, struct kobj_attribute *attr,
+			  const char *buf, size_t count)
+{
+	struct pipa_boot *b = container_of(kobj, struct pipa_boot, kobj);
+	bool vote;
+	int ret;
+
+	ret = kstrtobool(buf, &vote);
+	if (ret)
+		return ret;
+	b->vote = vote;
+	b->retries = 0;
+	schedule_delayed_work(&b->work, 0);
+	return count;
+}
+static struct kobj_attribute boot_attr = __ATTR(boot, 0644, boot_show, boot_store);
+
+static ssize_t ssr_show(struct kobject *kobj, struct kobj_attribute *attr,
+			char *buf)
+{
+	return sysfs_emit(buf, "0\n");
+}
+static struct kobj_attribute ssr_attr = __ATTR(ssr, 0444, ssr_show, NULL);
+
+static struct attribute *pipa_boot_attrs[] = {
+	&boot_attr.attr, &ssr_attr.attr, NULL,
+};
+ATTRIBUTE_GROUPS(pipa_boot);
+
+static void pipa_boot_release(struct kobject *kobj)
+{
+	struct pipa_boot *b = container_of(kobj, struct pipa_boot, kobj);
+
+	cancel_delayed_work_sync(&b->work);
+	kfree(b);
+}
+
+static const struct kobj_type pipa_boot_type = {
+	.release = pipa_boot_release,
+	.sysfs_ops = &kobj_sysfs_ops,
+	.default_groups = pipa_boot_groups,
+};
 
 static const struct bus_type pipa_subsys_bus = {
 	.name = "msm_subsys",
@@ -91,6 +170,39 @@ static const char * const rproc_paths[] = {
 	"/soc@0/remoteproc@5c00000",
 };
 static struct pipa_subsys *subsystems[ARRAY_SIZE(rproc_paths)];
+static struct pipa_boot *boots[ARRAY_SIZE(rproc_paths)];
+
+static int register_boot_kobject(unsigned int index, struct pipa_subsys *s)
+{
+	struct pipa_boot *b;
+	int ret;
+
+	b = kzalloc(sizeof(*b), GFP_KERNEL);
+	if (!b)
+		return -ENOMEM;
+	b->subsys = s;
+	INIT_DELAYED_WORK(&b->work, pipa_boot_work);
+	kobject_init(&b->kobj, &pipa_boot_type);
+	ret = kobject_add(&b->kobj, kernel_kobj, "boot_%s", s->rproc->name);
+	if (ret) {
+		kobject_put(&b->kobj);
+		return ret;
+	}
+	boots[index] = b;
+	return 0;
+}
+
+static void unregister_boot_kobjects(void)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(boots); i++) {
+		if (!boots[i])
+			continue;
+		kobject_put(&boots[i]->kobj);
+		boots[i] = NULL;
+	}
+}
 
 static int register_subsystem(unsigned int index)
 {
@@ -145,6 +257,12 @@ static int register_subsystem(unsigned int index)
 		device_del(&s->dev);
 		goto put_subsys;
 	}
+	ret = register_boot_kobject(index, s);
+	if (ret) {
+		misc_deregister(&s->misc);
+		device_del(&s->dev);
+		goto put_subsys;
+	}
 	subsystems[index] = s;
 	return 0;
 
@@ -157,6 +275,7 @@ static void unregister_subsystems(void)
 {
 	int i;
 
+	unregister_boot_kobjects();
 	for (i = ARRAY_SIZE(subsystems) - 1; i >= 0; i--) {
 		if (!subsystems[i])
 			continue;
