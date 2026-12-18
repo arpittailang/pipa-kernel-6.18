@@ -596,3 +596,30 @@ Owner priority order set on 2026-12-18: (1) auto sensor orientation, (2) jitteri
   (tracing_on=0, events disabled).
 - A1 is NOT CAPTURED yet. Next: keep the screen awake (`svc power stayon true`) and also trigger
   the snapshot on input-dispatch timeout events, not only on am_anr.
+
+## P618-034 (A1 CAPTURED: RenderThread waits on ctx=8 ts=38236 that never retires)
+
+Method: root (P618-032), screen kept awake, p20 snapshot script (kgsl wait/drawctxt/cmdbatch/irq
+events, 64 MB buffer), 10 Control Center open/tap/close cycles. Snapshot taken on the events-log
+trigger at 14:09:17 IST; 26,571 trace lines pulled to
+`capture/ksu-patch/p20-snap.txt` (SHA-256 recorded by the file).
+
+Evidence (RenderThread-3104, all from the trace):
+- t=355.041: `kgsl_fire_event ctx=8 ts=38235 type=retired cb=gpumem_free_func` - 38235 retired.
+- t=358.642: `kgsl_waittimestamp_entry ctx=8 curr_ts=38235 ts=38236 timeout=4294967295`
+  then `adreno_drawctxt_wait_start`.
+- t=361.363: `adreno_drawctxt_wait_done status=-512` (-ERESTARTSYS), `waittimestamp_exit
+  result=-512`, event `ts=38236 type=cancelled age=680 cb=wait_callback`.
+- t=361.378: RenderThread immediately retries the same wait (same curr_ts/ts).
+- No `adreno_cmdbatch_submitted` or `retired` for ctx=8 ts=38236 anywhere in the trace; the
+  trace ends with ctx=7 submissions/retirements on rb_id=2 still progressing normally.
+- `timeout=4294967295` means the vendor passed 0; 4.19 also maps 0 to an infinite wait
+  (`adreno_drawctxt.c:160-169`), so this is NOT a 4.19-vs-6.18 difference.
+
+Interpretation (LIKELY): the vendor GL driver waits on a context timestamp (38236) that is
+never submitted to KGSL on this kernel, so the wait only ends when a signal interrupts it and
+is then retried - exactly the 5 s input-ANR chain. Whether 38236 is a cmdbatch timestamp the
+vendor expected to be allocated or a syncobj/timeline value the 6.18 driver does not advance is
+UNPROVEN. Next: dump `/sys/kernel/debug/kgsl/events` and per-context submit/retire counters at
+the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
+`419_VS_618_KERNEL_COMPARISON.md`).
