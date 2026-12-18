@@ -549,3 +549,38 @@ Owner priority order set on 2026-12-18: (1) auto sensor orientation, (2) jitteri
 - No kernel change, no flash, no data wipe in this entry. Next: run diagnostics A1-A5 from
   `ROOT_CAUSE_AND_FIX_PLAN.md` (KGSL ANR snapshot first), then B1 (dual-DSI DSC width) as the
   first isolated kernel experiment.
+
+## P618-032 (root achieved via KernelSU; Phase A started)
+
+- Root method (owner chose the KernelSU manager): the 6.18 kernel already has KernelSU built in
+  (`drivers/kernelsu`, `CONFIG_KSU=y`, `CONFIG_KSU_DEBUG` unset), so no kernel change was made.
+  KernelSU manager v3.3.2 (32767) was installed, and its `ksud` 3.3.2 (uapi 7) CLI was used to
+  patch the current boot_b image: `boot-patch --allow-shell --no-install
+  --cmdline 'kernelsu.allow_shell=1'`.
+- Why the cmdline: `allow_shell` is a kernel module parameter (drivers/kernelsu/core/init.c:81-85,
+  default false outside CONFIG_KSU_DEBUG). ksuinit normally sets it by loading the LKM with that
+  parameter, but this kernel has KernelSU built in and the v3.3.2 release has no
+  android16-6.18 LKM asset, so the parameter was passed on the kernel command line instead.
+- Artifacts: flashed boot image `capture/ksu-patch/ksu_patched_cmdline_boot.img`
+  SHA-256 42B149DEF52017377D3128F535640622E8451F5EE86538D3449919AA283ABE37 (kernel unchanged,
+  cmdline verified `kernelsu.allow_shell=1`). Recovery image (previous boot_b)
+  `capture/p0-20261218/boot_b_acf6a5df8.img` SHA-256
+  BB26760445C110E26ED099CA68AC94B5F2C30FF35A552066E97FBD353DCA0D58.
+- Result PASS: booted the same kernel release `6.18.68-android16-6-g3a452cfdd7ca-Elaina-4k`,
+  slot _b, and `/system/bin/su -c id` returns `uid=0(root) gid=0(root) context=u:r:ksu:s0`.
+  dmesg confirms `KernelSU: sys_execve su found` / `ksu fd installed`.
+- Phase A partial (root probe, this boot):
+  - A4 (composer ABI): `/sys/class/drm/card0-DSI-1/` exposes only generic DRM attrs
+    (connector_id, dpms, edid, enabled, modes, power, status); all vendor SDE attrs
+    (disp_param, dynamic_fps, doze_brightness, panel_info, mipi_reg, oled_pmic_id, wp_info,
+    disp_pcc, disp_count) are ABSENT - CONFIRMED interface gap.
+  - A5 (Dolby): service `pipa-dolby-hal-bridge` starts; `MI-SF` logs
+    `debug.config.media.video.dolby_vision_suports == false`; no DMS/HAL error captured yet -
+    PARTIAL.
+  - Sensors: `dumpsys sensorservice` still "No Sensors on the device"; sscrpcd sensorspd
+    14.8 %, sscrpcd 15.0 %, adsprpcd audiopd 14.3 % CPU - CONFIRMED unchanged.
+  - KGSL: `/sys/kernel/debug/kgsl/events` empty; gpu_model Adreno650v3, busy 5 %; no ANR
+    capture yet - A1 NOT TESTED.
+  - A2 (DSC PPS bytes) and A3 (panel off-sequence) NOT TESTED yet.
+- No data wipe, no SELinux change. boot_b was written from a hash-verified image with the
+  previous boot_b retained as recovery.
