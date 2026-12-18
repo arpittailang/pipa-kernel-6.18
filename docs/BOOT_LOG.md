@@ -330,3 +330,21 @@ investigated, evidenced and fixed.
   (err=-2147483648); logcat shows c2.qti.avc.encoder created but "Interface is not initialized".
   This is now a userspace C2 plugin issue, not a module-loading issue. Playback not tested (no
   test media on device).
+
+## P618-021 (reproduction: presentOrValidate failures on wake; composer latency)
+
+- Steps: wake device (keyevent 224), then 6 fast horizontal swipes + home + screen off/on.
+- Evidence (logcat, this boot, kernel acf6a5df8 + vendor_p620): 70 x
+  `E SurfaceFlinger: presentOrValidateDisplay 0 presentFence:-1` within ~5 s, clustered on the
+  display transitions. SurfaceFlinger (pid 911) and vendor.qti.hardware.display.composer-service
+  (pid 749) stayed alive (no crash/restart).
+- Same window: `W libbinder.BpBinder PerfMonitor binderTransact: time=331..631ms
+  interface=android.hardware.graphics.composer3.IComposerClient code=38` - the composer call is
+  very slow (hundreds of ms), consistent with present/validate timing out.
+- Kernel side: panel status reads are clean (power=0x9e ret=0, errors=0x00), DSC enabled,
+  120 Hz scan-sync; no DPU/DSI error other than the known early panel_prepared -11 retries
+  (0.9-7.4 s, resolved at 13.5 s).
+- Hypothesis (LIKELY): the presentFence:-1 failures are composer/present latency during display
+  on/off and refresh transitions, not a panel failure; the visual scattering correlates with
+  these failed presents. Root cause inside the composer service is UNPROVEN.
+- Next: instrument which HWC call (code=38) stalls and whether it waits on a DSI command/fence.
