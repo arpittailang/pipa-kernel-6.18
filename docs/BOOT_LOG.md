@@ -1231,3 +1231,25 @@ against ci-output SHA256SUMS and against the kernel inside the flashed boot imag
 - Still failing: sscrpcd (domain 2) gets past GETINFO but remote_handle_open for
   adsp_default_listener fails (0x200, errno Success) - next item is the listener invoke /
   PD attach path (see the ranked experiments in COCO_ROM_V6_FIX_PLAN.md).
+
+## P618-059 (SSC attach trace: sensorspd static PD on SLPI rejects attach)
+
+Kernel state: 6d1517025 + pipa_slpi_bringup module. SLPI runs at boot, /dev/sdsprpc-smd
+exists (vendor_dsp_device), sscrpcd reaches domain 2 past GETINFO.
+
+- sscrpcd (sensorspd instance, pid 438) opens "createstaticpd:sensorspd" on domain 2
+  (SLPI/SDSP), i.e. the sensor PD is on SLPI, not ADSP.
+- kprobe fastrpc_internal_invoke during retries: calls are kernel=1
+  handle=1 (FASTRPC_INIT_HANDLE) sc=0x10000 (RMID_INIT_ATTACH, in=1) and sc=0x1010000
+  (utilities get-info, in=1 out=1).
+- The ATTACH invoke returns 0x8000041a from the DSP (AEE-encoded remote error) for one
+  sscrpcd instance, -1 for the other; vendor lib reports "Error 0x200: apps_dev_init
+  failed for domain 2" and restarts every 25 ms. The DSP rejects the attach, it is not
+  a kernel-side errno.
+- 4.19 semantics: adsprpc registered PDR clients (servloc "sensors_pdr_sdsprpc" ->
+  SLPI_SENSORPD_NAME) and only allowed the PD attach after the service-locator said the
+  PD is up; it also assigned a 12 MiB remote heap to DSP VMIDs 22/37 for create_static.
+- Good news: the 6.18 tree already carries the mainline PDR stack (pdr_interface.c,
+  qcom_pdr_msg.c, qcom_pd_mapper.c). Missing: fastrpc as a PDR client gating attach,
+  plus the reserved-heap/vmids assignment. Next session: wire those before more
+  userspace-side guesses.
