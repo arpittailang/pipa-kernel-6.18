@@ -1305,3 +1305,13 @@ Kernel: b496b0b0e (service/domain argument order), 061792799 (secure SDSP node).
 - PDR: only msm/slpi/sensor_pd reports UP. msm/adsp/sensor_pd is still not published by
   the locator (its lookup never yields a state line), so the ADSP sensor PD is not
   running at boot on this ROM/kernel.
+
+## P618-063 (negative: client_id for compat kernel invokes is not the attach blocker)
+
+- fastrpc_invoke_send() zeroes msg->client_id for kernel invokes; 4.19 always sent the
+  opener's id. Preserved it for compat-node users (a15bf17b8). Result: sscrpcd still fails
+  with the same DSP error (0x200/0x8000041a), so this wire difference is not the cause.
+- Attach on msm/slpi/sensor_pd (PD UP) returns either -1 or 0x8000041a as the DSP rsp
+  retval, i.e. the SLPI firmware itself refuses the vendor attach. Next suspects: the
+  reserved heap/vmids for create_static and the DSP-side PD internal state; heap-less
+  create_static already falls back to fastrpc_buf_alloc() in this tree.
