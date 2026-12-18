@@ -1177,3 +1177,34 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   only); sensors come from SSC over fastrpc, which still fails with
   "No session available". dumpsys sensorservice: "No Sensors on the device".
 
+
+## P618-057 (4.19 comparison: sensors/audio reality check; DTB route for FE PCMs abandoned)
+
+- Reference check: mengguizzz_boot.img is NOT the 4.19 kernel - its kernel string is
+  "Linux version 6.12.119-android16-...". The only real 4.19 kernel in the workspace is the
+  stock pipa firmware boot.img (pipa_global_images_OS2.0.16, HyperOS 2 / Android 14 base).
+- 4.19 stock kernel strings (extracted via magiskboot on device) contain BOTH
+  "TERT_MI2S_RX Audio Mixer" and "TERTIARY_TDM_RX_0" plus the aw88261 driver, i.e. the
+  vendor HAL's MI2S mixer name is the stock routing name; our 6.18 card exposes the TDM
+  widget instead.
+- Sensors: /sys/bus/iio only has PMIC ADC and thermal channels - no accelerometer. Sensor
+  data comes from SSC over fastrpc; fastrpc.c:1730 "No session available" means no free,
+  valid session in fastrpc_session_alloc(). dumpsys sensorservice: "No Sensors on the
+  device". auto-rotate is enabled in settings, so rotation cannot work without SSC.
+- Audio path tracing (kprobes on q6afe_port_start, q6adm_matrix_map, q6tdm_hw_params,
+  q6asm_dai_hw_params, pipa_hw_params):
+  - Vanced Music offline playback: NOTHING reaches the audio HAL (0 events) - the 0:00
+    failure is app/media-framework level, not kernel.
+  - YouTube video (deep buffer, AudioTrack started, amplitude 16115): HAL writes frames,
+    but the speaker backend/amp start is still unproven.
+- FE PCM expansion: the DTS change is correct in principle (downstream kona: PCM 9 =
+  MultiMedia5, PCM 7 = MultiMedia4), but the DTB lives in vendor_boot and flashing it
+  boot-loops the device. Retried with MAX_SESSIONS=16 and the corrected order (9b73473fc,
+  CI 8e5c7b37f), looped again; vendor_boot_b restored from backup and verified
+  (first MiB md5 a968edbb754f08f9665f08011958b846). The panic log cannot be captured
+  because recovery/boot overwrite ramoops; the reason is UNPROVEN.
+- Planned replacement for the DTB route (not done yet): register all q6asm FE DAIs from the
+  driver regardless of DT children, set use_dai_pcm_id on the q6asm component so PCM
+  numbers come from dai_link->id instead of link order, use cpu_dai->driver->id in
+  q6routing, and append the extra FE links in pipa.c. That needs no DTB update.
+
