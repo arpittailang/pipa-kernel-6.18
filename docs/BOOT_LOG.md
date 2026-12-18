@@ -310,3 +310,23 @@ investigated, evidenced and fixed.
   removed 6.12 module names, silently).
 - Note: a first sed attempt failed (toybox sed has no `0,/re/` address); its unmodified image
   ead543f6... was NOT flashed. Only 1A7E5791 was written.
+
+## P618-020 (vendor image now carries the 6.18 venus modules; heap change flashed but unexercised)
+
+- Kernel change acf6a5df8 (built by run 50179448299, ci-output 43acd52e, Image SHA-256
+  99D3FB57...): when the DT has no reserved remote heap, create_static allocates a DMA buffer
+  sized by the vendor init->memlen, caches it on the channel and frees it with the channel ctx.
+  Flashed (boot image 54206464 B, booted, build 2026-12-17 23:08:55 UTC). NOT TESTED: no
+  fastrpc_init_create_static_process_impl call was observed in a 10 s kprobe window after boot,
+  so the new path has not run yet. No boot regression.
+- Vendor change (vendor_p620.img 614088704 B, SHA-256
+  D058FADA1F393B119E4B834FE42C676F557415997EBD2D9CEE143EBF8D2ED674): the 6.18 venus-core/dec/enc
+  and videocc-sm8250 modules from the matching CI artifact are now in /vendor/lib/modules, so the
+  existing pipa-boot-bake insmod lines load them every boot. fastbootd grew vendor_b to
+  614088704 B. After reboot: "media modules loaded: 3" in the bake log, lsmod shows venus_enc/
+  venus_dec/venus_core/videocc_sm8250, /dev/video0 (qcom-venus-decoder) and /dev/video1
+  (qcom-venus-encoder) exist.
+- Video still NOT working: screenrecord H.264 configure fails both at 1800x2880 and 720x1280
+  (err=-2147483648); logcat shows c2.qti.avc.encoder created but "Interface is not initialized".
+  This is now a userspace C2 plugin issue, not a module-loading issue. Playback not tested (no
+  test media on device).
