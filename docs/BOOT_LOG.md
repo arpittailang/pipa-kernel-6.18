@@ -629,3 +629,24 @@ the stuck moment, and check the vendor driver's syncobj usage (H4/H5 in
   `gsl_multiple_wait_timelines`, `gsl_timeline_*` and `gsl_syncobj_*` alongside the legacy
   `IOCTL_KGSL_DEVICE_WAITTIMESTAMP(_CTXTID)`. So the stuck 38236 may be a timeline/syncobj
   value, not a cmdbatch timestamp - to be decided with the events dump.
+
+## P618-035 (p22: stuck wait follows a burst of GPUOBJ frees; timestamp 41759 was never submitted)
+
+- Capture: `/data/local/tmp/p22/` on device (trigger=`stuck-wait`, status=done; trace, dmesg,
+  logcat, ps, stacks). p22 probes the real per-ioctl handlers (kallsyms confirms
+  kgsl_ioctl_device_waittimestamp_ctxtid, rb_issueibcmds, submit_commands, gpuobj_free,
+  drawctxt_destroy) with kretprobe return values.
+- Evidence (RenderThread-3094, ctx=7):
+  - t=439.26: 17 consecutive `kgsl_ioctl_gpuobj_free` calls (GPU memory teardown).
+  - t=442.00 onward: `kgsl_waittimestamp_entry ctx=7 curr_ts=41758 ts=41759 timeout=4294967295`
+    repeatedly. Each wait ends `status=-512` (ERESTARTSYS) and is retried; the ioctl kretprobe
+    shows `ret=0xfffffffffffffe00` (-512).
+  - No `adreno_cmdbatch_submitted` for ctx=7 ts=41759 anywhere in the trace; `curr_ts` never
+    advances past 41758 during the capture.
+- Interpretation (LIKELY): the vendor teardown queues asynchronous GPU memory frees and then
+  waits for the timestamp associated with those frees. On 6.18 that timestamp (41759) is a
+  future value that is never issued because no further cmdbatch is submitted, so the wait only
+  ends when a signal interrupts it and is then retried - the 5 s input-ANR chain observed in
+  P618-028/P618-034. The exact 6.18 timestamp-allocation site (gpuobj_free /
+  kgsl_mem_timestamp_queue vs 4.19) is the next code check, UNPROVEN.
+- No kernel change, no flash, no data wipe in this entry.
