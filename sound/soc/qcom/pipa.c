@@ -24,8 +24,8 @@ struct pipa_data {
  */
 static int tdm_slots = 4;
 static int tdm_slot_width = 32;
-static int tdm_rx_mask = 0x3;
-static int tdm_channels = 2;
+static int tdm_rx_mask = 0xf;
+static int tdm_channels = 4;
 static int tdm_map[8] = { 0, 1, 2, 3 };
 module_param(tdm_slots, int, 0644);
 module_param(tdm_slot_width, int, 0644);
@@ -135,6 +135,15 @@ static int pipa_capture_params(struct snd_pcm_substream *substream,
 					 &tx_num, &tx_mask, &rx_num, &rx_mask);
 	if (ret)
 		return ret;
+	/*
+	 * The macro reports its active decimators from DAPM state, which is
+	 * still off when the BE hw_params runs.  Fall back to the requested
+	 * stream setup in that case instead of failing the whole capture.
+	 */
+	if (!tx_num || !tx_mask) {
+		tx_num = params_channels(params);
+		tx_mask = (1 << tx_num) - 1;
+	}
 	if (tx_num != params_channels(params) || !tx_mask)
 		return -EINVAL;
 	return snd_soc_dai_set_channel_map(snd_soc_rtd_to_cpu(rtd, 0),
