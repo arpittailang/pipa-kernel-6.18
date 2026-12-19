@@ -2097,3 +2097,22 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   tablet stays up, and Dolby/MiSound toggles change the speaker output.
 - Falsification: a timeout/wedge, a reboot, or the toggles still do nothing.
 - Result: PENDING (build via CI).
+
+
+- RESULT: FAIL (ADM hangs on the PP send to a null-topology COPP). The boot
+  succeeded and the MiSound activity ran, but the first SET_PP_PARAMS to the
+  0x10312 COPP never got a response. Pstore (console-ramoops, pulled before
+  the next reboot) shows, with the P618-091 safety net working as intended:
+  	qcom-q6adm: ADM copp cmd timedout
+  	qcom-q6adm: ADM latched dead after copp cmd (status -110), no further ADM commands this boot
+  	qcom-q6adm: ADM ev 1 op 0x1036a tok 0x380000 st 0
+  	watchdog: CPU7: Watchdog detected hard LOCKUP on cpu 0
+  So the V8 open succeeded (status 0), the map succeeded, and the ADM then
+  hung on SET_PP_PARAMS - the same failure as P618-086, now with clean
+  evidence. The null-topology guard was correct; it was restored with a
+  comment and boot_b was reflashed with the P618-092 image.
+- Open question for the next offline step: the 4.19 header says the ADM
+  uses ADM_CMD_SET_PP_PARAMS_V6 when q6common_is_instance_id_supported(),
+  and the param header format differs (instance id). Our port always sends
+  V5. Compare the 4624-byte ACDB audproc blob's record/header layout with
+  the V5 vs V6 param_hdr definitions before the next DSP attempt.
