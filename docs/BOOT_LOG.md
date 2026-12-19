@@ -1863,3 +1863,24 @@ sp opcode 0x10329 (default topology opens fine). So the DSP rejects
   toggles change the output.
 - Falsification: send still fails, the ADM wedges, or the crash persists.
 - Result: PENDING.
+
+
+## P618-086 (PATH 1: correct ADM_CMD_SET_PP_PARAMS_V5 opcode)
+
+- P618-085 result: the SMMU-mapped PP payload now reaches the ADM
+  (map rsp payload[0]=0xb0f6c4f8), but the DSP answered error[3]
+  (EBADPARAM) to the SET_PP_PARAMS packet.
+- Finding: cross-checking every ADM opcode against the 4.19 header showed
+  ADM_CMD_SET_PP_PARAMS_V5 was defined as 0x00010316 in the port. 0x10316 is
+  ADM_CMD_COPP_OPENOPOLOGY_ID_MIC_STEREO_AUDIO_COPP, a topology ID constant,
+  not a command. The real opcode is 0x00010328
+  (include_dsp_apr_audio-v2.h:614). All other ADM opcodes match 4.19.
+- Hypothesis: the ADM rejected the params because 0x10316 is not a valid
+  SET_PP_PARAMS command; with 0x10328 the out-of-band calibration will be
+  accepted.
+- Change (single): ADM_CMD_SET_PP_PARAMS_V5 = 0x00010328.
+- Prediction: cal type 11 send: 0 (ADM acks the SET_PP_PARAMS basic
+  response), no wedge, speaker keeps working; the Dolby sound-effects page
+  stops crashing and Dolby/MiSound toggles change the output.
+- Falsification: DSP error again, a wedge, or the crash persists.
+- Result: PENDING.
