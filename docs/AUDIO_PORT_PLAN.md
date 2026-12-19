@@ -101,6 +101,27 @@ M1 /dev/msm_audio_cal skeleton with allocate/prepare/set/get ioctls.
 M2 ADM topology + audproc/audvol PP params wired into q6adm_open.
 M3 Verify Dolby audibly (MiSound toggle) and keep BOOT_LOG updated.
 
+## Implementation notes for the ADM custom topology step (P618-079)
+
+Opcodes/structs from the 4.19 APR header (apr_audio-v2.h):
+- ADM_CMD_SHARED_MEM_MAP_REGIONS 0x00010322, response 0x00010323,
+  unmap 0x00010324.
+- ADM_CMD_ADD_TOPOLOGIES 0x00010335 with
+  `struct cmd_set_topologies { apr_hdr hdr; u32 payload_addr_lsw;
+   u32 payload_addr_msw; u32 mem_map_handle; u32 payload_size; }`.
+
+Steps in q6adm:
+1. Register CORE_CUSTOM_TOPOLOGIES_CAL_TYPE (39) and store its block.
+2. Before ADM_CMD_DEVICE_OPEN_V5, send the custom topology block: map the
+   block's physical address with ADM_CMD_SHARED_MEM_MAP_REGIONS (model:
+   q6asm.c mem_map_region / avs_cmd_shared_mem_map_regions), then
+   ADM_CMD_ADD_TOPOLOGIES with that mem_map_handle and paddr.
+3. Open the COPP with the cal topology; on any DSP error retry the open
+   with the original topology so sound is never lost.
+
+The physical address comes from the cal block's dma-buf sg table
+(q6cal_block already keeps it in `paddr`).
+
 ## Verification method
 
 - `/proc/asound/pcm` for PCM ids, `tinymix` for controls.
