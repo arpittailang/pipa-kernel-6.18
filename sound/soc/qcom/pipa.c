@@ -60,7 +60,12 @@ static int pipa_fixup(struct snd_soc_pcm_runtime *rtd,
 	else
 		channels->min = channels->max = 2;
 	snd_mask_none(format);
-	snd_mask_set_format(format, SNDRV_PCM_FORMAT_S24_LE);
+	/*
+	 * The stock speaker path configures TERT_TDM_RX_0 with S32_LE
+	 * (Channels=Four), so the AFE runs 32-bit slots and the amp firmware
+	 * sees the 32-bit frame it was tuned for.
+	 */
+	snd_mask_set_format(format, SNDRV_PCM_FORMAT_S32_LE);
 	return 0;
 }
 

@@ -36,20 +36,24 @@ struct q6afe_dai_data {
 
 /*
  * Runtime overrides for the TDM port configuration while bringing it up.
- * -1 keeps the value parsed from DT.  The stock pipa DT has no TDM sync
- * properties at all, so the downstream kernel ran with zeros.
+ * -1 keeps the value parsed from DT.  The stock pipa DTB configures the
+ * TDM ports with sync-src 1, invert-sync 1 and data-delay 1.
  */
 static int tdm_sync_mode = -1;
 static int tdm_sync_src = -1;
 static int tdm_data_align = -1;
 static int tdm_bit_width = -1;
 static int tdm_data_format = -1;
+static int tdm_invert_sync = -1;
+static int tdm_data_delay = -1;
 static int tdm_pad_zero;
 module_param(tdm_sync_mode, int, 0644);
 module_param(tdm_sync_src, int, 0644);
 module_param(tdm_data_align, int, 0644);
 module_param(tdm_bit_width, int, 0644);
 module_param(tdm_data_format, int, 0644);
+module_param(tdm_invert_sync, int, 0644);
+module_param(tdm_data_delay, int, 0644);
 module_param(tdm_pad_zero, int, 0644);
 
 static int q6slim_hw_params(struct snd_pcm_substream *substream,
@@ -310,16 +314,19 @@ static int q6tdm_hw_params(struct snd_pcm_substream *substream,
 			tdm->ch_mapping[i] = 0;
 	}
 	/*
-	 * The downstream 4.19 driver never forwarded data_out_enable,
-	 * invert_sync or data_delay to the DSP (they stay 0 in the AFE TDM
-	 * config).  The 4.19-era firmware rejects non-zero ctrl fields with
-	 * ADSP_EBADPARM at port start, so keep them zero here too.
+	 * Match the stock DTB: sync-src 1, invert-sync 1, data-delay 1.
+	 * data_out_enable stays 0 (qcom,tdm-data-out = 0 on pipa).
 	 */
+	tdm->invert_sync = tdm_invert_sync >= 0 ? tdm_invert_sync :
+			   dai_data->priv[dai->id].invert_sync;
+	tdm->data_delay = tdm_data_delay >= 0 ? tdm_data_delay :
+			  dai_data->priv[dai->id].data_delay;
 	dev_info(dai->dev,
-		 "TDM hw_params: rate %u, channels %u, bit width %u, %u slots of %u bits, mask 0x%x, sync %u/%u, align %u\n",
+		 "TDM hw_params: rate %u, channels %u, bit width %u, %u slots of %u bits, mask 0x%x, sync %u/%u, align %u, invert %u, delay %u\n",
 		 tdm->sample_rate, tdm->num_channels, tdm->bit_width,
 		 tdm->nslots_per_frame, tdm->slot_width, tdm->slot_mask,
-		 tdm->sync_mode, tdm->sync_src, tdm->data_align_type);
+		 tdm->sync_mode, tdm->sync_src, tdm->data_align_type,
+		 tdm->invert_sync, tdm->data_delay);
 
 	return 0;
 }
