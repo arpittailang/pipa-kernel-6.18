@@ -390,9 +390,7 @@ static void adm_send_cal_type(struct q6adm *adm, int32_t cal_type,
 
 	ret = q6cal_process_block(cal_type, match, adm_send_cal_to_dsp, ctx,
 				  true);
-	if (ret)
-		dev_dbg(adm->dev, "no cal sent for cal type %d: %d\n",
-			cal_type, ret);
+	dev_info(adm->dev, "cal type %d send: %d\n", cal_type, ret);
 }
 
 static void adm_send_cal(struct q6adm *adm, int port_id, int copp_idx,
@@ -431,6 +429,8 @@ static int adm_get_cal_topology(struct q6adm *adm, int port_id, int path,
 
 	ret = q6cal_process_block(ADM_TOPOLOGY_CAL_TYPE, adm_match_topology_cal,
 				  adm_read_topology_cal, &ctx, false);
+	dev_info(adm->dev, "topology cal: ret=%d topology=0x%x arg=0x%x\n",
+		 ret, ctx.topology, topology);
 	if (!ret && ctx.topology)
 		return ctx.topology;
 
