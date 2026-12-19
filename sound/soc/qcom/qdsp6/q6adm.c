@@ -76,6 +76,7 @@ struct q6adm {
 	int topo_stat;
 	u32 topo_handle;
 	bool topo_pending;
+	bool topo_ready;
 };
 
 static struct q6adm *q6adm_ctx;
@@ -975,15 +976,28 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 	unsigned long flags;
 	int ret = 0;
 	int default_topology = topology;
+	int cal_topology;
 
 	if (port_id < 0 || port_id >= AFE_MAX_PORTS) {
 		dev_err(dev, "Invalid port_id %d\n", port_id);
 		return ERR_PTR(-EINVAL);
 	}
 
-	/* A calibration block can override the topology for this session. */
-	topology = adm_get_cal_topology(adm, port_id, path, app_type, acdb_id,
-					rate, topology);
+	if (adm->topo_pending) {
+		/* One attempt per boot: never retry a timing out ADD. */
+		adm->topo_pending = false;
+		ret = adm_add_custom_topologies(adm);
+		if (!ret)
+			adm->topo_ready = true;
+		else
+			dev_warn(adm->dev, "custom topology failed %d\n", ret);
+	}
+
+	cal_topology = adm_get_cal_topology(adm, port_id, path, app_type,
+					   acdb_id, rate, topology);
+	/* Only use a custom topology once the ADSP has accepted it. */
+	if (adm->topo_ready)
+		topology = cal_topology;
 
 	copp = q6adm_find_matching_copp(adm, port_id, topology, perf_mode,
 				      rate, channel_mode, bit_width, app_type);
@@ -1012,18 +1026,6 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 	copp->bit_width = bit_width;
 	copp->app_type = app_type;
 	copp->acdb_id = acdb_id;
-
-	if (adm->topo_pending) {
-		ret = adm_add_custom_topologies(adm);
-		if (!ret) {
-			adm->topo_pending = false;
-		} else {
-			dev_warn(adm->dev,
-				 "custom topology failed %d, keeping default 0x%x\n",
-				 ret, default_topology);
-			topology = default_topology;
-		}
-	}
 
 	ret = q6adm_device_open(adm, copp, port_id, path, topology,
 				channel_mode, bit_width, rate);
