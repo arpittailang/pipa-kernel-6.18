@@ -17,6 +17,7 @@
 #include <sound/asound.h>
 #include "q6adm.h"
 #include "q6afe.h"
+#include "q6cal.h"
 #include "q6core.h"
 #include "q6dsp-common.h"
 #include "q6dsp-errno.h"
@@ -25,6 +26,7 @@
 #define ADM_CMDRSP_DEVICE_OPEN_V5	0x00010329
 #define ADM_CMD_DEVICE_CLOSE_V5		0x00010327
 #define ADM_CMD_MATRIX_MAP_ROUTINGS_V5	0x00010325
+#define ADM_CMD_SET_PP_PARAMS_V5	0x00010316
 
 #define TIMEOUT_MS 1000
 #define RESET_COPP_ID 99
@@ -40,6 +42,7 @@ struct q6copp {
 	int id;
 	int topology;
 	int mode;
+	int path;
 	int rate;
 	int bit_width;
 	int channels;
@@ -58,12 +61,15 @@ struct q6adm {
 	struct device *dev;
 	struct q6core_svc_api_info ainfo;
 	unsigned long copp_bitmap[AFE_MAX_PORTS];
+	int copp_topology[AFE_MAX_PORTS][MAX_COPPS_PER_PORT];
 	struct list_head copps_list;
 	spinlock_t copps_list_lock;
 	struct aprv2_ibasic_rsp_result_t result;
 	struct mutex lock;
 	wait_queue_head_t matrix_map_wait;
 };
+
+static struct q6adm *q6adm_ctx;
 
 struct q6adm_cmd_device_open_v5 {
 	u16 flags;
@@ -85,6 +91,26 @@ struct q6adm_cmd_matrix_map_routings_v5 {
 struct q6adm_session_map_node_v5 {
 	u16 session_id;
 	u16 num_copps;
+} __packed;
+
+struct adm_mem_mapping_hdr {
+	u32 mem_map_handle;
+	u32 data_payload_addr_lsw;
+	u32 data_payload_addr_msw;
+	u32 mem_map_size;
+} __packed;
+
+struct adm_cmd_set_pp_params {
+	struct apr_hdr hdr;
+	u32 payload_size;
+	struct adm_mem_mapping_hdr mem_hdr;
+	u8 param_data[];
+} __packed;
+
+struct adm_param_hdr {
+	u16 module_id;
+	u16 param_id;
+	u16 param_size;
 } __packed;
 
 static struct q6copp *q6adm_find_copp(struct q6adm *adm, int port_idx,
@@ -151,6 +177,333 @@ err:
 	return ret;
 }
 
+/*
+ * Pack a module/parameter header and its payload the way q6common does for
+ * ADM_CMD_SET_PP_PARAMS_V5.
+ */
+static int q6adm_pack_pp_params(u8 *dst, struct adm_param_hdr *param_hdr,
+				u8 *src, u32 *total_size)
+{
+	struct adm_param_hdr *hdr;
+	u32 size = sizeof(*param_hdr);
+
+	if (!dst || !param_hdr)
+		return -EINVAL;
+
+	hdr = (struct adm_param_hdr *)dst;
+	hdr->module_id = param_hdr->module_id;
+	hdr->param_id = param_hdr->param_id;
+	hdr->param_size = param_hdr->param_size;
+
+	if (src) {
+		memcpy(dst + size, src, param_hdr->param_size);
+		size += param_hdr->param_size;
+	}
+
+	if (total_size)
+		*total_size = size;
+
+	return 0;
+}
+
+static int q6adm_send_pp_params(struct q6adm *adm, int port_id, int copp_idx,
+				u8 *param_data, u32 param_size)
+{
+	struct adm_cmd_set_pp_params *params;
+	struct q6copp *copp;
+	int afe_port;
+	u32 pkt_size;
+	int ret;
+
+	if (!param_data || !param_size || param_size > U16_MAX)
+		return -EINVAL;
+
+	pkt_size = sizeof(*params) + param_size;
+	if (pkt_size > U16_MAX)
+		return -EINVAL;
+
+	afe_port = q6afe_get_port_id(port_id);
+	if (afe_port < 0)
+		return -EINVAL;
+
+	copp = q6adm_find_copp(adm, port_id, copp_idx);
+	if (!copp)
+		return -EINVAL;
+
+	params = kzalloc(pkt_size, GFP_KERNEL);
+	if (!params) {
+		ret = -ENOMEM;
+		goto put_copp;
+	}
+
+	params->hdr.hdr_field = APR_HDR_FIELD(APR_MSG_TYPE_SEQ_CMD,
+					      APR_HDR_LEN(APR_HDR_SIZE),
+					      APR_PKT_VER);
+	params->hdr.pkt_size = pkt_size;
+	params->hdr.src_port = afe_port;
+	params->hdr.dest_port = copp->id;
+	params->hdr.token = port_id << 16 | copp_idx;
+	params->hdr.opcode = ADM_CMD_SET_PP_PARAMS_V5;
+	params->payload_size = param_size;
+	memcpy(params->param_data, param_data, param_size);
+
+	ret = q6adm_apr_send_copp_pkt(adm, copp, (struct apr_pkt *)params, 0);
+	kfree(params);
+put_copp:
+	kref_put(&copp->refcount, q6adm_free_copp);
+	return ret;
+}
+
+/**
+ * q6adm_set_pp_params() - send one parameter to an ADM copp
+ *
+ * @port_id: port index the copp belongs to.
+ * @copp_idx: copp index.
+ * @module_id: ADM module id.
+ * @param_id: module parameter id.
+ * @param_data: parameter payload.
+ * @param_size: size of the parameter payload.
+ *
+ * Return: Will be an negative on error or a zero on success.
+ */
+int q6adm_set_pp_params(int port_id, int copp_idx, u16 module_id,
+			u16 param_id, u8 *param_data, u32 param_size)
+{
+	struct adm_param_hdr param_hdr;
+	u8 *packed_data;
+	u32 total_size;
+	int ret;
+
+	if (!q6adm_ctx)
+		return -ENODEV;
+	if (!param_data || !param_size || param_size > U16_MAX)
+		return -EINVAL;
+
+	param_hdr.module_id = module_id;
+	param_hdr.param_id = param_id;
+	param_hdr.param_size = param_size;
+
+	total_size = sizeof(param_hdr) + param_size;
+	packed_data = kzalloc(total_size, GFP_KERNEL);
+	if (!packed_data)
+		return -ENOMEM;
+
+	ret = q6adm_pack_pp_params(packed_data, &param_hdr, param_data,
+				  &total_size);
+	if (!ret)
+		ret = q6adm_send_pp_params(q6adm_ctx, port_id, copp_idx,
+					   packed_data, total_size);
+
+	kfree(packed_data);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(q6adm_set_pp_params);
+
+struct adm_cal_ctx {
+	struct q6adm *adm;
+	int port_id;
+	int copp_idx;
+	int path;
+	int app_type;
+	int acdb_id;
+	int sample_rate;
+	int topology;
+};
+
+static int adm_get_cal_path(int path)
+{
+	return path == ADM_PATH_PLAYBACK ? RX_DEVICE : TX_DEVICE;
+}
+
+static bool adm_match_audproc_cal(struct q6cal_block *cal_block, void *data)
+{
+	struct audio_cal_info_audproc *info = q6cal_block_info(cal_block);
+	struct adm_cal_ctx *ctx = data;
+
+	if (!info || !q6cal_block_size(cal_block))
+		return false;
+
+	return info->path == ctx->path &&
+	       info->app_type == ctx->app_type &&
+	       info->acdb_id == ctx->acdb_id &&
+	       info->sample_rate == ctx->sample_rate;
+}
+
+static bool adm_match_audvol_cal(struct q6cal_block *cal_block, void *data)
+{
+	struct audio_cal_info_audvol *info = q6cal_block_info(cal_block);
+	struct adm_cal_ctx *ctx = data;
+
+	if (!info || !q6cal_block_size(cal_block))
+		return false;
+
+	return info->path == ctx->path &&
+	       info->app_type == ctx->app_type &&
+	       info->acdb_id == ctx->acdb_id;
+}
+
+static bool adm_match_topology_cal(struct q6cal_block *cal_block, void *data)
+{
+	struct audio_cal_info_adm_top *info = q6cal_block_info(cal_block);
+	struct adm_cal_ctx *ctx = data;
+
+	if (!info)
+		return false;
+
+	return info->path == ctx->path &&
+	       info->app_type == ctx->app_type &&
+	       info->acdb_id == ctx->acdb_id &&
+	       info->sample_rate == ctx->sample_rate;
+}
+
+static int adm_send_cal_to_dsp(struct q6cal_block *cal_block, void *data)
+{
+	struct adm_cal_ctx *ctx = data;
+	size_t size = q6cal_block_size(cal_block);
+	void *kvaddr = q6cal_block_data(cal_block);
+
+	if (!kvaddr || !size || size > q6cal_block_map_size(cal_block))
+		return -EINVAL;
+
+	return q6adm_send_pp_params(ctx->adm, ctx->port_id, ctx->copp_idx,
+				    kvaddr, size);
+}
+
+static int adm_read_topology_cal(struct q6cal_block *cal_block, void *data)
+{
+	struct audio_cal_info_adm_top *info = q6cal_block_info(cal_block);
+	struct adm_cal_ctx *ctx = data;
+
+	if (!info)
+		return -EINVAL;
+
+	ctx->topology = info->topology;
+	return 0;
+}
+
+static void adm_send_cal_type(struct q6adm *adm, int32_t cal_type,
+			      q6cal_match_t match, struct adm_cal_ctx *ctx)
+{
+	int ret;
+
+	ret = q6cal_process_block(cal_type, match, adm_send_cal_to_dsp, ctx,
+				  true);
+	if (ret)
+		dev_dbg(adm->dev, "no cal sent for cal type %d: %d\n",
+			cal_type, ret);
+}
+
+static void adm_send_cal(struct q6adm *adm, int port_id, int copp_idx,
+			 int path, int app_type, int acdb_id, int sample_rate)
+{
+	struct adm_cal_ctx ctx = {
+		.adm = adm,
+		.port_id = port_id,
+		.copp_idx = copp_idx,
+		.path = adm_get_cal_path(path),
+		.app_type = app_type,
+		.acdb_id = acdb_id,
+		.sample_rate = sample_rate,
+	};
+
+	adm_send_cal_type(adm, ADM_AUDPROC_CAL_TYPE, adm_match_audproc_cal,
+			  &ctx);
+	adm_send_cal_type(adm, ADM_AUDPROC_PERSISTENT_CAL_TYPE,
+			  adm_match_audproc_cal, &ctx);
+	adm_send_cal_type(adm, ADM_AUDVOL_CAL_TYPE, adm_match_audvol_cal, &ctx);
+}
+
+static int adm_get_cal_topology(struct q6adm *adm, int port_id, int path,
+				int app_type, int acdb_id, int sample_rate,
+				int topology)
+{
+	struct adm_cal_ctx ctx = {
+		.adm = adm,
+		.port_id = port_id,
+		.path = adm_get_cal_path(path),
+		.app_type = app_type,
+		.acdb_id = acdb_id,
+		.sample_rate = sample_rate,
+	};
+	int ret;
+
+	ret = q6cal_process_block(ADM_TOPOLOGY_CAL_TYPE, adm_match_topology_cal,
+				  adm_read_topology_cal, &ctx, false);
+	if (!ret && ctx.topology)
+		return ctx.topology;
+
+	return topology;
+}
+
+static int adm_alloc_cal(int32_t cal_type, size_t data_size, void *data)
+{
+	int ret = q6cal_alloc_cal(data_size, data, cal_type, 0, NULL);
+
+	if (ret < 0)
+		dev_err(q6adm_ctx->dev, "alloc cal failed for type %d: %d\n",
+			cal_type, ret);
+
+	return ret;
+}
+
+static int adm_dealloc_cal(int32_t cal_type, size_t data_size, void *data)
+{
+	int ret = q6cal_dealloc_cal(data_size, data, cal_type);
+
+	if (ret < 0)
+		dev_err(q6adm_ctx->dev, "dealloc cal failed for type %d: %d\n",
+			cal_type, ret);
+
+	return ret;
+}
+
+static int adm_set_cal(int32_t cal_type, size_t data_size, void *data)
+{
+	int ret = q6cal_set_cal(data_size, data, cal_type, 0, NULL);
+
+	if (ret < 0)
+		dev_err(q6adm_ctx->dev, "set cal failed for type %d: %d\n",
+			cal_type, ret);
+
+	return ret;
+}
+
+static int adm_get_cal(int32_t cal_type, size_t data_size, void *data)
+{
+	return q6cal_get_cal(data_size, data, cal_type);
+}
+
+static struct q6cal_registration adm_cal_registrations[] = {
+	{
+		.cal_type = ADM_TOPOLOGY_CAL_TYPE,
+		.alloc = adm_alloc_cal,
+		.dealloc = adm_dealloc_cal,
+		.set_cal = adm_set_cal,
+		.get_cal = adm_get_cal,
+	},
+	{
+		.cal_type = ADM_AUDPROC_CAL_TYPE,
+		.alloc = adm_alloc_cal,
+		.dealloc = adm_dealloc_cal,
+		.set_cal = adm_set_cal,
+		.get_cal = adm_get_cal,
+	},
+	{
+		.cal_type = ADM_AUDPROC_PERSISTENT_CAL_TYPE,
+		.alloc = adm_alloc_cal,
+		.dealloc = adm_dealloc_cal,
+		.set_cal = adm_set_cal,
+		.get_cal = adm_get_cal,
+	},
+	{
+		.cal_type = ADM_AUDVOL_CAL_TYPE,
+		.alloc = adm_alloc_cal,
+		.dealloc = adm_dealloc_cal,
+		.set_cal = adm_set_cal,
+		.get_cal = adm_get_cal,
+	},
+};
+
 static int q6adm_device_close(struct q6adm *adm, struct q6copp *copp,
 			      int port_id, int copp_idx)
 {
@@ -181,6 +534,7 @@ static void q6adm_free_copp(struct kref *ref)
 
 	spin_lock_irqsave(&adm->copps_list_lock, flags);
 	clear_bit(c->copp_idx, &adm->copp_bitmap[c->afe_port]);
+	adm->copp_topology[c->afe_port][c->copp_idx] = 0;
 	list_del(&c->node);
 	spin_unlock_irqrestore(&adm->copps_list_lock, flags);
 	kfree(c);
@@ -219,6 +573,7 @@ static int q6adm_callback(struct apr_device *adev, struct apr_resp_pkt *data)
 		switch (result->opcode) {
 		case ADM_CMD_DEVICE_OPEN_V5:
 		case ADM_CMD_DEVICE_CLOSE_V5:
+		case ADM_CMD_SET_PP_PARAMS_V5:
 			list_for_each_entry(copp, &adm->copps_list, node) {
 				if ((port_idx == copp->afe_port) && (copp_idx == copp->copp_idx)) {
 					copp->result = *result;
@@ -394,10 +749,14 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 	unsigned long flags;
 	int ret = 0;
 
-	if (port_id < 0) {
+	if (port_id < 0 || port_id >= AFE_MAX_PORTS) {
 		dev_err(dev, "Invalid port_id %d\n", port_id);
 		return ERR_PTR(-EINVAL);
 	}
+
+	/* A calibration block can override the topology for this session. */
+	topology = adm_get_cal_topology(adm, port_id, path, app_type, acdb_id,
+					rate, topology);
 
 	copp = q6adm_find_matching_copp(adm, port_id, topology, perf_mode,
 				      rate, channel_mode, bit_width, app_type);
@@ -413,16 +772,19 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 		return ERR_CAST(copp);
 	}
 
+	adm->copp_topology[port_id][copp->copp_idx] = topology;
 	list_add_tail(&copp->node, &adm->copps_list);
 	spin_unlock_irqrestore(&adm->copps_list_lock, flags);
 
 	kref_init(&copp->refcount);
 	copp->topology = topology;
 	copp->mode = perf_mode;
+	copp->path = path;
 	copp->rate = rate;
 	copp->channels = channel_mode;
 	copp->bit_width = bit_width;
 	copp->app_type = app_type;
+	copp->acdb_id = acdb_id;
 
 	ret = q6adm_device_open(adm, copp, port_id, path, topology,
 				channel_mode, bit_width, rate);
@@ -527,6 +889,8 @@ int q6adm_matrix_map(struct device *dev, int path,
 		}
 
 		copps_list[i] = copp->id;
+		adm_send_cal(adm, port_idx, copp_idx, copp->path,
+			     copp->app_type, copp->acdb_id, copp->rate);
 		kref_put(&copp->refcount, q6adm_free_copp);
 	}
 
@@ -582,6 +946,7 @@ static int q6adm_probe(struct apr_device *adev)
 {
 	struct device *dev = &adev->dev;
 	struct q6adm *adm;
+	int ret;
 
 	adm = devm_kzalloc(dev, sizeof(*adm), GFP_KERNEL);
 	if (!adm)
@@ -590,6 +955,7 @@ static int q6adm_probe(struct apr_device *adev)
 	adm->apr = adev;
 	dev_set_drvdata(dev, adm);
 	adm->dev = dev;
+	q6adm_ctx = adm;
 	q6core_get_svc_api_info(adev->svc_id, &adm->ainfo);
 	mutex_init(&adm->lock);
 	init_waitqueue_head(&adm->matrix_map_wait);
@@ -597,7 +963,30 @@ static int q6adm_probe(struct apr_device *adev)
 	INIT_LIST_HEAD(&adm->copps_list);
 	spin_lock_init(&adm->copps_list_lock);
 
-	return devm_of_platform_populate(dev);
+	ret = q6cal_register(ARRAY_SIZE(adm_cal_registrations),
+			     adm_cal_registrations);
+	if (ret) {
+		dev_err(dev, "failed to register calibration clients: %d\n",
+			ret);
+		q6adm_ctx = NULL;
+		return ret;
+	}
+
+	ret = devm_of_platform_populate(dev);
+	if (ret) {
+		q6cal_deregister(ARRAY_SIZE(adm_cal_registrations),
+				 adm_cal_registrations);
+		q6adm_ctx = NULL;
+	}
+
+	return ret;
+}
+
+static void q6adm_remove(struct apr_device *adev)
+{
+	q6cal_deregister(ARRAY_SIZE(adm_cal_registrations),
+			 adm_cal_registrations);
+	q6adm_ctx = NULL;
 }
 
 #ifdef CONFIG_OF
@@ -610,6 +999,7 @@ MODULE_DEVICE_TABLE(of, q6adm_device_id);
 
 static struct apr_driver qcom_q6adm_driver = {
 	.probe = q6adm_probe,
+	.remove = q6adm_remove,
 	.callback = q6adm_callback,
 	.driver = {
 		.name = "qcom-q6adm",

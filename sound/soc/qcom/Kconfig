@@ -96,6 +96,10 @@ config SND_SOC_QDSP6_AFE_DAI
 config SND_SOC_QDSP6_AFE_CLOCKS
 	tristate
 
+config SND_SOC_QDSP6_CAL
+	tristate
+	select DMA_SHARED_BUFFER
+
 config SND_SOC_QDSP6_ADM
 	tristate
 
@@ -153,6 +157,7 @@ config SND_SOC_QDSP6
 	select SND_SOC_QDSP6_AFE
 	select SND_SOC_QDSP6_AFE_DAI
 	select SND_SOC_QDSP6_AFE_CLOCKS
+	select SND_SOC_QDSP6_CAL
 	select SND_SOC_QDSP6_ADM
 	select SND_SOC_QDSP6_ROUTING
 	select SND_SOC_QDSP6_ASM

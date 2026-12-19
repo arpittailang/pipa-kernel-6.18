@@ -2,6 +2,10 @@
 #ifndef __Q6_ADM_V2_H__
 #define __Q6_ADM_V2_H__
 
+#include <linux/types.h>
+
+struct device;
+
 #define ADM_PATH_PLAYBACK	0x1
 #define ADM_PATH_LIVE_REC	0x2
 #define MAX_COPPS_PER_PORT	8
@@ -23,5 +27,7 @@ int q6adm_close(struct device *dev, struct q6copp *copp);
 int q6adm_get_copp_id(struct q6copp *copp);
 int q6adm_matrix_map(struct device *dev, int path,
 		     struct route_payload payload_map, int perf_mode);
+int q6adm_set_pp_params(int port_id, int copp_idx, u16 module_id,
+			u16 param_id, u8 *param_data, u32 param_size);
 
 #endif /* __Q6_ADM_V2_H__ */
