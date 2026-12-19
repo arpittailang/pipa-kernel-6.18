@@ -615,8 +615,8 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 		goto done;
 	}
 	ret = adm_wait_for_topo(adm, "add topologies");
-	dev_info(adm->dev, "custom topologies sent: size=%zu handle=%u ret=%d\n",
-		 size, adm->topo_handle, ret);
+	dev_info(adm->dev, "custom topologies sent: paddr=%pa size=%zu handle=%u ret=%d\n",
+		 &paddr, size, adm->topo_handle, ret);
 done:
 	kfree(p);
 	return ret;
@@ -773,6 +773,9 @@ static int q6adm_callback(struct apr_device *adev, struct apr_resp_pkt *data)
 		return 0;
 	}
 
+	dev_info(adm->dev, "rsp opcode 0x%x token 0x%x size %zu\n",
+		 hdr->opcode, hdr->token, data->payload_size);
+
 	switch (hdr->opcode) {
 	case APR_BASIC_RSP_RESULT: {
 		if (result->status != 0) {
@@ -835,6 +838,8 @@ static int q6adm_callback(struct apr_device *adev, struct apr_resp_pkt *data)
 	case ADM_CMDRSP_SHARED_MEM_MAP_REGIONS: {
 		u32 *handle = data->payload;
 
+		dev_info(adm->dev, "map rsp payload[0]=0x%x size %zu\n",
+			 handle[0], data->payload_size);
 		adm->topo_handle = *handle;
 		adm->topo_stat = 0;
 		wake_up(&adm->topo_wait);
@@ -1010,8 +1015,14 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 
 	if (adm->topo_pending) {
 		ret = adm_add_custom_topologies(adm);
-		if (!ret)
+		if (!ret) {
 			adm->topo_pending = false;
+		} else {
+			dev_warn(adm->dev,
+				 "custom topology failed %d, keeping default 0x%x\n",
+				 ret, default_topology);
+			topology = default_topology;
+		}
 	}
 
 	ret = q6adm_device_open(adm, copp, port_id, path, topology,
