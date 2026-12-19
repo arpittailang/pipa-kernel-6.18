@@ -1755,8 +1755,39 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   allocator's 0xff5fe000).
 
 
+## P618-083 (PATH 1 build 2: send the ADM-specific type-10 topology, not the common type-39 container)
 
-
-
-
-
+- Deep research (three parallel agents over the 4.19 techpack sources, the
+  ADSP firmware and the vendor ACDB) found one substantive difference the
+  IOVA change did not touch:
+  - 4.19 q6adm consumes ADM_CUST_TOPOLOGY_CAL_TYPE (10) for the custom
+    topology ADD (dsp_q6adm.c:4281-4283 get_cal_type_index, :4479-4483
+    registration, :3258-3260 send call). CORE_CUSTOM_TOPOLOGIES_CAL_TYPE (39)
+    has NO consumer in the 4.19 ADM (only size-table entries in
+    dsp_audio_cal_utils.c). The 6.18 port registered and sent type 39.
+  - The type-39 block is a 102-record common container (from ACDB tag
+    0x1000FF51, 5556 B, the only 0x15B4 TLV in the ACDB) mapping dozens of
+    topology ids (ADM/AFE/ASM/LSM/Dolby) to module lists. Parsed as a
+    single-topology list by the ADM it can walk far past the 8 KB mapped
+    region - consistent with no response at all (INFERRED).
+  - The ADSP firmware knows 0x1000a100 (module registry in adsp.b11) but not
+    0x10010315; no evidence of a signed/range check on the payload address
+    was found (the ADM opcode handler could not be pinned without a Hexagon
+    disassembler with symbols).
+  - Timing difference (minor): 4.19 sends the ADD at COPP allocation with
+    the real topology already stored; 6.18 sends it at the top of
+    q6adm_open with NULL_COPP_TOPOLOGY.
+- Hypothesis: the ADM wedges because it is fed the common type-39 container
+  instead of the ADM-specific type-10 custom topology block that 4.19 sends.
+- Change (single): q6adm registers ADM_CUST_TOPOLOGY_CAL_TYPE (10) (instead
+  of 39) and adm_add_custom_topologies() consumes type 10. It logs the block
+  size, map size, source paddr and first 32 bytes. The SMMU IOVA allocation
+  from P618-082 is unchanged.
+- Prediction: the log shows the type-10 block; ADD gets an ADM response
+  (accepted, or an explicit DSP error) and does not wedge; if accepted the
+  COPP opens with the MiSound topology and Dolby/MiSound toggles change the
+  output.
+- Falsification: no type-10 block arrives, or the ADM wedges again -> the
+  payload content is not the discriminator and the address/ADM state theory
+  must be revisited.
+- Result: PENDING.

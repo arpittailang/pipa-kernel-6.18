@@ -615,7 +615,7 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 	void *dsp_buf;
 	void *p;
 
-	ret = q6cal_process_block(CORE_CUSTOM_TOPOLOGIES_CAL_TYPE,
+	ret = q6cal_process_block(ADM_CUST_TOPOLOGY_CAL_TYPE,
 				  adm_match_any_block, adm_capture_block,
 				  &cal_block, false);
 	if (ret || !cal_block)
@@ -624,6 +624,18 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 	size = q6cal_block_size(cal_block);
 	if (!size || !q6cal_block_data(cal_block))
 		return -EINVAL;
+
+	{
+		phys_addr_t src = q6cal_block_paddr(cal_block);
+		u32 *w = q6cal_block_data(cal_block);
+		size_t words = min_t(size_t, size, 32) / sizeof(u32);
+		int i;
+
+		dev_info(adm->dev, "custom topology block size %zu map %zu paddr %pa\n",
+			 size, q6cal_block_map_size(cal_block), &src);
+		for (i = 0; i < words; i++)
+			dev_info(adm->dev, "  topo[%d]=0x%08x\n", i, w[i]);
+	}
 
 	dma_dev = adm_get_dma_dev(adm);
 	if (!dma_dev) {
@@ -771,7 +783,7 @@ static struct q6cal_registration adm_cal_registrations[] = {
 		.get_cal = adm_get_cal,
 	},
 	{
-		.cal_type = CORE_CUSTOM_TOPOLOGIES_CAL_TYPE,
+		.cal_type = ADM_CUST_TOPOLOGY_CAL_TYPE,
 		.alloc = adm_alloc_cal,
 		.dealloc = adm_dealloc_cal,
 		.set_cal = adm_set_custom_topology_cal,
