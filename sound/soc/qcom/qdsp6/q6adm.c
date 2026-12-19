@@ -321,14 +321,22 @@ static bool adm_match_audproc_cal(struct q6cal_block *cal_block, void *data)
 {
 	struct audio_cal_info_audproc *info = q6cal_block_info(cal_block);
 	struct adm_cal_ctx *ctx = data;
+	bool match;
 
 	if (!info || !q6cal_block_size(cal_block))
 		return false;
 
-	return info->path == ctx->path &&
-	       info->app_type == ctx->app_type &&
-	       info->acdb_id == ctx->acdb_id &&
-	       info->sample_rate == ctx->sample_rate;
+	match = info->path == ctx->path &&
+		info->app_type == ctx->app_type &&
+		info->acdb_id == ctx->acdb_id &&
+		info->sample_rate == ctx->sample_rate;
+	if (!match)
+		dev_info(ctx->adm->dev,
+			 "audproc miss: blk(p=%d a=%d acdb=%d sr=%d) ctx(p=%d a=%d acdb=%d sr=%d)\n",
+			 info->path, info->app_type, info->acdb_id,
+			 info->sample_rate, ctx->path, ctx->app_type,
+			 ctx->acdb_id, ctx->sample_rate);
+	return match;
 }
 
 static bool adm_match_audvol_cal(struct q6cal_block *cal_block, void *data)
@@ -348,14 +356,22 @@ static bool adm_match_topology_cal(struct q6cal_block *cal_block, void *data)
 {
 	struct audio_cal_info_adm_top *info = q6cal_block_info(cal_block);
 	struct adm_cal_ctx *ctx = data;
+	bool match;
 
 	if (!info)
 		return false;
 
-	return info->path == ctx->path &&
-	       info->app_type == ctx->app_type &&
-	       info->acdb_id == ctx->acdb_id &&
-	       info->sample_rate == ctx->sample_rate;
+	match = info->path == ctx->path &&
+		info->app_type == ctx->app_type &&
+		info->acdb_id == ctx->acdb_id &&
+		info->sample_rate == ctx->sample_rate;
+	if (!match)
+		dev_info(ctx->adm->dev,
+			 "topology miss: blk(p=%d a=%d acdb=%d sr=%d topo=0x%x) ctx(p=%d a=%d acdb=%d sr=%d)\n",
+			 info->path, info->app_type, info->acdb_id,
+			 info->sample_rate, info->topology, ctx->path,
+			 ctx->app_type, ctx->acdb_id, ctx->sample_rate);
+	return match;
 }
 
 static int adm_send_cal_to_dsp(struct q6cal_block *cal_block, void *data)

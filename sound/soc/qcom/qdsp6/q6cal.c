@@ -970,9 +970,11 @@ static long q6cal_shared_ioctl(struct file *file, unsigned int cmd,
 
 	cal_type_size = data->hdr.cal_type_size;
 	max_cal_type_size = q6cal_user_type_size(data->hdr.cal_type);
-	pr_info("q6cal: ioctl cmd=%u cal_type=%d size=%d buf=%d\n",
+	pr_info("q6cal: ioctl cmd=%u cal_type=%d size=%d buf=%d mem=%d cal_size=%d\n",
 		_IOC_NR(cmd), data->hdr.cal_type, cal_type_size,
-		data->cal_type.cal_hdr.buffer_number);
+		data->cal_type.cal_hdr.buffer_number,
+		data->cal_type.cal_data.mem_handle,
+		data->cal_type.cal_data.cal_size);
 	if (cal_type_size < (int32_t)sizeof(struct audio_cal_type_basic) ||
 	    (size_t)cal_type_size > max_cal_type_size) {
 		pr_err("q6cal: invalid cal type size %d, max %zu\n",
