@@ -1914,4 +1914,13 @@ sp opcode 0x10329 (default topology opens fine). So the DSP rejects
   the tablet does not freeze; if the open succeeds the Dolby sound-effects
   page stops crashing.
 - Falsification: V8 open rejected with the same error, or another freeze.
-- Result: PENDING.
+- RESULT: FAIL (topology still rejected, no freeze). V8 was used
+  (cmd = 0x1036a return error = 0x3, DSP returned error[3],
+  open with topology 0x1000a100 failed -22, retry 0x10312, then
+  
+sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
+  the DSP rejects 0x1000a100 with V8 as well: the topology must be loaded
+  first. The calibration interlock worked: cal type 11 send: -95, nothing
+  was sent to the ADM and the tablet stayed up. Conclusion: the open cannot
+  succeed until the ADM has the topology, and the only source 4.19 used
+  (cal type 10) is never delivered by this HAL.
