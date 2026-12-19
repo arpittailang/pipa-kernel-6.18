@@ -1731,7 +1731,28 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
 - Build attempt 1 (run 50496587809) FAILED to compile: q6adm.c:650 still
   referenced the removed topo_size field. Fixed (no behavior change) and
   rebuilt; no device action.
-- Result: PENDING (build 1 of 2).
+- Build 1 image: run 50497133096 SUCCESS, ci-output Image SHA-256
+  F6E62B456331BF0B10FE9DA214550BA01C51E3F7E5F92372BDDD7B503F2F77E0 (matches
+  SHA256SUMS). Repacked (gzip kernel, same ramdisk and cmdline) into
+  boot_b_p618-082.img SHA-256
+  3F933AA90BE47D75B087607B39112DB88B958B26D95B916315DDFEC0C4C88B1F.
+  Pre-write boot_b backup: boot_b_backup.img (201326592 B, device+host
+  SHA-256 8CE21A48418154B0F06BFD0936636950FFEE473C4C2DD4E01CF6ABD154347634).
+  Write via dd, readback VERIFIED 3f933aa9...
+- RESULT: FAIL. On the new kernel the map was accepted with a real
+  32-bit SMMU IOVA: `custom topology iova 0x00000000ff5fe000 size 5556`,
+  `map rsp payload[0]=0xb10083e8`. No ADD response followed; the ADM
+  wedged and the device rebooted (adb lost at ~40 s, uptime reset; the
+  owner reported lock-screen hangs and restarts). No pstore record of that
+  boot survived (the pulled ramoops records predate it). boot_b restored
+  from the verified backup via fastboot; the tablet boots normally again
+  (build 2026-12-19 13:41:12 UTC, boot_completed=1).
+- Why this closes the address theory: the payload already sat at a valid
+  apps_smmu IOVA for the audio SID (the same context q6asm-dais uses for
+  its PCM buffers), not a high DDR physical address, and the ADSP still
+  ignored the ADD and wedged. The remaining 4.19 difference would only be
+  the exact IOVA range (4.19 audio-ion pool 0x10000000-0x20000000 vs our
+  allocator's 0xff5fe000).
 
 
 
