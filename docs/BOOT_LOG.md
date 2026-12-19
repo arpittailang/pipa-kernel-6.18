@@ -1966,4 +1966,12 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   wedge), topo_ready becomes true, the next COPP open with 0x1000a100
   succeeds, and Dolby/MiSound toggles change the output.
 - Falsification: another wedge/reboot, or the open is still rejected.
-- Result: PENDING.
+- RESULT: FAIL. The filtered 44-byte MiSound map also wedges the ADM. The
+  device dropped at ~37 s during the first audio open; the persistent kernel
+  log capture (started at 16.6 s) ends at 00:44:49 without flushing the ADD
+  lines, but confirms ADM api version 4 (V8 path). boot_b restored from the
+  verified backup; the tablet boots normally.
+- Conclusion after three wedges (high DDR physical, SMMU IOVA full container,
+  SMMU IOVA MiSound-only): the ADM ADD path is not usable with any payload
+  source available on this ROM. It is parked until the actual 4.19 type-10
+  payload or a 4.19 runtime ADM capture can be obtained.
