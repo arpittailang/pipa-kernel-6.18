@@ -464,6 +464,11 @@ static int aw88261_dev_reg_update(struct aw88261 *aw88261,
 		reg_addr = reg_data[i];
 		reg_val = reg_data[i + 1];
 
+		if (reg_addr <= AW88261_I2SCTRL3_REG ||
+		    (reg_addr >= AW88261_VSNTM1_REG && reg_addr <= AW88261_PLLCTRL3_REG))
+			dev_info(aw_dev->dev, "acf: chan %u reg 0x%02x = 0x%04x\n",
+				 aw_dev->channel, reg_addr, reg_val);
+
 		if (reg_addr == AW88261_SYSCTRL_REG) {
 			aw88261->amppd_st = reg_val & (~AW88261_AMPPD_MASK);
 			ret = regmap_read(aw_dev->regmap, reg_addr, &read_val);
