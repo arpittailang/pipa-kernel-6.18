@@ -1653,6 +1653,32 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   Starting the DMS service manually restores the app.  A durable fix is
   pending.
 
+## P618-080 (ADM_CMD_ADD_TOPOLOGIES wedges the ADSP; send path removed)
+
+- On 64ced27d5 the ADM shared memory map succeeded
+  (map rsp payload[0]=0xb10083b8, earlier 0xb0f70a48) but
+  ADM_CMD_ADD_TOPOLOGIES never produced any ADM response (1 s timeout,
+  ret=-110).  The speaker then went silent even though the COPP was opened
+  with the default topology 0x10312, and video playback became very slow,
+  so the ADD command itself wedges the ADSP; it is not a topology-selection
+  problem.
+- Reverted boot_b to the 6125c5121 image (sound confirmed back) and
+  removed the map/ADD path (a309a19ff).  The topology cal is now logged
+  only and never applied.  q6cal still captures ADM topology/audproc
+  blocks and the ADM response logging remains for future work.
+- No known path from mainline to load the MiSound/Dolby custom topology:
+  the ADSP silently ignores ADD_TOPOLOGIES with a valid mapped payload
+  address.  Further HW DAP work needs a different approach or the
+  userspace SW DAP route.
+- Video observations from the same session (SM8250 Venus):
+  debug.stagefright.ccodec is already 4 on this ROM.  Rim_K - Azul.mp4 is
+  AV1 and runs on c2.android.av1-dav1d.decoder (software, drops frames);
+  the Venus driver has no AV1 support.  NewPipe 4K VP9 runs on
+  c2.android.vp9.decoder with ~150 of 196 frames dropped; service list only
+  shows android.hardware.media.c2.IComponentStore/software, so the
+  hardware VP9 decoder is not being offered to the framework.
+
+
 
 
 
