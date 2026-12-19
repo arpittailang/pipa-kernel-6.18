@@ -774,7 +774,7 @@ static int q6adm_callback(struct apr_device *adev, struct apr_resp_pkt *data)
 		return 0;
 	}
 
-	dev_info(adm->dev, "rsp opcode 0x%x token 0x%x size %zu\n",
+	dev_info(adm->dev, "rsp opcode 0x%x token 0x%x size %d\n",
 		 hdr->opcode, hdr->token, data->payload_size);
 
 	switch (hdr->opcode) {
@@ -839,7 +839,7 @@ static int q6adm_callback(struct apr_device *adev, struct apr_resp_pkt *data)
 	case ADM_CMDRSP_SHARED_MEM_MAP_REGIONS: {
 		u32 *handle = data->payload;
 
-		dev_info(adm->dev, "map rsp payload[0]=0x%x size %zu\n",
+		dev_info(adm->dev, "map rsp payload[0]=0x%x size %d\n",
 			 handle[0], data->payload_size);
 		adm->topo_handle = *handle;
 		adm->topo_stat = 0;
