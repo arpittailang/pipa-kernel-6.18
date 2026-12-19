@@ -694,6 +694,11 @@ size_t q6cal_block_map_size(struct q6cal_block *cal_block)
 	return cal_block->map_size;
 }
 
+phys_addr_t q6cal_block_paddr(struct q6cal_block *cal_block)
+{
+	return cal_block->paddr;
+}
+
 void *q6cal_block_data(struct q6cal_block *cal_block)
 {
 	return cal_block->map.vaddr;

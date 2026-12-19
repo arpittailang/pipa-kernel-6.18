@@ -27,6 +27,11 @@
 #define ADM_CMD_DEVICE_CLOSE_V5		0x00010327
 #define ADM_CMD_MATRIX_MAP_ROUTINGS_V5	0x00010325
 #define ADM_CMD_SET_PP_PARAMS_V5	0x00010316
+#define ADM_CMD_SHARED_MEM_MAP_REGIONS	0x00010322
+#define ADM_CMDRSP_SHARED_MEM_MAP_REGIONS 0x00010323
+#define ADM_CMD_SHARED_MEM_UNMAP_REGIONS	0x00010324
+#define ADM_CMD_ADD_TOPOLOGIES		0x00010335
+#define ADSP_MEMORY_MAP_SHMEM8_4K_POOL	3
 
 #define TIMEOUT_MS 1000
 #define RESET_COPP_ID 99
@@ -67,6 +72,10 @@ struct q6adm {
 	struct aprv2_ibasic_rsp_result_t result;
 	struct mutex lock;
 	wait_queue_head_t matrix_map_wait;
+	wait_queue_head_t topo_wait;
+	int topo_stat;
+	u32 topo_handle;
+	bool topo_pending;
 };
 
 static struct q6adm *q6adm_ctx;
@@ -111,6 +120,25 @@ struct adm_param_hdr {
 	u16 module_id;
 	u16 param_id;
 	u16 param_size;
+} __packed;
+
+struct adm_shared_map_region_payload {
+	u32 shm_addr_lsw;
+	u32 shm_addr_msw;
+	u32 mem_size_bytes;
+} __packed;
+
+struct adm_cmd_shared_mem_map_regions {
+	u16 mem_pool_id;
+	u16 num_regions;
+	u32 property_flag;
+} __packed;
+
+struct adm_cmd_set_topologies {
+	u32 payload_addr_lsw;
+	u32 payload_addr_msw;
+	u32 mem_map_handle;
+	u32 payload_size;
 } __packed;
 
 static void q6adm_free_copp(struct kref *ref);
@@ -465,6 +493,150 @@ static int adm_get_cal_topology(struct q6adm *adm, int port_id, int path,
 	return topology;
 }
 
+static bool adm_match_any_block(struct q6cal_block *cal_block, void *data)
+{
+	return q6cal_block_size(cal_block) > 0;
+}
+
+static int adm_capture_block(struct q6cal_block *cal_block, void *data)
+{
+	*(struct q6cal_block **)data = cal_block;
+	return 0;
+}
+
+static int adm_wait_for_topo(struct q6adm *adm, const char *what)
+{
+	int ret;
+
+	ret = wait_event_timeout(adm->topo_wait, adm->topo_stat >= 0,
+				 msecs_to_jiffies(1000));
+	if (!ret) {
+		dev_err(adm->dev, "%s timed out\n", what);
+		return -ETIMEDOUT;
+	}
+	if (adm->topo_stat > 0) {
+		dev_err(adm->dev, "%s DSP error %d\n", what, adm->topo_stat);
+		return -EIO;
+	}
+	return 0;
+}
+
+static int adm_map_cal_regions(struct q6adm *adm, phys_addr_t paddr,
+			       size_t size)
+{
+	struct adm_cmd_shared_mem_map_regions *cmd;
+	struct adm_shared_map_region_payload *region;
+	struct apr_pkt *pkt;
+	int ret, pkt_size;
+	void *p;
+
+	size = ALIGN(size, 4096);
+	pkt_size = APR_HDR_SIZE + sizeof(*cmd) + sizeof(*region);
+	p = kzalloc(pkt_size, GFP_KERNEL);
+	if (!p)
+		return -ENOMEM;
+
+	pkt = p;
+	pkt->hdr.hdr_field = APR_HDR_FIELD(APR_MSG_TYPE_SEQ_CMD,
+					  APR_HDR_LEN(APR_HDR_SIZE),
+					  APR_PKT_VER);
+	pkt->hdr.pkt_size = pkt_size;
+	pkt->hdr.token = 0;
+	pkt->hdr.opcode = ADM_CMD_SHARED_MEM_MAP_REGIONS;
+
+	cmd = p + APR_HDR_SIZE;
+	region = p + APR_HDR_SIZE + sizeof(*cmd);
+	cmd->mem_pool_id = ADSP_MEMORY_MAP_SHMEM8_4K_POOL & 0xff;
+	cmd->num_regions = 1;
+	cmd->property_flag = 0;
+	region->shm_addr_lsw = lower_32_bits(paddr);
+	region->shm_addr_msw = upper_32_bits(paddr);
+	region->mem_size_bytes = size;
+
+	adm->topo_stat = -1;
+	ret = apr_send_pkt(adm->apr, pkt);
+	if (ret < 0) {
+		dev_err(adm->dev, "map regions send failed %d\n", ret);
+		goto done;
+	}
+	ret = adm_wait_for_topo(adm, "map regions");
+done:
+	kfree(p);
+	return ret;
+}
+
+static int adm_add_custom_topologies(struct q6adm *adm)
+{
+	struct adm_cmd_set_topologies *top;
+	struct q6cal_block *cal_block = NULL;
+	struct apr_pkt *pkt;
+	phys_addr_t paddr;
+	size_t size;
+	int ret, pkt_size;
+	void *p;
+
+	ret = q6cal_process_block(CORE_CUSTOM_TOPOLOGIES_CAL_TYPE,
+				  adm_match_any_block, adm_capture_block,
+				  &cal_block, false);
+	if (ret || !cal_block)
+		return ret ? ret : -ENOENT;
+
+	paddr = q6cal_block_paddr(cal_block);
+	size = q6cal_block_size(cal_block);
+	if (!paddr || !size)
+		return -EINVAL;
+
+	ret = adm_map_cal_regions(adm, paddr, size);
+	if (ret)
+		return ret;
+
+	pkt_size = APR_HDR_SIZE + sizeof(*top);
+	p = kzalloc(pkt_size, GFP_KERNEL);
+	if (!p)
+		return -ENOMEM;
+
+	pkt = p;
+	pkt->hdr.hdr_field = APR_HDR_FIELD(APR_MSG_TYPE_SEQ_CMD,
+					  APR_HDR_LEN(APR_HDR_SIZE),
+					  APR_PKT_VER);
+	pkt->hdr.pkt_size = pkt_size;
+	pkt->hdr.token = 0;
+	pkt->hdr.opcode = ADM_CMD_ADD_TOPOLOGIES;
+	top = p + APR_HDR_SIZE;
+	top->payload_addr_lsw = lower_32_bits(paddr);
+	top->payload_addr_msw = upper_32_bits(paddr);
+	top->mem_map_handle = adm->topo_handle;
+	top->payload_size = size;
+
+	adm->topo_stat = -1;
+	ret = apr_send_pkt(adm->apr, pkt);
+	if (ret < 0) {
+		dev_err(adm->dev, "add topologies send failed %d\n", ret);
+		goto done;
+	}
+	ret = adm_wait_for_topo(adm, "add topologies");
+	dev_info(adm->dev, "custom topologies sent: size=%zu handle=%u ret=%d\n",
+		 size, adm->topo_handle, ret);
+done:
+	kfree(p);
+	return ret;
+}
+
+static int adm_set_custom_topology_cal(int32_t cal_type, size_t data_size,
+				       void *data)
+{
+	int ret = q6cal_set_cal(data_size, data, cal_type, 0, NULL);
+
+	if (ret < 0) {
+		dev_err(q6adm_ctx->dev, "set cal failed for type %d: %d\n",
+			cal_type, ret);
+		return ret;
+	}
+
+	q6adm_ctx->topo_pending = true;
+	return 0;
+}
+
 static int adm_alloc_cal(int32_t cal_type, size_t data_size, void *data)
 {
 	int ret = q6cal_alloc_cal(data_size, data, cal_type, 0, NULL);
@@ -530,6 +702,13 @@ static struct q6cal_registration adm_cal_registrations[] = {
 		.alloc = adm_alloc_cal,
 		.dealloc = adm_dealloc_cal,
 		.set_cal = adm_set_cal,
+		.get_cal = adm_get_cal,
+	},
+	{
+		.cal_type = CORE_CUSTOM_TOPOLOGIES_CAL_TYPE,
+		.alloc = adm_alloc_cal,
+		.dealloc = adm_dealloc_cal,
+		.set_cal = adm_set_custom_topology_cal,
 		.get_cal = adm_get_cal,
 	},
 };
@@ -616,6 +795,10 @@ static int q6adm_callback(struct apr_device *adev, struct apr_resp_pkt *data)
 			adm->result = *result;
 			wake_up(&adm->matrix_map_wait);
 			break;
+		case ADM_CMD_ADD_TOPOLOGIES:
+			adm->topo_stat = result->status;
+			wake_up(&adm->topo_wait);
+			break;
 
 		default:
 			dev_err(&adev->dev, "Unknown Cmd: 0x%x\n",
@@ -647,6 +830,14 @@ static int q6adm_callback(struct apr_device *adev, struct apr_resp_pkt *data)
 		copp->id = open->copp_id;
 		wake_up(&copp->wait);
 		kref_put(&copp->refcount, q6adm_free_copp);
+	}
+	break;
+	case ADM_CMDRSP_SHARED_MEM_MAP_REGIONS: {
+		u32 *handle = data->payload;
+
+		adm->topo_handle = *handle;
+		adm->topo_stat = 0;
+		wake_up(&adm->topo_wait);
 	}
 	break;
 	default:
@@ -778,6 +969,7 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 	struct q6copp *copp;
 	unsigned long flags;
 	int ret = 0;
+	int default_topology = topology;
 
 	if (port_id < 0 || port_id >= AFE_MAX_PORTS) {
 		dev_err(dev, "Invalid port_id %d\n", port_id);
@@ -816,8 +1008,24 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 	copp->app_type = app_type;
 	copp->acdb_id = acdb_id;
 
+	if (adm->topo_pending) {
+		ret = adm_add_custom_topologies(adm);
+		if (!ret)
+			adm->topo_pending = false;
+	}
+
 	ret = q6adm_device_open(adm, copp, port_id, path, topology,
 				channel_mode, bit_width, rate);
+	if (ret < 0 && topology != default_topology) {
+		dev_warn(adm->dev,
+			 "open with topology 0x%x failed %d, retry 0x%x\n",
+			 topology, ret, default_topology);
+		topology = default_topology;
+		copp->topology = topology;
+		adm->copp_topology[port_id][copp->copp_idx] = topology;
+		ret = q6adm_device_open(adm, copp, port_id, path, topology,
+					channel_mode, bit_width, rate);
+	}
 	if (ret < 0) {
 		kref_put(&copp->refcount, q6adm_free_copp);
 		return ERR_PTR(ret);
@@ -989,6 +1197,7 @@ static int q6adm_probe(struct apr_device *adev)
 	q6core_get_svc_api_info(adev->svc_id, &adm->ainfo);
 	mutex_init(&adm->lock);
 	init_waitqueue_head(&adm->matrix_map_wait);
+	init_waitqueue_head(&adm->topo_wait);
 
 	INIT_LIST_HEAD(&adm->copps_list);
 	spin_lock_init(&adm->copps_list_lock);
