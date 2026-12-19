@@ -1,0 +1,167 @@
+# Hardware video decode on pipa 6.18 - research findings and plan
+
+Date: 2026-12-19.  Scope: how to get real 4K hardware video decode for NewPipe
+and the stock codec2 HAL on the mainline 6.18 port.  This document records the
+three-agent deep research so a later session does not need to repeat it.
+
+Status of the tablet at the time: software decode only, NewPipe 4K plays with
+`c2.android.vp9.decoder` (~170 frames dropped per 5 s, render ~116 ms/frame,
+decode ~22 ms/frame).  A KSU module `pipa_sw_video_decode` (installed in
+P618-054) bind-mounts a codec XML without QTI decoders over
+`/vendor/etc/media_codecs_c2.xml`; rollback = remove the module and reboot.
+
+## 1. Why there is no hardware decode today
+
+- The vendor codec2 HAL (`media.hwcodec`, `/vendor/bin/hw/vendor.qti.media.c2@1.0-service`)
+  opens the downstream `msm_vidc` V4L2 nodes `/dev/video32` (decode) and
+  `/dev/video33` (encode).
+- The 6.18 kernel only has mainline Venus at `/dev/video0`/`/dev/video1`
+  (`drivers/media/platform/qcom/venus`), a different interface.
+- Both msm_vidc and Venus bind the same hardware node at `0xaa00000` and use
+  the same PAS id 9 firmware ("venus.mdt"), so they are mutually exclusive.
+
+## 2. Venus baseline on this device (agent C)
+
+VERIFIED in source and on the device (read-only):
+- SM8250 config: HFI 6XX, VPU IRIS2, 4 VPP pipes
+  (`drivers/media/platform/qcom/venus/core.c:1037-1067`).
+- Decode codecs: H264, HEVC, VP8, VP9, MPEG2 (`hfi_platform_v6.c:259-271`).
+- VP9 caps: 8192x8192, 138240 MB/frame, 7833600 MB/s, 960 fps static
+  (`hfi_platform_v6.c:90-97`); runtime caps are re-read from firmware.  4K60 is
+  ~26% of the bandwidth cap, so 4K VP9 is within the driver's envelope.
+- `/dev/video0` (decoder) and `/dev/video1` (encoder) exist, the venus firmware
+  loads at probe without errors; firmware is on the device in
+  `/vendor/firmware` and `/vendor/firmware_mnt/image` (venus.mdt + segments).
+- No userspace process uses Venus; no Venus-backed codec2 component exists.
+
+## 3. What the vendor codec2 HAL needs (agent B)
+
+Nodes: `/dev/video32` decode, `/dev/video33` encode (hardcoded).
+
+Ioctls issued (all also implemented by Venus):
+QUERYCAP, ENUM_FMT, ENUM_FRAMESIZES, G_FMT, S_FMT, REQBUFS, QBUF, DQBUF,
+STREAMON/OFF, S_CTRL/G_CTRL, QUERYCTRL/QUERYMENU, SUBSCRIBE/UNSUBSCRIBE_EVENT,
+DQEVENT, DECODER_CMD.
+
+Key semantics:
+- `REQBUFS` always `V4L2_MEMORY_USERPTR`, 64 buffers per queue.  Buffer fds are
+  passed in `v4l2_plane.reserved[]` (`MSM_VIDC_BUFFER_FD`, data offset, input
+  tags, compression ratio).  Plane lengths are 4K aligned.
+- Compressed VP9 fourcc `'VP90'`.  Capture: `'Q128'` (NV12 UBWC) / `'Q12A'`
+  (TP10 UBWC), optionally `'NV12'` / `'QP10'` linear.
+- It subscribes to eight private events `0x08001001..0x0800100a`; failure to
+  subscribe is fatal to component init.
+- It sets ~26 private `V4L2_CID_MPEG_VIDC_*` controls (base inferred
+  `0x00992000`): stream output mode, sync frame decode, secure, extradata,
+  low-latency mode/hint, operating rate, priority, frame rate, HDR static
+  info, superframe, temporal layers, LTR, buffer size limit, color space,
+  grid, blur, quality, skip ratios, bitrate mode, base layer id, decode order,
+  intra refresh, thumbnail.  Standard ids are also used (rotate, min buffers,
+  B-frames, GOP, bitrate, HEVC/H264 profile-level, etc.).
+
+Mapping against Venus - the ioctl vocabulary is covered, the semantics are not:
+
+| HAL requirement | Venus | Gap |
+|---|---|---|
+| `/dev/video32` node | `/dev/video0` dynamic | proxy node needed |
+| USERPTR queues (fd in reserved[]) | DMABUF/MMAP only | translate USERPTR -> DMABUF |
+| multi-plane + metadata plane | single-plane formats | plane merge/split |
+| 26 private controls | standard controls only | emulate/ignore |
+| 8 private events | EOS/source-change/ctrl only | event state machine |
+| secure session | not supported | cannot shim |
+| UBWC fourccs 'Q128'/'Q12A' | QC08C/QC10C | fourcc/stride mapping |
+
+## 4. msm_vidc port assessment (agent A)
+
+Driver drop: `_ref/pipa-419-oss/techpack/video/msm/vidc`, 44 files (24 .c,
+20 .h), 35,735 lines (30,885 in .c).  Module `msm-vidc.ko`, built with
+`CONFIG_MSM_VIDC_V4L2` (kona config).  Platform compatible `qcom,msm-vidc`,
+SM8250 data `kona_data`, `VPU_VERSION_IRIS2`.
+
+Dependency status against 6.18:
+
+| Dependency | 6.18 | Work |
+|---|---|---|
+| legacy ION alloc (`msm_smem.c:401`) | absent | use dma-heap; no secure heap exists |
+| dma-buf attach/map | present | drop two absent DMA attrs |
+| `msm_dma_iommu_mapping.h`, `iommu_dma_enable_best_fit_algo` | absent | drop |
+| `asm/memory.h`, `phys_to_virt` | absent | include fixes |
+| `msm_iommu_get_ctx` global CB list | absent | of_find_device_by_node + iommu domain |
+| msm-bus (`msm-bus.h`) | absent | interconnect (icc_get/icc_set_bw); venus DT already has paths |
+| cx_ipeak | absent | stub |
+| fastcvpd | absent | stub (CVP only) |
+| `subsystem_get_with_fwname` / `subsystem_crashed` | absent | qcom_mdt_load + qcom_scm_pas_auth_and_reset(9), like `venus/firmware.c` |
+| `scm_call2` | absent | qcom_scm_mem_protect_video_var |
+| coresight STM | absent | stub |
+| `pm_qos_add_request` | renamed | cpu_latency_qos_* |
+| V4L2/VB2 (37 functions) | present | field fixes, `q->owner`, CONFIG_VIDEO_FIXED_MINOR_RANGES for minor 32 |
+| `media/msm_vidc_private.h`, `msm_vidc_utils.h`, `msm_media_info.h`, trace events | absent | **Stage 0: recover from vendor source/HAL** |
+
+DT differences (stock 4.19 DTB from vendor_boot):
+- `/soc/qcom,vidc@aa00000`, reg 0xaa00000+0x100000, IRQ SPI 174.
+- Four SMMU context banks: venus_ns SID 0x2100, sec_bitstream 0x2101 (VMID 9),
+  sec_pixel 0x2103 (VMID 10), sec_non_pixel 0x2104 (VMID 11), with address
+  pools (ns: 0x25800000 + 0xba800000).
+- GDSC supplies mvs0c/mvs0, clocks gcc_video_axi0/core/vcodec at
+  240/338/366/444 MHz, separate PIL node `qcom,venus@aab0000`
+  (`pil-tz-generic`, firmware-name venus, PAS 9, 5 MB at 0x86e00000).
+- 6.18 has the same node owned by Venus (power-domains videocc GDSCs, single
+  iommu 0x2100, same 5 MB memory region).
+
+Firmware: both drivers request `venus.mdt` + segments; present on the device
+under `/vendor/firmware_mnt/image` (and copies in `/vendor/firmware`).  Not in
+`firmware-pipa` (which only has dsp and gpu).
+
+## 5. Recommendation and plan
+
+Two viable routes.  Research recommends the shim first because Venus already
+works and the shim is ~2.5-5k lines versus a 35.7k-line driver port.
+
+### Route A (recommended first): Venus-backed V4L2 proxy for /dev/video32
+
+Kernel-side proxy that registers `/dev/video32/33` and translates to Venus M2M:
+1. node/session multiplexing (~200-400 lines),
+2. format translation incl. UBWC fourcc/stride (~300-600),
+3. buffer translation USERPTR -> DMABUF, fd from reserved[], metadata plane
+   handling, timestamps/flags (~500-1000),
+4. control table - real semantics only for SECURE/EXTRADATA/STREAM_OUTPUT/DPB,
+   ignore the rest (~400-800),
+5. private event emulation (source change, insufficient/sufficient, EOS,
+   buffer-reference release) (~600-1200, highest risk),
+6. flush/reconfig/stop sequencing (~400-800).
+
+First prototype milestone: a VP9 1080p non-secure session where the HAL
+subscribes to all eight events, receives synthesised events, decodes frames
+and renders them.  Limits: no secure/DRM playback, reduced metadata
+(HDR static info, per-frame metadata) unless synthesised.
+
+### Route B (fallback / for secure and full metadata): port msm_vidc
+
+Stages:
+- Stage 0: recover `media/msm_vidc_private.h`, `media/msm_vidc_utils.h`,
+  `media/msm_media_info.h`, `trace/events/msm_vidc_events.h` from the vendor
+  source or HAL; add Kconfig/Makefile.
+- Stage a: compile `msm-vidc.ko` against 6.18 with the dependency table above
+  stubbed (no DT, no firmware).
+- Stage b: DT node with downstream compatibles, four context banks,
+  interconnect/PD translation; `/dev/video32/33/34` probe and QUERYCAP.
+- Stage c: HFI firmware boot (`venus.mdt` from `/vendor/firmware_mnt/image`,
+  5 MB `video_mem` at 0x86e00000, PAS 9 auth/reset, IRQ 174).
+- Stage d: decode with the vendor HAL; secure path needs a secure dma-heap
+  and TZ assignment that 6.18 lacks.
+
+Top risks: missing UAPI headers (silent control-ID mismatch), Venus must be
+disabled (no coexistence), no secure buffer path, V4L2/vb2 drift, secure SMMU
+context-bank setup not expressible with mainline arm-smmu-qcom, HFI IOVA
+assumptions untested until Stage c.
+
+## 6. Sources
+
+- `/dev/video*` map and decoder stats: `out/p618-082/newpipe4k.log`,
+  `out/p618-082/media_player.txt`.
+- 4.19 driver: `_ref/pipa-419-oss/techpack/video/msm/vidc`.
+- Vendor HAL libs: `_ref/official_vendor/lib{,64}/libqcodec2_v4l2codec.so`.
+- 6.18 Venus: `pipa-kernel-6.18/drivers/media/platform/qcom/venus`.
+- Earlier notes: `docs/419_VS_618_KERNEL_COMPARISON.md`,
+  `docs/COCO_ROM_419_COMPAT_MATRIX.md`, `docs/COCO_ROM_V6_FIX_PLAN.md`,
+  `docs/KSU_MODULES_V6.md`, BOOT_LOG P618-012/016/020/026/053/054.

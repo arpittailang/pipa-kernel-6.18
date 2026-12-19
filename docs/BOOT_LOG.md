@@ -1924,3 +1924,20 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   was sent to the ADM and the tablet stayed up. Conclusion: the open cannot
   succeed until the ADM has the topology, and the only source 4.19 used
   (cal type 10) is never delivered by this HAL.
+
+
+## P618-088 (video: real 4K hardware-decode research, no boot change)
+
+- No kernel or boot change. Three parallel research agents assessed the real
+  4K fix for NewPipe: (a) port 4.19 msm_vidc, (b) a Venus-backed V4L2 proxy
+  for the vendor codec2 HAL, (c) the Venus baseline.
+- Summary: 4K currently runs on c2.android.vp9.decoder (software, ~170 frames
+  dropped per 5 s, render ~116 ms/frame). Venus is operational and supports
+  VP9 4K; the vendor codec2 HAL only speaks the msm_vidc ABI (/dev/video32,
+  USERPTR + fd in reserved[], 26 private controls, 8 private events). The
+  4.19 msm_vidc drop is 35.7k lines with several downstream-only dependencies;
+  a Venus proxy shim is estimated at 2.5-5k lines and can cover non-secure
+  playback, while secure/DRM needs the msm_vidc port or a rewritten C2
+  component.
+- Full findings, dependency tables, HAL ABI surface, Venus caps, staged plans
+  and risks: docs/VIDEO_HW_DECODE_RESEARCH.md.
