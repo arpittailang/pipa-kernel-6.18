@@ -1884,3 +1884,34 @@ sp opcode 0x10329 (default topology opens fine). So the DSP rejects
   stops crashing and Dolby/MiSound toggles change the output.
 - Falsification: DSP error again, a wedge, or the crash persists.
 - Result: PENDING.
+
+
+## P618-087 (PATH 1: ADM_CMD_DEVICE_OPEN_V8 for the ACDB COPP topology)
+
+- P618-086 result: FAIL. With opcode 0x10328 and the out-of-band payload the
+  device froze at the lock screen after unlock, twice (boot_b restored from
+  the verified backup both times). A persistent kernel-log capture was not
+  running inside that boot, so the ADM response is unknown; the freeze is a
+  reliable consequence of the change.
+- Research: the 4.19 ADM driver does not use ADM_CMD_DEVICE_OPEN_V5 on this
+  firmware. It sends ADM_CMD_DEVICE_OPEN_V8 (0x1036A) when the ADM API
+  version is >= 3 (dsp_q6adm.c open_v8 path, topology_id at the start of the
+  payload, followed by a variable endpoint payload). Our port only had V5.
+  V5 opens work for the default topology but V5 with topology 0x1000a100 is
+  rejected with EBADPARAM (P618-084 pstore).
+- Hypothesis: the legacy V5 open cannot create a COPP with an ACDB topology;
+  V8 is the interface the DSP expects for it, and with V8 the MiSound
+  topology opens and the DAP effect can initialise.
+- Change (single): port ADM_CMD_DEVICE_OPEN_V8 (struct, endpoint payload,
+  command/response handling, basic-response routing), select it when
+  adm->ainfo.api_version >= 3 and log the API version; use the ACDB cal
+  topology for the open. Safety interlocks: the existing default-topology
+  retry stays, and the ADM calibration send is skipped until a topology has
+  been accepted (topo_ready) and the COPP is off the default topology, so a
+  mismatched calibration can no longer hang the ADM.
+- Prediction: ADM api version N (N >= 3); the 0x1000a100 open returns a
+  copp id (or an explicit DSP error, then the 0x10312 retry keeps sound);
+  the tablet does not freeze; if the open succeeds the Dolby sound-effects
+  page stops crashing.
+- Falsification: V8 open rejected with the same error, or another freeze.
+- Result: PENDING.

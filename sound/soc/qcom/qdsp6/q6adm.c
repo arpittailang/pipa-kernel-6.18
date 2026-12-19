@@ -26,6 +26,8 @@
 
 #define ADM_CMD_DEVICE_OPEN_V5		0x00010326
 #define ADM_CMDRSP_DEVICE_OPEN_V5	0x00010329
+#define ADM_CMD_DEVICE_OPEN_V8		0x0001036A
+#define ADM_CMDRSP_DEVICE_OPEN_V8	0x0001036B
 #define ADM_CMD_DEVICE_CLOSE_V5		0x00010327
 #define ADM_CMD_MATRIX_MAP_ROUTINGS_V5	0x00010325
 #define ADM_CMD_SET_PP_PARAMS_V5	0x00010328
@@ -38,6 +40,8 @@
 #define TIMEOUT_MS 1000
 #define RESET_COPP_ID 99
 #define INVALID_COPP_ID 0xFF
+#define ADSP_ADM_API_VERSION_V3 3
+#define ADM_NULL_COPP_TOPOLOGY 0x00010312
 /* Definition for a legacy device session. */
 #define ADM_LEGACY_DEVICE_SESSION	0
 #define ADM_MATRIX_ID_AUDIO_RX		0
@@ -101,6 +105,23 @@ struct q6adm_cmd_device_open_v5 {
 	u16 bit_width;
 	u32 sample_rate;
 	u8 dev_channel_mapping[8];
+} __packed;
+
+struct q6adm_cmd_device_open_v8 {
+	u16 flags;
+	u16 mode_of_operation;
+	u32 topology_id;
+	u16 endpoint_id_1;
+	u16 endpoint_id_2;
+	u16 endpoint_id_3;
+	u16 compressed_data_type;
+} __packed;
+
+struct q6adm_device_ep_payload_v8 {
+	u16 dev_num_channel;
+	u16 bit_width;
+	u32 sample_rate;
+	u8 dev_channel_mapping[];
 } __packed;
 
 struct q6adm_cmd_matrix_map_routings_v5 {
@@ -317,6 +338,11 @@ static int q6adm_send_pp_params_mem(struct q6adm *adm, int port_id,
 	if (!copp)
 		return -EINVAL;
 
+	if (copp->topology == ADM_NULL_COPP_TOPOLOGY) {
+		ret = -EOPNOTSUPP;
+		goto put_copp;
+	}
+
 	pkt_size = sizeof(*params);
 	params = kzalloc(pkt_size, GFP_KERNEL);
 	if (!params) {
@@ -483,6 +509,10 @@ static int adm_send_cal_to_dsp(struct q6cal_block *cal_block, void *data)
 
 	if (!kvaddr || !size || size > q6cal_block_map_size(cal_block))
 		return -EINVAL;
+
+	/* Never feed a calibration to an ADM that has not accepted it. */
+	if (!ctx->adm->topo_ready)
+		return -EOPNOTSUPP;
 
 	mutex_lock(&ctx->adm->pp_lock);
 	ret = adm_map_pp_cal(ctx->adm, kvaddr, size);
@@ -954,6 +984,7 @@ static int q6adm_callback(struct apr_device *adev, struct apr_resp_pkt *data)
 		}
 		switch (result->opcode) {
 		case ADM_CMD_DEVICE_OPEN_V5:
+		case ADM_CMD_DEVICE_OPEN_V8:
 		case ADM_CMD_DEVICE_CLOSE_V5:
 		case ADM_CMD_SET_PP_PARAMS_V5:
 			list_for_each_entry(copp, &adm->copps_list, node) {
@@ -980,7 +1011,8 @@ static int q6adm_callback(struct apr_device *adev, struct apr_resp_pkt *data)
 		}
 		return 0;
 	}
-	case ADM_CMDRSP_DEVICE_OPEN_V5: {
+	case ADM_CMDRSP_DEVICE_OPEN_V5:
+	case ADM_CMDRSP_DEVICE_OPEN_V8: {
 		struct adm_cmd_rsp_device_open_v5 {
 			u32 status;
 			u16 copp_id;
@@ -1074,6 +1106,57 @@ static struct q6copp *q6adm_find_matching_copp(struct q6adm *adm,
 	return ret;
 }
 
+static int q6adm_device_open_v8(struct q6adm *adm, struct q6copp *copp,
+				int port_id, int path, int topology,
+				int channel_mode, int bit_width, int rate)
+{
+	struct q6adm_cmd_device_open_v8 *open;
+	struct q6adm_device_ep_payload_v8 *ep;
+	struct apr_pkt *pkt;
+	int afe_port = q6afe_get_port_id(port_id);
+	int ep_size, ret, pkt_size;
+	void *p;
+
+	if (afe_port < 0)
+		return -EINVAL;
+
+	ep_size = 8 + roundup(channel_mode & 0x00FF, 4);
+	pkt_size = APR_HDR_SIZE + sizeof(*open) + ep_size;
+	p = kzalloc(pkt_size, GFP_KERNEL);
+	if (!p)
+		return -ENOMEM;
+
+	pkt = p;
+	open = p + APR_HDR_SIZE;
+	ep = (void *)open + sizeof(*open);
+	pkt->hdr.hdr_field = APR_HDR_FIELD(APR_MSG_TYPE_SEQ_CMD,
+					  APR_HDR_LEN(APR_HDR_SIZE),
+					  APR_PKT_VER);
+	pkt->hdr.pkt_size = pkt_size;
+	pkt->hdr.src_port = afe_port;
+	pkt->hdr.dest_port = afe_port;
+	pkt->hdr.token = port_id << 16 | copp->copp_idx;
+	pkt->hdr.opcode = ADM_CMD_DEVICE_OPEN_V8;
+	open->flags = ADM_LEGACY_DEVICE_SESSION;
+	open->mode_of_operation = path;
+	open->topology_id = topology;
+	open->endpoint_id_1 = afe_port;
+	open->endpoint_id_2 = 0xFFFF;
+	open->endpoint_id_3 = 0xFFFF;
+	ep->dev_num_channel = channel_mode & 0x00FF;
+	ep->bit_width = bit_width;
+	ep->sample_rate = rate;
+
+	ret = q6dsp_map_channels(&ep->dev_channel_mapping[0], channel_mode);
+	if (ret)
+		goto err;
+
+	ret = q6adm_apr_send_copp_pkt(adm, copp, pkt, ADM_CMDRSP_DEVICE_OPEN_V8);
+err:
+	kfree(p);
+	return ret;
+}
+
 static int q6adm_device_open(struct q6adm *adm, struct q6copp *copp,
 			     int port_id, int path, int topology,
 			     int channel_mode, int bit_width, int rate)
@@ -1083,6 +1166,10 @@ static int q6adm_device_open(struct q6adm *adm, struct q6copp *copp,
 	struct apr_pkt *pkt;
 	void *p;
 	int ret, pkt_size;
+
+	if (adm->ainfo.api_version >= ADSP_ADM_API_VERSION_V3)
+		return q6adm_device_open_v8(adm, copp, port_id, path, topology,
+					    channel_mode, bit_width, rate);
 
 	pkt_size = APR_HDR_SIZE + sizeof(*open);
 	p = kzalloc(pkt_size, GFP_KERNEL);
@@ -1164,8 +1251,7 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 
 	cal_topology = adm_get_cal_topology(adm, port_id, path, app_type,
 					   acdb_id, rate, topology);
-	/* Only use a custom topology once the ADSP has accepted it. */
-	if (adm->topo_ready)
+	if (cal_topology)
 		topology = cal_topology;
 
 	copp = q6adm_find_matching_copp(adm, port_id, topology, perf_mode,
@@ -1377,6 +1463,7 @@ static int q6adm_probe(struct apr_device *adev)
 	adm->dev = dev;
 	q6adm_ctx = adm;
 	q6core_get_svc_api_info(adev->svc_id, &adm->ainfo);
+	dev_info(&adev->dev, "ADM api version %u\n", adm->ainfo.api_version);
 	mutex_init(&adm->lock);
 	mutex_init(&adm->map_lock);
 	mutex_init(&adm->pp_lock);
