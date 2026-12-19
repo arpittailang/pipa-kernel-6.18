@@ -233,6 +233,11 @@ static int q6asm_dai_prepare(struct snd_soc_component *component,
 
 	prtd->pcm_count = snd_pcm_lib_period_bytes(substream);
 	prtd->pcm_irq_pos = 0;
+	dev_info(dev,
+		 "prepare: runtime fmt=%d rate=%u ch=%u frame_bits=%u bits=%u period_bytes=%lu\n",
+		 runtime->format, runtime->rate, runtime->channels,
+		 runtime->frame_bits, prtd->bits_per_sample,
+		 (unsigned long)snd_pcm_lib_period_bytes(substream));
 	/* rate and channels are sent to audio driver */
 	if (prtd->state == Q6ASM_STREAM_RUNNING) {
 		/* clear the previous setup if any  */
@@ -484,6 +489,12 @@ static int q6asm_dai_hw_params(struct snd_soc_component *component,
 
 	prtd->pcm_size = params_buffer_bytes(params);
 	prtd->periods = params_periods(params);
+
+	dev_info(component->dev,
+		 "hw_params: fmt=%d rate=%u ch=%u buf=%u period=%u periods=%u\n",
+		 params_format(params), params_rate(params),
+		 params_channels(params), params_buffer_bytes(params),
+		 params_period_bytes(params), params_periods(params));
 
 	switch (params_format(params)) {
 	case SNDRV_PCM_FORMAT_S16_LE:
