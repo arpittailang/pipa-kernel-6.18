@@ -1817,4 +1817,16 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   shows the explicit DSP error.
 - Falsification: open rejected and/or DAP still cannot be enabled or does
   not change the output.
-- Result: PENDING.
+- RESULT: FAIL (topology rejected). pstore from the flashed boot:
+  	opology cal: ret=0 topology=0x1000a100 arg=0x10312,
+  
+sp opcode 0x110e8 token 0x380000, cmd = 0x10326 return error = 0x3,
+  DSP returned error[3],
+  open with topology 0x1000a100 failed -22, retry 0x10312, then
+  
+sp opcode 0x10329 (default topology opens fine). So the DSP rejects
+  0x1000a100 until the topology modules are loaded, and the ADD is required
+  after all. The same boot then hit a vendor audio service crash loop
+  (... is crashing, attempting a vendor restart) and init rebooted the
+  device repeatedly. boot_b restored from the verified backup via fastboot;
+  the tablet is stable again on the 13:41:12 UTC build.
