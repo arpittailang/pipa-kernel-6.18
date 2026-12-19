@@ -1975,3 +1975,33 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   SMMU IOVA MiSound-only): the ADM ADD path is not usable with any payload
   source available on this ROM. It is parked until the actual 4.19 type-10
   payload or a 4.19 runtime ADM capture can be obtained.
+
+
+## P618-090 (ground truth: stock ADM never sends ADD_TOPOLOGIES)
+
+- No boot change. Offline analysis of the stock 4.19 stack (details and
+  reproduction in docs/ADM_TOPOLOGY_GROUND_TRUTH.md).
+- Stock q6adm is closed-source vendor code in audio_q6.ko (not stripped).
+  Decoding its get_cal_type_index jump table shows cal type 10 maps to
+  ADM_CUSTOM_TOP_CAL but cal type 39 (CORE_CUSTOM_TOPOLOGIES) maps to
+  ADM_AUDPROC_CAL - so the 5556-byte container the HAL sends is audproc
+  calibration, never a topology.
+- Scanning every stock audio module for the movz/movk immediate pair of the
+  topology opcodes: ADM_CMD_ADD_TOPOLOGIES (0x10335) is constructed nowhere.
+  ASM (0x10dbe) and AFE (0x100f8) custom topology sends do exist. The 4.19
+  source path (send_adm_custom_topology, raw ADM_CUSTOM_TOP_CAL block, no
+  filtering or count prefix) is simply never fed on this device.
+- The live HAL never SETs cal type 10 with data (q6cal log: only ALLOCATE);
+  type 39 arrives with cal_size 5556.
+- Independent ACDB parse: Forte_Global_cal.acdb is a QCMSNDDB container
+  (16-byte header, GCDB section header, packed {tag,len,data} TLVs; DATAPOOL
+  at 0x24a = 34 length-prefixed blobs). Blob 0x87ec (0x15b4 bytes) is
+  byte-identical to the type-39 container the HAL sends
+  (sha256 1763dd23...). Cross-check agrees with the HAL/stock picture.
+- ADSP registry region in adsp.b11 already contains 0x1000a000, 0x1000a100,
+  0x1000a101 and 0x1000a106 (not 0x100108db, 0x10010315, 0x1002a000).
+- Conclusion: P618-089 is resolved - a type-10 payload cannot exist on this
+  ROM and the ADM ADD path is not stock behavior. It is the direct cause of
+  the three ADM wedges. Next: harden q6adm (dead latch on timeout, emergency
+  state dump for pstore), then bring the cal routing back to stock (type 39
+  as audproc, no cal-topology substitution) and test the PP-params send.
