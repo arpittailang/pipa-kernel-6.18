@@ -317,6 +317,23 @@ static int adm_get_cal_path(int path)
 	return path == ADM_PATH_PLAYBACK ? RX_DEVICE : TX_DEVICE;
 }
 
+static bool adm_cal_keys_match(struct adm_cal_ctx *ctx, int path,
+			       int app_type, int acdb_id, int sample_rate,
+			       bool check_rate)
+{
+	if (path != ctx->path)
+		return false;
+	/* The mainline routing has no source for these yet: 0 means unknown. */
+	if (ctx->app_type && app_type != ctx->app_type)
+		return false;
+	if (ctx->acdb_id && acdb_id != ctx->acdb_id)
+		return false;
+	if (check_rate && ctx->sample_rate && sample_rate &&
+	    sample_rate != ctx->sample_rate)
+		return false;
+	return true;
+}
+
 static bool adm_match_audproc_cal(struct q6cal_block *cal_block, void *data)
 {
 	struct audio_cal_info_audproc *info = q6cal_block_info(cal_block);
@@ -326,10 +343,8 @@ static bool adm_match_audproc_cal(struct q6cal_block *cal_block, void *data)
 	if (!info || !q6cal_block_size(cal_block))
 		return false;
 
-	match = info->path == ctx->path &&
-		info->app_type == ctx->app_type &&
-		info->acdb_id == ctx->acdb_id &&
-		info->sample_rate == ctx->sample_rate;
+	match = adm_cal_keys_match(ctx, info->path, info->app_type,
+				   info->acdb_id, info->sample_rate, true);
 	if (!match)
 		dev_info(ctx->adm->dev,
 			 "audproc miss: blk(p=%d a=%d acdb=%d sr=%d) ctx(p=%d a=%d acdb=%d sr=%d)\n",
@@ -347,9 +362,8 @@ static bool adm_match_audvol_cal(struct q6cal_block *cal_block, void *data)
 	if (!info || !q6cal_block_size(cal_block))
 		return false;
 
-	return info->path == ctx->path &&
-	       info->app_type == ctx->app_type &&
-	       info->acdb_id == ctx->acdb_id;
+	return adm_cal_keys_match(ctx, info->path, info->app_type,
+				  info->acdb_id, 0, false);
 }
 
 static bool adm_match_topology_cal(struct q6cal_block *cal_block, void *data)
@@ -361,10 +375,8 @@ static bool adm_match_topology_cal(struct q6cal_block *cal_block, void *data)
 	if (!info)
 		return false;
 
-	match = info->path == ctx->path &&
-		info->app_type == ctx->app_type &&
-		info->acdb_id == ctx->acdb_id &&
-		info->sample_rate == ctx->sample_rate;
+	match = adm_cal_keys_match(ctx, info->path, info->app_type,
+				   info->acdb_id, info->sample_rate, false);
 	if (!match)
 		dev_info(ctx->adm->dev,
 			 "topology miss: blk(p=%d a=%d acdb=%d sr=%d topo=0x%x) ctx(p=%d a=%d acdb=%d sr=%d)\n",
@@ -405,7 +417,7 @@ static void adm_send_cal_type(struct q6adm *adm, int32_t cal_type,
 	int ret;
 
 	ret = q6cal_process_block(cal_type, match, adm_send_cal_to_dsp, ctx,
-				  true);
+				  false);
 	dev_info(adm->dev, "cal type %d send: %d\n", cal_type, ret);
 }
 

@@ -724,7 +724,7 @@ int q6cal_process_block(int32_t cal_type, q6cal_match_t match,
 			continue;
 
 		ret = process(cal_block, data);
-		if (mark_used)
+		if (mark_used && !ret)
 			cal_block->stale = true;
 		break;
 	}
