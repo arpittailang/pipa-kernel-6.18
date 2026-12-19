@@ -1493,3 +1493,51 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
 - With this configuration (4 slots, mask 0xf, 4 channels, bit width 32,
   invert 1, delay 1, amp I2SFS 32) the four-tone test is clean.
 
+## P618-075 (24-bit packed PCM: mainline ASM media format V2 has no sample word size; 4.19 used V4/V5)
+
+- Continues the recovered session "Porting 4.19 audio/Dolby to 6.18 kernel"
+  (ses_d7346e5a5ffeZTvgk1kzlU8fMM).  Read-only research turn: no partition
+  was written and the tablet was only inspected.
+- The 24-bit packed frontend is the remaining difference against 4.19.  The
+  HAL always opens the FE as S24_3LE (3-byte packed, 2ch: kprobe shows
+  fmt=32, frame_bits=48, bits=24) because it maps
+  AUDIO_FORMAT_PCM_24_BIT_PACKED to that ALSA format.  Advertising S32_LE
+  (f96875ba6) and writing speaker bit_width=32 into
+  /vendor/etc/audio_platform_info_intcodec.xml did NOT change that: the HAL
+  still opened S24_3LE on the running build, so the last "SAME CRACKLING"
+  test never exercised S32_LE at the FE.
+- 4.19 reference (techpack msm-pcm-q6-v2.c from a public 4.19 QTI audio tree,
+  matching the symbols in this device's audio_q6.ko which exports
+  q6asm_media_format_block_multi_ch_pcm_v4/v5 and
+  q6asm_enc_cfg_blk_pcm_format_support_v4/v5):
+  * FE advertises S16_LE | S24_LE | S24_3LE | S32_LE.
+  * prepare derives BOTH bits_per_sample and sample_word_size:
+    S32 32/32, S24_LE 24/32, S24_3LE 24/24, S16 16/16.
+  * it calls q6asm_open_write_v5/v4 and
+    q6asm_media_format_block_multi_ch_pcm_v5/v4(..., bits_per_sample,
+    sample_word_size, ASM_LITTLE_ENDIAN, DEFAULT_QF), choosing V5 when the
+    ADSP ASM AVCS api version is >= ADSP_ASM_API_VERSION_V2.
+- 6.18 mainline (our tree): q6asm.c only implements
+  ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V2 (0x10DA5).  q6asm-dai maps S24_3LE to
+  bits=24 and calls the V2 media format block, which has no word-size field,
+  so the DSP defaults to a 32-bit word and consumes each packed 3-byte sample
+  as 4 bytes.  That is exactly the 4/3 speed measured in the lost session
+  (30 s S24_3LE file consumed in 22.6 s) and explains the buzz/"CRT no
+  signal" noise; S16 (word 16 == bits 16) was unaffected, which is why the
+  4-channel S16 tone test was clean.
+- Upstream has the same conclusion and fix (Srinivas Kandagatla, 2026-11-26,
+  6-patch series): V2 has no sample_word_size, the DSP assumes 32-bit words
+  and expects 24-bit samples MSB-justified, so switch to V4/V5 (0x1320C /
+  0x13222) carrying sample_word_size, mode 0 for default Q factors.
+- Planned port (next build): add the V4 and V5 media-format and enc-cfg
+  structs, choose V5 when ac->q6asm->ainfo.api_version >= 2 else V4, store
+  sample_word_size in the rtd from params_format, pass it to the playback
+  media format and capture enc cfg blocks, and set the open_write dec_fmt_id
+  / open_read enc_cfg_id to the same V4/V5 ids.  Keep S24_3LE advertised -
+  removing it makes the HAL fail every PCM open.
+- Secondary gaps noted while comparing: the 6.18 capture FE does not
+  advertise S24_3LE (4.19 did), the stereo-into-4-slot-TDM case once wedged
+  the tablet (not yet root-caused), and the COPP stays S24_LE while the stock
+  AFE format was S32_LE (ADM rejected a 32-bit COPP here).
+
+

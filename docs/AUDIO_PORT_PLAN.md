@@ -1,7 +1,8 @@
 # Audio port: 4.19 vendor stack to the 6.18 kernel
 
 Status: in progress. Kernel-side frontends are registered; the remaining gaps are
-listed below in work order. See BOOT_LOG P618-065/066 for the live results.
+listed below in work order. See BOOT_LOG P618-065/066 for the live results and
+P618-075 for the 24-bit packed word-size root cause.
 
 ## What the 4.19 side actually is
 
@@ -57,6 +58,21 @@ match the vendor userspace contract with upstream 6.18 drivers.
    `pipa_audio_effects_trim` only removes the effect that crashes
    com.miui.misound, and the A2DP policy bridge zip is labelled the
    user-validated Dolby BT fix by `port_vendor/build.prop:397` itself.
+
+## 24-bit packed PCM word size (P618-075, root-caused, fix pending)
+
+The HAL always opens the FE as S24_3LE (3-byte packed).  The 4.19 vendor
+driver (techpack msm-pcm-q6-v2.c) passed both bits_per_sample and
+sample_word_size (24/24 for S24_3LE) to the ASM media-format V4/V5 and
+enc-cfg V4/V5 commands, and opened the stream with the matching V4/V5 ids.
+The 6.18 mainline q6asm only implements the V2 media format, which has no
+word-size field, so the DSP assumes 32-bit words and misreads packed 24-bit
+data (measured 4/3 consumption speed).  The port is to add the V4/V5 structs
+and ids (0x1320C / 0x13222), pick V5 when the ASM api_version >= 2 else V4,
+and thread sample_word_size from hw_params through prepare.  S24_3LE must
+stay advertised: the HAL does not fall back when it is removed.  Upstream
+fixed the same bug for Elisp/SM8250 in a November 2026 series by Srinivas
+Kandagatla.
 
 ## Verification method
 
