@@ -15,6 +15,7 @@
 #include <linux/sched.h>
 #include <linux/slab.h>
 #include <linux/soc/qcom/apr.h>
+#include <linux/spinlock.h>
 #include <linux/wait.h>
 #include <sound/asound.h>
 #include "q6adm.h"
@@ -47,6 +48,15 @@
 #define ADM_LEGACY_DEVICE_SESSION	0
 #define ADM_MATRIX_ID_AUDIO_RX		0
 #define ADM_MATRIX_ID_AUDIO_TX		1
+
+#define ADM_EVENTS 32
+
+struct adm_event {
+	u32 seq;
+	u32 opcode;
+	u32 token;
+	int status;
+};
 
 struct q6copp {
 	int afe_port;
@@ -93,6 +103,11 @@ struct q6adm {
 	void *pp_buf;
 	dma_addr_t pp_iova;
 	u32 pp_handle;
+	bool adm_dead;
+	u32 ev_seq;
+	u32 ev_idx;
+	struct adm_event ev[ADM_EVENTS];
+	spinlock_t ev_lock;
 };
 
 static struct q6adm *q6adm_ctx;
@@ -177,6 +192,67 @@ struct adm_cmd_set_topologies {
 static void q6adm_free_copp(struct kref *ref);
 static int adm_map_pp_cal(struct q6adm *adm, const void *data, size_t size);
 
+static void adm_log_event(struct q6adm *adm, u32 opcode, u32 token, int status)
+{
+	struct adm_event *e;
+	unsigned long flags;
+
+	spin_lock_irqsave(&adm->ev_lock, flags);
+	e = &adm->ev[adm->ev_idx % ADM_EVENTS];
+	adm->ev_idx++;
+	e->seq = ++adm->ev_seq;
+	e->opcode = opcode;
+	e->token = token;
+	e->status = status;
+	spin_unlock_irqrestore(&adm->ev_lock, flags);
+}
+
+/*
+ * A DSP that answers with an error is alive; a DSP that never answers is not.
+ * Latch the ADM after a no-response timeout so a wedged ADM is never poked
+ * again this boot (no reboot loops), and dump the event history while the
+ * kernel is still able to print it (the console buffer is what pstore
+ * captures on the next boot).
+ */
+static void adm_latch_dead(struct q6adm *adm, const char *what, int status)
+{
+	struct adm_event local[ADM_EVENTS];
+	unsigned long flags;
+	u32 i, n = 0;
+
+	if (adm->adm_dead)
+		return;
+	adm->adm_dead = true;
+	dev_emerg(adm->dev, "ADM latched dead after %s (status %d), no further ADM commands this boot\n",
+		  what, status);
+
+	spin_lock_irqsave(&adm->ev_lock, flags);
+	for (i = 0; i < ADM_EVENTS; i++) {
+		struct adm_event *e = &adm->ev[(adm->ev_idx + i) % ADM_EVENTS];
+
+		if (e->seq)
+			local[n++] = *e;
+	}
+	spin_unlock_irqrestore(&adm->ev_lock, flags);
+
+	for (i = 0; i < n; i++)
+		dev_emerg(adm->dev, "ADM ev %u op 0x%x tok 0x%x st %d\n",
+			  local[i].seq, local[i].opcode, local[i].token,
+			  local[i].status);
+}
+
+/* True when an ADM command must not be sent (wedged ADM or ADSP in SSR). */
+static bool adm_unusable(struct q6adm *adm)
+{
+	if (adm->adm_dead)
+		return true;
+	if (!q6core_is_adsp_ready()) {
+		dev_warn(adm->dev, "ADSP not ready, ADM command skipped\n");
+		return true;
+	}
+	return false;
+}
+
 static struct q6copp *q6adm_find_copp(struct q6adm *adm, int port_idx,
 				  int copp_idx)
 {
@@ -207,11 +283,16 @@ static int q6adm_apr_send_copp_pkt(struct q6adm *adm, struct q6copp *copp,
 	int ret;
 
 	mutex_lock(&adm->lock);
+	if (adm->adm_dead) {
+		ret = -ENODEV;
+		goto err;
+	}
 	copp->result.opcode = 0;
 	copp->result.status = 0;
 	ret = apr_send_pkt(adm->apr, pkt);
 	if (ret < 0) {
 		dev_err(dev, "Failed to send APR packet\n");
+		adm_log_event(adm, opcode, pkt->hdr.token, ret);
 		ret = -EINVAL;
 		goto err;
 	}
@@ -229,11 +310,16 @@ static int q6adm_apr_send_copp_pkt(struct q6adm *adm, struct q6copp *copp,
 
 	if (!ret) {
 		dev_err(dev, "ADM copp cmd timedout\n");
+		adm_log_event(adm, opcode, pkt->hdr.token, -ETIMEDOUT);
+		adm_latch_dead(adm, "copp cmd", -ETIMEDOUT);
 		ret = -ETIMEDOUT;
 	} else if (copp->result.status > 0) {
 		dev_err(dev, "DSP returned error[%d]\n",
 			copp->result.status);
+		adm_log_event(adm, opcode, pkt->hdr.token, copp->result.status);
 		ret = -EINVAL;
+	} else {
+		adm_log_event(adm, opcode, pkt->hdr.token, 0);
 	}
 
 err:
@@ -612,10 +698,12 @@ static int adm_wait_for_topo(struct q6adm *adm, const char *what)
 				 msecs_to_jiffies(1000));
 	if (!ret) {
 		dev_err(adm->dev, "%s timed out\n", what);
+		adm_latch_dead(adm, what, -ETIMEDOUT);
 		return -ETIMEDOUT;
 	}
 	if (adm->topo_stat > 0) {
 		dev_err(adm->dev, "%s DSP error %d\n", what, adm->topo_stat);
+		adm_log_event(adm, 0, 0, adm->topo_stat);
 		return -EIO;
 	}
 	return 0;
@@ -665,6 +753,8 @@ static int adm_map_cal_regions(struct q6adm *adm, phys_addr_t paddr,
 	void *p;
 
 	size = ALIGN(size, 4096);
+	if (adm->adm_dead)
+		return -ENODEV;
 	pkt_size = APR_HDR_SIZE + sizeof(*cmd) + sizeof(*region);
 	p = kzalloc(pkt_size, GFP_KERNEL);
 	if (!p)
@@ -711,6 +801,9 @@ static int adm_map_pp_cal(struct q6adm *adm, const void *data, size_t size)
 
 	if (size > ADM_PP_BUF_SIZE)
 		return -E2BIG;
+
+	if (adm_unusable(adm))
+		return -ENODEV;
 
 	dma_dev = adm_get_dma_dev(adm);
 	if (!dma_dev)
@@ -795,6 +888,9 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 	void *dsp_buf;
 	void *topo;
 	void *p;
+
+	if (adm_unusable(adm))
+		return -ENODEV;
 
 	ret = q6cal_process_block(CORE_CUSTOM_TOPOLOGIES_CAL_TYPE,
 				  adm_match_any_block, adm_capture_block,
@@ -1289,6 +1385,11 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 		return ERR_PTR(-EINVAL);
 	}
 
+	if (adm->adm_dead) {
+		dev_err(dev, "ADM is dead, refusing to open\n");
+		return ERR_PTR(-ENODEV);
+	}
+
 	if (adm->topo_pending) {
 		/* One attempt per boot: never retry a timing out ADD. */
 		adm->topo_pending = false;
@@ -1334,7 +1435,7 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 
 	ret = q6adm_device_open(adm, copp, port_id, path, topology,
 				channel_mode, bit_width, rate);
-	if (ret < 0 && topology != default_topology) {
+	if (ret < 0 && topology != default_topology && !adm->adm_dead) {
 		dev_warn(adm->dev,
 			 "open with topology 0x%x failed %d, retry 0x%x\n",
 			 topology, ret, default_topology);
@@ -1522,6 +1623,7 @@ static int q6adm_probe(struct apr_device *adev)
 
 	INIT_LIST_HEAD(&adm->copps_list);
 	spin_lock_init(&adm->copps_list_lock);
+	spin_lock_init(&adm->ev_lock);
 
 	ret = q6cal_register(ARRAY_SIZE(adm_cal_registrations),
 			     adm_cal_registrations);

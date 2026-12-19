@@ -2005,3 +2005,32 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   the three ADM wedges. Next: harden q6adm (dead latch on timeout, emergency
   state dump for pstore), then bring the cal routing back to stock (type 39
   as audproc, no cal-topology substitution) and test the PP-params send.
+
+
+## P618-091 (hardening: ADM dead latch, SSR guard, emergency state dump)
+
+- Motivation: P618-090 proved the ADD_TOPOLOGIES path is not stock behavior;
+  the three ADM wedges (P618-082/084/089) each cost the log and reboot-looped
+  the tablet. No DSP payload experiment runs again until a failure cannot
+  loop or lose its evidence.
+- Change (kernel only, q6adm):
+  * a 32-entry in-memory event ring records opcode, token and status of every
+    ADM command send/response;
+  * a no-response timeout latches the ADM dead for the rest of the boot
+    (adm_dead) and dumps the ring plus the failure reason with dev_emerg, so
+    the console buffer - which pstore captures on the next boot - always has
+    the last commands; a DSP that answers with an error does not latch;
+  * once latched, q6adm_open returns -ENODEV, no ADM packet is sent, and the
+    default-topology retry is skipped (no reboot loop from repeated pokes);
+  * the cal/balloon entry points (add topologies, PP cal map, cal region
+    map) refuse to run when the ADM is dead or q6core_is_adsp_ready() is
+    false (ADSP SSR), instead of sending into a restarted/gone DSP.
+- Hypothesis: the wedge is an ADM that accepts a packet and never responds;
+  latching on the first timeout plus an immediate emergency dump preserves
+  the evidence and stops the loop without changing healthy audio behavior.
+- Prediction: normal boot/playback unchanged (no new errors, speaker works),
+  and the next forced failure produces one "ADM latched dead" + event lines
+  in pstore instead of a frozen tablet.
+- Falsification: a wedge without the latch/dump firing, or any regression in
+  normal playback.
+- Result: PENDING (build via CI).
