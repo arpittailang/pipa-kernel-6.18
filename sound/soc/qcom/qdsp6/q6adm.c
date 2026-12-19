@@ -7,6 +7,7 @@
 #include <linux/kernel.h>
 #include <linux/kref.h>
 #include <linux/module.h>
+#include <linux/mm.h>
 #include <linux/of.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
@@ -574,6 +575,7 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 	phys_addr_t paddr;
 	size_t size;
 	int ret, pkt_size;
+	void *dsp_buf;
 	void *p;
 
 	ret = q6cal_process_block(CORE_CUSTOM_TOPOLOGIES_CAL_TYPE,
@@ -582,19 +584,32 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 	if (ret || !cal_block)
 		return ret ? ret : -ENOENT;
 
-	paddr = q6cal_block_paddr(cal_block);
 	size = q6cal_block_size(cal_block);
-	if (!paddr || !size)
+	if (!size || !q6cal_block_data(cal_block))
 		return -EINVAL;
+
+	/*
+	 * The working ADM/ASM buffers are always low DDR, so hand the DSP a
+	 * copy below 4G instead of the HAL buffer, which may sit above it.
+	 */
+	dsp_buf = kmalloc(ALIGN(size, 4096), GFP_KERNEL | GFP_DMA32);
+	if (!dsp_buf)
+		return -ENOMEM;
+	memcpy(dsp_buf, q6cal_block_data(cal_block), size);
+	paddr = virt_to_phys(dsp_buf);
+	dev_info(adm->dev, "custom topology paddr %pa (%zu bytes)\n",
+		 &paddr, size);
 
 	ret = adm_map_cal_regions(adm, paddr, size);
 	if (ret)
-		return ret;
+		goto err_buf;
 
 	pkt_size = APR_HDR_SIZE + sizeof(*top);
 	p = kzalloc(pkt_size, GFP_KERNEL);
-	if (!p)
-		return -ENOMEM;
+	if (!p) {
+		ret = -ENOMEM;
+		goto err_buf;
+	}
 
 	pkt = p;
 	pkt->hdr.hdr_field = APR_HDR_FIELD(APR_MSG_TYPE_SEQ_CMD,
@@ -620,6 +635,8 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 		 &paddr, size, adm->topo_handle, ret);
 done:
 	kfree(p);
+err_buf:
+	kfree(dsp_buf);
 	return ret;
 }
 
