@@ -1790,4 +1790,31 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
 - Falsification: no type-10 block arrives, or the ADM wedges again -> the
   payload content is not the discriminator and the address/ADM state theory
   must be revisited.
+- RESULT: INCONCLUSIVE / no ADD. On the flashed kernel (build 2026-12-19
+  15:12:28 UTC) the HAL never SETs type 10: the q6cal log shows only
+  cmd=200 cal_type=10 ... mem=17 (allocate), no cmd=203 set, while type 39
+  is set with 5556 B. So topo_pending never armed and no map/ADD was sent; the
+  ADM stayed healthy. The COPP opened with the default 0x10312. The same boot
+  also exposed a second failure: Failed to send APR packet /
+  cal type 11 send: -22 for the 4624-byte ADM audproc block - the in-band
+  SET_PP_PARAMS_V5 exceeds the APR/glink message size (4.19 sends it
+  out-of-band through the mapped cal buffer).
+
+## P618-084 (PATH 1: open the COPP with the ACDB topology directly, no ADD)
+
+- Hypothesis: the MiSound COPP open with 0x1000a100 was rejected in P618-079
+  only because the ADM had already been wedged by the preceding failed
+  ADD_TOPOLOGIES. The ADSP firmware already contains topology 0x1000a100
+  (adsp.b11 module registry), and the P618-083 boot shows the COPP opens
+  cleanly when not preceded by an ADD. So the ADD may not be needed at all.
+- Change (single): q6adm_open() now uses the topology id from the ACDB
+  type-9 cal (0x1000a100) for ADM_CMD_DEVICE_OPEN_V5 unconditionally instead
+  of only after a successful ADD; if the DSP rejects it, the existing retry
+  opens the requested default topology so sound cannot be lost.
+- Prediction: the open of 0x1000a100 succeeds (ADM_CMDRSP_DEVICE_OPEN_V5
+  with a valid copp_id) and the DAP_offload effect can be enabled; if it is
+  rejected, the default-topology retry keeps the speaker working and the log
+  shows the explicit DSP error.
+- Falsification: open rejected and/or DAP still cannot be enabled or does
+  not change the output.
 - Result: PENDING.

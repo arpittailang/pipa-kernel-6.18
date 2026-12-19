@@ -1072,8 +1072,11 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 
 	cal_topology = adm_get_cal_topology(adm, port_id, path, app_type,
 					   acdb_id, rate, topology);
-	/* Only use a custom topology once the ADSP has accepted it. */
-	if (adm->topo_ready)
+	/*
+	 * The ACDB topology is already known to the DSP; try it directly.
+	 * A rejected open falls back to the requested topology below.
+	 */
+	if (cal_topology)
 		topology = cal_topology;
 
 	copp = q6adm_find_matching_copp(adm, port_id, topology, perf_mode,
