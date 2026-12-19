@@ -1941,3 +1941,29 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   component.
 - Full findings, dependency tables, HAL ABI surface, Venus caps, staged plans
   and risks: docs/VIDEO_HW_DECODE_RESEARCH.md.
+
+
+## P618-089 (PATH 1 build 3: filtered MiSound-only topology map)
+
+- Firmware research (background agent, all six executable ADSP segments):
+  the loader record is {type, topology_id, version, n_modules,
+  {module_id, u16 field, u16 flag} * n} - the SAME layout as the ACDB common
+  records at word granularity. The AMDB registry insert b023fa00 keys on
+  record[1] (topology id) and stores the module array; the count-prefixed
+  walker b07ad150 accepts count 1..0x1000 and registers each record. So the
+  5556-byte container is format-compatible, but with count=102 it registers
+  topologies for AFE/ASM/LSM as well, and the ADM then tries to load modules
+  it does not own -> wedge (INFERRED).
+- Hypothesis: the ADM only wedges on records it cannot own; a container with
+  just the MiSound record (0x1000a100, modules 0x1000a106/0x1000a100/
+  0x100108db, all present in the ADSP registry) is accepted and enables the
+  topology open.
+- Change (single): adm_add_custom_topologies() filters the type-39 container
+  to records with topology id 0x1000a100 (count-prefixed, bounds checked)
+  and maps/sends only that 44-byte payload; type 39 is registered again
+  (type 10 is never SET by this HAL).
+- Prediction: map succeeds, ADD gets an ADM response with status 0 (no
+  wedge), topo_ready becomes true, the next COPP open with 0x1000a100
+  succeeds, and Dolby/MiSound toggles change the output.
+- Falsification: another wedge/reboot, or the open is still rejected.
+- Result: PENDING.

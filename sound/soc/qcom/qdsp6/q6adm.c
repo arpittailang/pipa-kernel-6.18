@@ -42,6 +42,7 @@
 #define INVALID_COPP_ID 0xFF
 #define ADSP_ADM_API_VERSION_V3 3
 #define ADM_NULL_COPP_TOPOLOGY 0x00010312
+#define ADM_MISOUND_TOPOLOGY_ID 0x1000a100
 /* Definition for a legacy device session. */
 #define ADM_LEGACY_DEVICE_SESSION	0
 #define ADM_MATRIX_ID_AUDIO_RX		0
@@ -88,6 +89,7 @@ struct q6adm {
 	struct device *dma_dev;
 	void *topo_buf;
 	dma_addr_t topo_iova;
+	size_t topo_cap;
 	void *pp_buf;
 	dma_addr_t pp_iova;
 	u32 pp_handle;
@@ -730,6 +732,56 @@ static int adm_map_pp_cal(struct q6adm *adm, const void *data, size_t size)
 				   &adm->pp_handle);
 }
 
+static int adm_filter_topology(struct q6adm *adm, const void *src,
+			       size_t src_size, void **out, size_t *out_size)
+{
+	const u32 *in = src;
+	size_t words = src_size / sizeof(u32);
+	size_t off = 1, dlen = sizeof(u32);
+	u32 count = 0, n, i;
+	u32 *dst;
+
+	if (!words)
+		return -EINVAL;
+
+	n = in[0];
+	dst = kzalloc(src_size, GFP_KERNEL);
+	if (!dst)
+		return -ENOMEM;
+
+	for (i = 0; i < n; i++) {
+		size_t rwords;
+		u32 npairs;
+
+		if (off + 4 > words)
+			break;
+		npairs = in[off + 3];
+		rwords = 4 + (size_t)npairs * 2;
+		if (rwords > words - off)
+			break;
+		if (in[off + 1] == ADM_MISOUND_TOPOLOGY_ID) {
+			memcpy((u8 *)dst + dlen, &in[off],
+			       rwords * sizeof(u32));
+			dlen += rwords * sizeof(u32);
+			count++;
+		}
+		off += rwords;
+	}
+	dst[0] = count;
+	if (!count) {
+		kfree(dst);
+		dev_warn(adm->dev, "custom topology: no MiSound record in %u\n",
+			 n);
+		return -ENOENT;
+	}
+
+	dev_info(adm->dev, "custom topology: %u records scanned, kept %u (%zu bytes)\n",
+		 n, count, dlen);
+	*out = dst;
+	*out_size = dlen;
+	return 0;
+}
+
 static int adm_add_custom_topologies(struct q6adm *adm)
 {
 	struct adm_cmd_set_topologies *top;
@@ -741,50 +793,48 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 	size_t size;
 	int ret, pkt_size;
 	void *dsp_buf;
+	void *topo;
 	void *p;
 
-	ret = q6cal_process_block(ADM_CUST_TOPOLOGY_CAL_TYPE,
+	ret = q6cal_process_block(CORE_CUSTOM_TOPOLOGIES_CAL_TYPE,
 				  adm_match_any_block, adm_capture_block,
 				  &cal_block, false);
 	if (ret || !cal_block)
 		return ret ? ret : -ENOENT;
 
-	size = q6cal_block_size(cal_block);
-	if (!size || !q6cal_block_data(cal_block))
-		return -EINVAL;
-
-	{
-		phys_addr_t src = q6cal_block_paddr(cal_block);
-		u32 *w = q6cal_block_data(cal_block);
-		size_t words = min_t(size_t, size, 32) / sizeof(u32);
-		int i;
-
-		dev_info(adm->dev, "custom topology block size %zu map %zu paddr %pa\n",
-			 size, q6cal_block_map_size(cal_block), &src);
-		for (i = 0; i < words; i++)
-			dev_info(adm->dev, "  topo[%d]=0x%08x\n", i, w[i]);
-	}
+	ret = adm_filter_topology(adm, q6cal_block_data(cal_block),
+				  q6cal_block_size(cal_block), &topo, &size);
+	if (ret)
+		return ret;
 
 	dma_dev = adm_get_dma_dev(adm);
 	if (!dma_dev) {
+		kfree(topo);
 		dev_err(adm->dev, "no SMMU-backed DMA device for custom topology\n");
 		return -ENODEV;
 	}
 
-	if (adm->topo_buf) {
-		dsp_buf = adm->topo_buf;
-		iova = adm->topo_iova;
-	} else {
+	if (adm->topo_buf && size > adm->topo_cap) {
+		kfree(topo);
+		return -E2BIG;
+	}
+
+	if (!adm->topo_buf) {
 		dsp_buf = dma_alloc_coherent(dma_dev, ALIGN(size, 4096),
 					    &iova, GFP_KERNEL);
-		if (!dsp_buf)
+		if (!dsp_buf) {
+			kfree(topo);
 			return -ENOMEM;
+		}
 		adm->topo_buf = dsp_buf;
 		adm->topo_iova = iova;
+		adm->topo_cap = size;
 	}
-	memcpy(dsp_buf, q6cal_block_data(cal_block), size);
-	paddr = iova;
-	dev_info(adm->dev, "custom topology iova %pad size %zu\n", &iova, size);
+	memcpy(adm->topo_buf, topo, size);
+	kfree(topo);
+	paddr = adm->topo_iova;
+	dev_info(adm->dev, "custom topology iova %pad size %zu\n",
+		 &adm->topo_iova, size);
 
 	ret = adm_map_cal_regions(adm, paddr, size, &adm->topo_handle);
 	if (ret)
@@ -905,7 +955,7 @@ static struct q6cal_registration adm_cal_registrations[] = {
 		.get_cal = adm_get_cal,
 	},
 	{
-		.cal_type = ADM_CUST_TOPOLOGY_CAL_TYPE,
+		.cal_type = CORE_CUSTOM_TOPOLOGIES_CAL_TYPE,
 		.alloc = adm_alloc_cal,
 		.dealloc = adm_dealloc_cal,
 		.set_cal = adm_set_custom_topology_cal,
