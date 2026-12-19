@@ -1696,6 +1696,41 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   remaining Dolby option is the userspace SW DAP path (libswdap), which
   processes audio on the AP but is bypassed by the HyperOS stack's pregain.
 
+## P618-082 (PATH 1 build 1: ADM cal buffer on the audio SMMU IOVA)
+
+- Hypothesis: ADM_CMD_ADD_TOPOLOGIES was ignored/wedged because the payload
+  address was a high DDR physical address. On 4.19 the cal buffer comes from
+  msm_audio_ion, an SMMU client: the stock DT (official vendor_boot DTB,
+  qcom,msm-audio-ion) has iommus = <&apps_smmu 0x1801 0x0>,
+  qcom,iommu-dma-addr-pool = <0x10000000 0x10000000>,
+  qcom,smmu-sid-mask = <0x0 0xf>. So the address 4.19 handed to ADM was an
+  APPS-SMMU IOVA, not a physical address.
+- 6.18 equivalent device (VERIFIED live): q6asm-dais
+  (17300000.remoteproc:glink-edge:apr:service@7:dais) is attached to
+  apps_smmu with SID 0x1801 (live DT iommus = <0x31 0x1801 0x0>; dmesg
+  "Adding to iommu group 28"); its PCM buffers are DMA-mapped through that
+  context bank and the ADSP consumes them.
+- 4.19 packet reference (techpack source; no runtime ADM packet capture exists
+  in the workspace): map opcode 0x10322, pool 3 (SHMEM8_4K), property_flag 0,
+  one region; ADM_CMD_ADD_TOPOLOGIES 0x10335 with {payload_addr_lsw/msw,
+  mem_map_handle, payload_size}. Byte comparison of the packets built from
+  both trees: MAP identical; ADD identical on the wire (the only build-level
+  difference is the src/dest svc/domain header fields, which apr_send_pkt
+  overwrites from the apr_device in both kernels).
+- Change (single): adm_add_custom_topologies() allocates the topology copy
+  with dma_alloc_coherent() on the q6asm-dais device after
+  dma_set_mask_and_coherent(DMA_BIT_MASK(32)), and uses the returned IOVA as
+  payload_addr for both ADM_CMD_SHARED_MEM_MAP_REGIONS and
+  ADM_CMD_ADD_TOPOLOGIES. The GFP_DMA kmalloc and the above-4G skip are
+  removed; the buffer stays mapped for the driver lifetime.
+- Prediction: the map returns a handle; ADD_TOPOLOGIES gets an ADM basic
+  response (topo_stat=0, no timeout); the ADM stays responsive (speaker keeps
+  working); Dolby/MiSound toggles change the output.
+- Falsification: map error, ADD timeout/DSP error again, or ADM wedge/silence
+  despite a 32-bit SMMU IOVA.
+- Result: PENDING (build 1 of 2).
+
+
 
 
 

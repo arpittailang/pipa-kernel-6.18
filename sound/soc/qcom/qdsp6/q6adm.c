@@ -3,6 +3,7 @@
 // Copyright (c) 2018, Linaro Limited
 
 #include <linux/device.h>
+#include <linux/dma-mapping.h>
 #include <linux/jiffies.h>
 #include <linux/kernel.h>
 #include <linux/kref.h>
@@ -78,6 +79,9 @@ struct q6adm {
 	u32 topo_handle;
 	bool topo_pending;
 	bool topo_ready;
+	struct device *dma_dev;
+	void *topo_buf;
+	dma_addr_t topo_iova;
 };
 
 static struct q6adm *q6adm_ctx;
@@ -523,6 +527,37 @@ static int adm_wait_for_topo(struct q6adm *adm, const char *what)
 	return 0;
 }
 
+static struct device *adm_get_dma_dev(struct q6adm *adm)
+{
+	struct device_node *apr, *svc, *child, *dais = NULL;
+	struct platform_device *pdev;
+
+	if (adm->dma_dev)
+		return adm->dma_dev;
+
+	apr = of_get_parent(adm->dev->of_node);
+	if (!apr)
+		return NULL;
+
+	for_each_child_of_node(apr, svc)
+		for_each_child_of_node(svc, child)
+			if (!dais &&
+			    of_device_is_compatible(child, "qcom,q6asm-dais"))
+				dais = of_node_get(child);
+	of_node_put(apr);
+
+	if (!dais)
+		return NULL;
+
+	pdev = of_find_device_by_node(dais);
+	of_node_put(dais);
+	if (!pdev)
+		return NULL;
+
+	adm->dma_dev = &pdev->dev;
+	return adm->dma_dev;
+}
+
 static int adm_map_cal_regions(struct q6adm *adm, phys_addr_t paddr,
 			       size_t size)
 {
@@ -573,6 +608,8 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 	struct q6cal_block *cal_block = NULL;
 	struct apr_pkt *pkt;
 	phys_addr_t paddr;
+	dma_addr_t iova;
+	struct device *dma_dev;
 	size_t size;
 	int ret, pkt_size;
 	void *dsp_buf;
@@ -588,33 +625,42 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 	if (!size || !q6cal_block_data(cal_block))
 		return -EINVAL;
 
-	/*
-	 * The working ADM/ASM buffers are always low DDR, so hand the DSP a
-	 * copy below 4G instead of the HAL buffer, which may sit above it.
-	 */
-	dsp_buf = kmalloc(ALIGN(size, 4096), GFP_KERNEL | GFP_DMA);
-	if (!dsp_buf)
-		return -ENOMEM;
-	memcpy(dsp_buf, q6cal_block_data(cal_block), size);
-	paddr = virt_to_phys(dsp_buf);
-	dev_info(adm->dev, "custom topology paddr %pa (%zu bytes)\n",
-		 &paddr, size);
-	if (upper_32_bits(paddr)) {
-		dev_warn(adm->dev, "custom topology above 4G, not sending\n");
-		ret = -ERANGE;
-		goto err_buf;
+	dma_dev = adm_get_dma_dev(adm);
+	if (!dma_dev) {
+		dev_err(adm->dev, "no SMMU-backed DMA device for custom topology\n");
+		return -ENODEV;
 	}
+
+	ret = dma_set_mask_and_coherent(dma_dev, DMA_BIT_MASK(32));
+	if (ret) {
+		dev_err(adm->dev, "32-bit DMA mask not supported: %d\n", ret);
+		return ret;
+	}
+
+	if (adm->topo_buf) {
+		dsp_buf = adm->topo_buf;
+		iova = adm->topo_iova;
+	} else {
+		dsp_buf = dma_alloc_coherent(dma_dev, ALIGN(size, 4096),
+					    &iova, GFP_KERNEL);
+		if (!dsp_buf)
+			return -ENOMEM;
+		adm->topo_buf = dsp_buf;
+		adm->topo_iova = iova;
+		adm->topo_size = size;
+	}
+	memcpy(dsp_buf, q6cal_block_data(cal_block), size);
+	paddr = iova;
+	dev_info(adm->dev, "custom topology iova %pad size %zu\n", &iova, size);
 
 	ret = adm_map_cal_regions(adm, paddr, size);
 	if (ret)
-		goto err_buf;
+		return ret;
 
 	pkt_size = APR_HDR_SIZE + sizeof(*top);
 	p = kzalloc(pkt_size, GFP_KERNEL);
-	if (!p) {
-		ret = -ENOMEM;
-		goto err_buf;
-	}
+	if (!p)
+		return -ENOMEM;
 
 	pkt = p;
 	pkt->hdr.hdr_field = APR_HDR_FIELD(APR_MSG_TYPE_SEQ_CMD,
@@ -640,8 +686,6 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 		 &paddr, size, adm->topo_handle, ret);
 done:
 	kfree(p);
-err_buf:
-	kfree(dsp_buf);
 	return ret;
 }
 
