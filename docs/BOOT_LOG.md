@@ -2074,3 +2074,26 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   plain DSP rejection instead of a wedge.
 - Falsification: another wedge/reboot, or loss of normal playback.
 - Result: PENDING (build via CI).
+
+
+## P618-093 (send the ADM audproc/audvol PP calibration for null-topology COPPs)
+
+- Finding: P618-092 is a PASS for stability: clean boot, no ADM ADD and no
+  "ADM latched dead", ADM answers the V8 open (0x1036b) and the shared-mem
+  map (0x10323); the MiSound sound-effects activity opens with DMS running
+  and DlbDapEffectContext now receives EFFECT_PARAM_CPDP_VALUES updates (the
+  old getDapParameter crash is gone). Remaining gap: "cal type 11 send: -95".
+- Cause of -95: q6adm_send_pp_params_mem() refuses to send when the COPP was
+  opened with ADM_NULL_COPP_TOPOLOGY (0x10312), which is exactly the topology
+  this HAL requests. The 4.19 source has no such guard: send_adm_cal() sends
+  ADM_AUDPROC/PERSISTENT/AUDVOL for every copp (dsp_q6adm.c:2400-2460), and
+  the stock vendor module does the same.
+- Change (single): drop the null-topology guard in q6adm_send_pp_params_mem.
+- Hypothesis: the guard is a port artifact; with it gone the audproc block
+  (4624 B, ACDB-backed, mapped through SMMU IOVA and sent with the 4.19
+  SET_PP_PARAMS_V5 ABI) reaches the ADM and configures the DAP module of the
+  default COPP.
+- Prediction: "cal type 11 send: 0" (or a plain DSP error, no wedge), the
+  tablet stays up, and Dolby/MiSound toggles change the speaker output.
+- Falsification: a timeout/wedge, a reboot, or the toggles still do nothing.
+- Result: PENDING (build via CI).

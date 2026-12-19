@@ -412,11 +412,6 @@ static int q6adm_send_pp_params_mem(struct q6adm *adm, int port_id,
 	if (!copp)
 		return -EINVAL;
 
-	if (copp->topology == ADM_NULL_COPP_TOPOLOGY) {
-		ret = -EOPNOTSUPP;
-		goto put_copp;
-	}
-
 	pkt_size = sizeof(*params);
 	params = kzalloc(pkt_size, GFP_KERNEL);
 	if (!params) {
