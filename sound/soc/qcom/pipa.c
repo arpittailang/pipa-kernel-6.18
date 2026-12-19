@@ -69,6 +69,7 @@ static int pipa_hw_params(struct snd_pcm_substream *substream,
 {
 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
 	struct snd_soc_dai *cpu = snd_soc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *codec;
 	unsigned int slots[ARRAY_SIZE(tdm_map)];
 	int num, i, ret;
 
@@ -84,6 +85,24 @@ static int pipa_hw_params(struct snd_pcm_substream *substream,
 	ret = snd_soc_dai_set_channel_map(cpu, 0, NULL, num, slots);
 	if (ret)
 		return ret;
+
+	/*
+	 * The amps are I2S slave-only and latch the slot of their own
+	 * awinic,audio-channel, so they get the frame geometry here instead of
+	 * from the ACF firmware defaults.
+	 */
+	for_each_rtd_codec_dais(rtd, i, codec) {
+		ret = snd_soc_dai_set_tdm_slot(codec, 0, tdm_rx_mask,
+					      tdm_slots, tdm_slot_width);
+		if (ret)
+			return ret;
+		ret = snd_soc_dai_set_fmt(codec, SND_SOC_DAIFMT_DSP_A |
+					 SND_SOC_DAIFMT_NB_NF |
+					 SND_SOC_DAIFMT_CBC_CFC);
+		if (ret)
+			return ret;
+	}
+
 	dev_info(rtd->dev, "speaker TDM: %d slots of %d bits, mask 0x%x, %d channels\n",
 		 tdm_slots, tdm_slot_width, tdm_rx_mask, num);
 	return snd_soc_dai_set_sysclk(cpu, Q6AFE_LPASS_CLK_ID_TER_TDM_IBIT,
