@@ -1618,6 +1618,38 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   its device_provisioned wait loop (SELinux enforcing), leaving
   IDms/default unregistered and com.miui.misound crashing with
   "DolbyAudioEffect: set/get parameter error" when Sound settings opens.
+
+## P618-079 (custom ADM topology must be added before the COPP open)
+
+- Flashed c73b68d85: the topology cal now matched
+  (topology cal: ret=0 topology=0x1000a100 arg=0x10312), but the DSP rejected
+  the COPP device open with error[3]/error[2] on every retry and the speaker
+  went completely silent.  Reverted boot_b to the 6125c5121 image; sound is
+  back (user confirmed).
+- Cause: a custom COPP topology (0x1000a100 = MiSound, 0x10010315) must be
+  defined in the ADSP first.  4.19 q6adm does that with
+  ADM_CMD_ADD_TOPOLOGIES (send_adm_custom_topology) using an out-of-band
+  payload (mem_map_handle + physical address), fed by the custom topology
+  cal block.
+- The payload exists on this ROM: at boot the HAL sets
+  CORE_CUSTOM_TOPOLOGIES_CAL_TYPE (39) with a 5556-byte payload
+  (mem handle 37), plus ADM_CUST_TOPOLOGY (10), ASM_CUST_TOPOLOGY (14),
+  AFE_CUST_TOPOLOGY (24), ASM_TOPOLOGY (13), AFE_TOPOLOGY (23) and a
+  19508-byte AFE_COMMON_RX (16) block.  Our q6cal receives them but nothing
+  consumes type 39 yet.
+- Cal type numbers confirmed from the uapi enum: 9 ADM_TOPOLOGY,
+  10 ADM_CUST_TOPOLOGY, 11 ADM_AUDPROC, 12 ADM_AUDVOL, 13 ASM_TOPOLOGY,
+  14 ASM_CUST_TOPOLOGY, 15 ASM_AUDSTRM, 16 AFE_COMMON_RX, 21 AFE_HW_DELAY,
+  23 AFE_TOPOLOGY, 24 AFE_CUST_TOPOLOGY, 39 CORE_CUSTOM_TOPOLOGIES,
+  40 ADM_RTAC_AUDVOL.
+- Next: register type 39 in q6adm, map its buffer into ADSP space
+  (ADM_CMD_MEMORY_MAP_REGIONS, same physical-address model q6asm uses for
+  its PCM buffers), send ADM_CMD_ADD_TOPOLOGIES, then open the COPP with
+  the cal topology.  A failed cal-topology open must always retry with the
+  original topology so sound cannot be lost again.
+- The in-band vs memory-map question for ADM_CMD_SET_PP_PARAMS_V5 remains;
+  4.19 maps the 4624-byte audproc block as well.
+
   Starting the DMS service manually restores the app.  A durable fix is
   pending.
 
