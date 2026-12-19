@@ -1555,4 +1555,42 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   S24_3LE was consumed in 22.6 s (4/3 faster, 32-bit word assumption).
 - User confirmed the speaker sounds correct after the flash.
 
+## P618-077 (Dolby: HW DAP needs the DSP calibration path; SW DAP loads but stays bypassed)
+
+- Speaker loudness: the aw88261 driver defaulted to -22.5 dB
+  (AW88261_CTL_DEFAULT_VOL = half of max).  The vendor ACF Music profile
+  runs at SYSCTRL2=0x11 (~-2 dB), so the default was raised to ~-2.25 dB
+  (e3dfeecf6) after the user confirmed the louder level.
+- User confirms that on 4.19 Dolby only worked after the KSU module
+  Pipa_Primary_A2DP_DSP_Policy_Bridge_v1_1 (by mengguizzz).  Inspected it:
+  it bind-mounts a patched audio_policy_configuration.xml with pipa A2DP
+  ports/routes (44.1/48 kHz) and sets A2DP-offload props - a Bluetooth
+  offload policy bridge, not a speaker-path change.
+- Architecture on this ROM: AudioFlinger loads DAP_offload from
+  libhwdap.so (103 KB, flags "hardware acceleration: tunneled"); the DSP
+  does the DAP math.  The ADSP COPP needs the Dolby topology and ACDB
+  calibration, which the 4.19 techpack sent via msm-dolby-dap-config and
+  ADM PP params.  Mainline q6adm has no ACDB/PP-params path at all, so the
+  HW DAP cannot be made audible on this kernel without a substantial
+  calibration/topology port (the PICO 4 q6calibration driver is the known
+  model for that).
+- Software DAP experiment (runtime bind mount only, no persistent
+  change): the ROM ships the full SW DAP (libswdap.so, 2 MB, Dap2Process /
+  processQmf / hfra / dvlim) whose UUID is 6AB06DA4-C516-4611-8166-452799218539,
+  while libhwdap implements 9D4921DA-8225-4F29-AEFA-39537A04BCAA and
+  libswgamedap the DAP_game UUID.  A proxy effect (proxy uuid 9d4921da,
+  libhw=hwdap, libsw=swdap) loads, the SW DAP receives 62 DAX parameters
+  from the DMS service and processes buffers (~5 ms per 20 ms buffer), but
+  its pregain is driven to -2080 ("Bypass effect processing with extremely
+  small pregain") and toggling Dolby/Xiaomi Sound/EQ in the MiSound app
+  produced no audible change.  The 9d4921da entry also has to exist for the
+  framework, and the HyperOS app was built for the tunneled HW DAP.
+- MiSound (Dirac, libmisoundfx, 5b8e36a5-144a-4c38-b1d7-0002a5d5c51b)
+  likewise sends ACDB-style calibration to the DSP (topology/module/param
+  ids), so the DSP-tuned MiSound cannot work on mainline either -
+  matching menguizzz's assessment.  Neither engine is a kernel-only fix:
+  HW DAP/MiOS need the DSP calibration port, SW DAP needs framework/app
+  integration.
+
+
 
