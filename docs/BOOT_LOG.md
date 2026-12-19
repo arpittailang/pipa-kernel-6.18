@@ -1540,4 +1540,19 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   the tablet (not yet root-caused), and the COPP stays S24_LE while the stock
   AFE format was S32_LE (ADM rejected a 32-bit COPP here).
 
+## P618-076 (24-bit packed word size carried to the DSP: speaker audio clean)
+
+- Fix built on 5c1f25da7 ("ASoC: q6asm: carry sample word size in PCM media
+  format V4/V5") and flashed to boot_b (CI Image
+  992c7e55230e6fad1c642090ac19f2b070f66ad2de33829488b5740c72d2c3e8).
+- q6asm now sends ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V4 (0x1320C) or V5
+  (0x13222) for linear PCM, chosen by ac->q6asm->ainfo.api_version >= 2,
+  for both the stream-open dec/enc format id and the media-format/enc-cfg
+  blocks, and the payload carries sample_word_size (S16 16, S24_LE 32,
+  S24_3LE 24, S32 32) threaded from q6asm-dai hw_params.
+- Verified with the same 30 s files used for the P618-075 diagnosis:
+  long-s16 30.1 s and long-s243le 30.1 s for 30 s of audio.  Before the fix
+  S24_3LE was consumed in 22.6 s (4/3 faster, 32-bit word assumption).
+- User confirmed the speaker sounds correct after the flash.
+
 
