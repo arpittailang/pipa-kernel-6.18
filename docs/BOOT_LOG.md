@@ -1830,3 +1830,36 @@ sp opcode 0x10329 (default topology opens fine). So the DSP rejects
   (... is crashing, attempting a vendor restart) and init rebooted the
   device repeatedly. boot_b restored from the verified backup via fastboot;
   the tablet is stable again on the 13:41:12 UTC build.
+
+
+## P618-085 (PATH 1: send the ADM PP calibration out-of-band with the 4.19 ABI)
+
+- Deep research result: 4.19 sends the ADM_AUDPROC/AUDVOL cal blocks OUT OF
+  BAND: send_adm_cal_block() fills mem_hdr {data_payload_addr_lsw/msw,
+  mem_map_handle} and calls adm_set_pp_params(..., &mem_hdr, NULL,
+  payload_size) (dsp_q6adm.c:2199-2249, :1028-1098). Each cal block was
+  mapped at SET time and cal_block->map_data.q6map_handle was cached.
+- The 4.19 SET_PP_PARAMS_V5 wire layout is: apr_hdr, mem_hdr{addr_lsw,
+  addr_msw, mem_map_handle}, payload_size, param_data
+  (include_dsp_apr_audio-v2.h:623-647). Our port had {hdr, payload_size,
+  mem_hdr{handle, lsw, msw, size}, param_data}: wrong order plus an extra
+  field, so even in-band params were malformed, and the observed 4624-byte
+  audproc block also exceeds the APR/rpmsg message size (send failed -22).
+- Also parked: the type-10 custom topology route. This HAL never SETs cal
+  type 10 (only ALLOCATE), so ADM_CMD_ADD_TOPOLOGIES cannot be tested with
+  the block 4.19 actually consumes; type 39 wedges the ADM.
+- Hypothesis: the ADM/DAP calibration never reaches the DSP because the
+  audproc cal is sent in-band with the wrong ABI. With the 4.19 ABI and an
+  SMMU-IOVA out-of-band payload the ADM will accept it, and the Dolby
+  sound-effects page (which crashes on AudioEffect getParameter) will work.
+- Change (single): fix the ADM_CMD_SET_PP_PARAMS_V5 layout; send the ADM
+  audproc/audvol cal blocks out-of-band from a 16 KB dma_alloc_coherent()
+  buffer on the q6asm-dais apps_smmu device (SID 0x1801), mapped once with
+  ADM_CMD_SHARED_MEM_MAP_REGIONS (pool 3, property 0) and reused. Also
+  reverts P618-084's forced 0x1000a100 open back to the baseline guard
+  (the DAP is a module of the default COPP topology, not 0x1000a100).
+- Prediction: cal type 11 send: 0 (ADM acks SET_PP_PARAMS_V5), no wedge,
+  speaker keeps working; the Dolby EQ page stops crashing and Dolby/MiSound
+  toggles change the output.
+- Falsification: send still fails, the ADM wedges, or the crash persists.
+- Result: PENDING.

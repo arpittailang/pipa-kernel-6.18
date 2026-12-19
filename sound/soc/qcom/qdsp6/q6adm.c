@@ -73,6 +73,8 @@ struct q6adm {
 	spinlock_t copps_list_lock;
 	struct aprv2_ibasic_rsp_result_t result;
 	struct mutex lock;
+	struct mutex map_lock;
+	struct mutex pp_lock;
 	wait_queue_head_t matrix_map_wait;
 	wait_queue_head_t topo_wait;
 	int topo_stat;
@@ -82,6 +84,9 @@ struct q6adm {
 	struct device *dma_dev;
 	void *topo_buf;
 	dma_addr_t topo_iova;
+	void *pp_buf;
+	dma_addr_t pp_iova;
+	u32 pp_handle;
 };
 
 static struct q6adm *q6adm_ctx;
@@ -109,16 +114,15 @@ struct q6adm_session_map_node_v5 {
 } __packed;
 
 struct adm_mem_mapping_hdr {
-	u32 mem_map_handle;
 	u32 data_payload_addr_lsw;
 	u32 data_payload_addr_msw;
-	u32 mem_map_size;
+	u32 mem_map_handle;
 } __packed;
 
 struct adm_cmd_set_pp_params {
 	struct apr_hdr hdr;
-	u32 payload_size;
 	struct adm_mem_mapping_hdr mem_hdr;
+	u32 payload_size;
 	u8 param_data[];
 } __packed;
 
@@ -148,6 +152,7 @@ struct adm_cmd_set_topologies {
 } __packed;
 
 static void q6adm_free_copp(struct kref *ref);
+static int adm_map_pp_cal(struct q6adm *adm, const void *data, size_t size);
 
 static struct q6copp *q6adm_find_copp(struct q6adm *adm, int port_idx,
 				  int copp_idx)
@@ -282,6 +287,55 @@ static int q6adm_send_pp_params(struct q6adm *adm, int port_id, int copp_idx,
 	params->hdr.opcode = ADM_CMD_SET_PP_PARAMS_V5;
 	params->payload_size = param_size;
 	memcpy(params->param_data, param_data, param_size);
+
+	ret = q6adm_apr_send_copp_pkt(adm, copp, (struct apr_pkt *)params, 0);
+	kfree(params);
+put_copp:
+	kref_put(&copp->refcount, q6adm_free_copp);
+
+	return ret;
+}
+
+static int q6adm_send_pp_params_mem(struct q6adm *adm, int port_id,
+				   int copp_idx, dma_addr_t addr, u32 handle,
+				   u32 size)
+{
+	struct adm_cmd_set_pp_params *params;
+	struct q6copp *copp;
+	int afe_port;
+	u32 pkt_size;
+	int ret;
+
+	if (!addr || !handle || !size)
+		return -EINVAL;
+
+	afe_port = q6afe_get_port_id(port_id);
+	if (afe_port < 0)
+		return -EINVAL;
+
+	copp = q6adm_find_copp(adm, port_id, copp_idx);
+	if (!copp)
+		return -EINVAL;
+
+	pkt_size = sizeof(*params);
+	params = kzalloc(pkt_size, GFP_KERNEL);
+	if (!params) {
+		ret = -ENOMEM;
+		goto put_copp;
+	}
+
+	params->hdr.hdr_field = APR_HDR_FIELD(APR_MSG_TYPE_SEQ_CMD,
+					      APR_HDR_LEN(APR_HDR_SIZE),
+					      APR_PKT_VER);
+	params->hdr.pkt_size = pkt_size;
+	params->hdr.src_port = afe_port;
+	params->hdr.dest_port = copp->id;
+	params->hdr.token = port_id << 16 | copp_idx;
+	params->hdr.opcode = ADM_CMD_SET_PP_PARAMS_V5;
+	params->mem_hdr.data_payload_addr_lsw = lower_32_bits(addr);
+	params->mem_hdr.data_payload_addr_msw = upper_32_bits(addr);
+	params->mem_hdr.mem_map_handle = handle;
+	params->payload_size = size;
 
 	ret = q6adm_apr_send_copp_pkt(adm, copp, (struct apr_pkt *)params, 0);
 	kfree(params);
@@ -425,12 +479,20 @@ static int adm_send_cal_to_dsp(struct q6cal_block *cal_block, void *data)
 	struct adm_cal_ctx *ctx = data;
 	size_t size = q6cal_block_size(cal_block);
 	void *kvaddr = q6cal_block_data(cal_block);
+	int ret;
 
 	if (!kvaddr || !size || size > q6cal_block_map_size(cal_block))
 		return -EINVAL;
 
-	return q6adm_send_pp_params(ctx->adm, ctx->port_id, ctx->copp_idx,
-				    kvaddr, size);
+	mutex_lock(&ctx->adm->pp_lock);
+	ret = adm_map_pp_cal(ctx->adm, kvaddr, size);
+	if (!ret)
+		ret = q6adm_send_pp_params_mem(ctx->adm, ctx->port_id,
+					       ctx->copp_idx,
+					       ctx->adm->pp_iova,
+					       ctx->adm->pp_handle, size);
+	mutex_unlock(&ctx->adm->pp_lock);
+	return ret;
 }
 
 static int adm_read_topology_cal(struct q6cal_block *cal_block, void *data)
@@ -554,12 +616,15 @@ static struct device *adm_get_dma_dev(struct q6adm *adm)
 	if (!pdev)
 		return NULL;
 
+	if (dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32)))
+		return NULL;
+
 	adm->dma_dev = &pdev->dev;
 	return adm->dma_dev;
 }
 
 static int adm_map_cal_regions(struct q6adm *adm, phys_addr_t paddr,
-			       size_t size)
+			       size_t size, u32 *handle)
 {
 	struct adm_cmd_shared_mem_map_regions *cmd;
 	struct adm_shared_map_region_payload *region;
@@ -590,16 +655,49 @@ static int adm_map_cal_regions(struct q6adm *adm, phys_addr_t paddr,
 	region->shm_addr_msw = upper_32_bits(paddr);
 	region->mem_size_bytes = size;
 
+	mutex_lock(&adm->map_lock);
 	adm->topo_stat = -1;
 	ret = apr_send_pkt(adm->apr, pkt);
 	if (ret < 0) {
 		dev_err(adm->dev, "map regions send failed %d\n", ret);
-		goto done;
+		goto unlock;
 	}
 	ret = adm_wait_for_topo(adm, "map regions");
-done:
+	if (!ret && handle)
+		*handle = adm->topo_handle;
+unlock:
+	mutex_unlock(&adm->map_lock);
 	kfree(p);
 	return ret;
+}
+
+#define ADM_PP_BUF_SIZE (16 * 1024)
+
+static int adm_map_pp_cal(struct q6adm *adm, const void *data, size_t size)
+{
+	struct device *dma_dev;
+
+	if (size > ADM_PP_BUF_SIZE)
+		return -E2BIG;
+
+	dma_dev = adm_get_dma_dev(adm);
+	if (!dma_dev)
+		return -ENODEV;
+
+	if (!adm->pp_buf) {
+		adm->pp_buf = dma_alloc_coherent(dma_dev, ADM_PP_BUF_SIZE,
+						&adm->pp_iova, GFP_KERNEL);
+		if (!adm->pp_buf)
+			return -ENOMEM;
+	}
+
+	memcpy(adm->pp_buf, data, size);
+
+	if (adm->pp_handle)
+		return 0;
+
+	return adm_map_cal_regions(adm, adm->pp_iova, ADM_PP_BUF_SIZE,
+				   &adm->pp_handle);
 }
 
 static int adm_add_custom_topologies(struct q6adm *adm)
@@ -643,12 +741,6 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 		return -ENODEV;
 	}
 
-	ret = dma_set_mask_and_coherent(dma_dev, DMA_BIT_MASK(32));
-	if (ret) {
-		dev_err(adm->dev, "32-bit DMA mask not supported: %d\n", ret);
-		return ret;
-	}
-
 	if (adm->topo_buf) {
 		dsp_buf = adm->topo_buf;
 		iova = adm->topo_iova;
@@ -664,7 +756,7 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 	paddr = iova;
 	dev_info(adm->dev, "custom topology iova %pad size %zu\n", &iova, size);
 
-	ret = adm_map_cal_regions(adm, paddr, size);
+	ret = adm_map_cal_regions(adm, paddr, size, &adm->topo_handle);
 	if (ret)
 		return ret;
 
@@ -1072,11 +1164,8 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 
 	cal_topology = adm_get_cal_topology(adm, port_id, path, app_type,
 					   acdb_id, rate, topology);
-	/*
-	 * The ACDB topology is already known to the DSP; try it directly.
-	 * A rejected open falls back to the requested topology below.
-	 */
-	if (cal_topology)
+	/* Only use a custom topology once the ADSP has accepted it. */
+	if (adm->topo_ready)
 		topology = cal_topology;
 
 	copp = q6adm_find_matching_copp(adm, port_id, topology, perf_mode,
@@ -1289,6 +1378,8 @@ static int q6adm_probe(struct apr_device *adev)
 	q6adm_ctx = adm;
 	q6core_get_svc_api_info(adev->svc_id, &adm->ainfo);
 	mutex_init(&adm->lock);
+	mutex_init(&adm->map_lock);
+	mutex_init(&adm->pp_lock);
 	init_waitqueue_head(&adm->matrix_map_wait);
 	init_waitqueue_head(&adm->topo_wait);
 
