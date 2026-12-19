@@ -42,7 +42,7 @@ struct q6afe_dai_data {
 static int tdm_sync_mode = -1;
 static int tdm_sync_src = -1;
 static int tdm_data_align = -1;
-static int tdm_bit_width = -1;
+static int tdm_bit_width = 32;
 static int tdm_data_format = -1;
 static int tdm_invert_sync = -1;
 static int tdm_data_delay = -1;

@@ -861,7 +861,12 @@ static int aw88261_hw_params(struct snd_pcm_substream *substream,
 		return -EINVAL;
 	}
 
-	switch (params_width(params)) {
+	/*
+	 * The slot width on the wire decides how many bits the amp has to
+	 * shift per slot; the physical width (32 for S24_LE) matches the
+	 * ACF-tuned I2SFS value.
+	 */
+	switch (params_physical_width(params)) {
 	case 16:
 		aw88261->fs_value = AW88261_I2SFS_16_BITS_VALUE;
 		break;
@@ -875,8 +880,8 @@ static int aw88261_hw_params(struct snd_pcm_substream *substream,
 		aw88261->fs_value = AW88261_I2SFS_32_BITS_VALUE;
 		break;
 	default:
-		dev_err(aw88261->aw_pa->dev, "unsupported bit width %d\n",
-			params_width(params));
+		dev_err(aw88261->aw_pa->dev, "unsupported physical bit width %d\n",
+			params_physical_width(params));
 		return -EINVAL;
 	}
 

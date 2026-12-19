@@ -61,11 +61,12 @@ static int pipa_fixup(struct snd_soc_pcm_runtime *rtd,
 		channels->min = channels->max = 2;
 	snd_mask_none(format);
 	/*
-	 * The stock speaker path configures TERT_TDM_RX_0 with S32_LE
-	 * (Channels=Four), so the AFE runs 32-bit slots and the amp firmware
-	 * sees the 32-bit frame it was tuned for.
+	 * Keep the COPP at the HAL's 24-bit S24_LE stream; the AFE TDM port
+	 * itself runs 32-bit slots (tdm_bit_width), like the stock
+	 * TERT_TDM_RX_0 Format=S32_LE control.  A 32-bit backend PCM is
+	 * rejected by the ADM.
 	 */
-	snd_mask_set_format(format, SNDRV_PCM_FORMAT_S32_LE);
+	snd_mask_set_format(format, SNDRV_PCM_FORMAT_S24_LE);
 	return 0;
 }
 
