@@ -1592,5 +1592,35 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   HW DAP/MiOS need the DSP calibration port, SW DAP needs framework/app
   integration.
 
+## P618-078 (calibration port: HAL cal traffic captured; matching keys identified)
+
+- On 6125c5121 (q6cal with mem_handle/mismatch logging) the vendor HAL opens
+  /dev/msm_audio_cal (fd on the 32-bit HAL process) and drives the AUDIO_*
+  ioctls: ALLOCATE (cmd 200) for many cal types at 13 s, then SET (203) with
+  the payload memory handle and cal_size, e.g.
+  cal_type 11 mem=21 cal_size=4624, cal_type 9 (topology) topo id only,
+  cal_type 16 mem=27 cal_size=19508, cal_type 12 cal_size=0.
+- ADM cal blocks stored by the HAL carry real routing keys while the
+  mainline ADM open only knows path/sample rate:
+  topology blk(p=0 a=69937 acdb=10011 sr=0 topo=0x1000a100) and
+  blk(p=1 a=69938 acdb=102 sr=0 topo=0x10010315);
+  audproc blk(p=0 a=69937 acdb=10011 sr=48000 size=4624) and
+  blk(p=1 a=69938 acdb=102 sr=8000 size=1132);
+  ctx at open: p=0 a=0 acdb=0 sr=48000.
+- c73b68d85 treats app_type/acdb_id 0 in the open context as wildcards,
+  ignores sample_rate 0 on topology blocks, and only marks a block stale
+  when the DSP send succeeded.  This should select the speaker topology
+  0x1000a100 and the 4624-byte audproc block for the TERT TDM RX COPP.
+- Known open risks: ADM_CMD_SET_PP_PARAMS_V5 is sent in-band (4.19 used the
+  memory-map path for large blocks), and custom COPP topologies may also
+  need ADM_CMD_ADD_TOPOLOGIES if the ADSP firmware does not know them.
+- Also observed: the ROM's pipa-dolby-hal-bridge service can stay stuck in
+  its device_provisioned wait loop (SELinux enforcing), leaving
+  IDms/default unregistered and com.miui.misound crashing with
+  "DolbyAudioEffect: set/get parameter error" when Sound settings opens.
+  Starting the DMS service manually restores the app.  A durable fix is
+  pending.
+
+
 
 
