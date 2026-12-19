@@ -592,13 +592,18 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 	 * The working ADM/ASM buffers are always low DDR, so hand the DSP a
 	 * copy below 4G instead of the HAL buffer, which may sit above it.
 	 */
-	dsp_buf = kmalloc(ALIGN(size, 4096), GFP_KERNEL | GFP_DMA32);
+	dsp_buf = kmalloc(ALIGN(size, 4096), GFP_KERNEL | GFP_DMA);
 	if (!dsp_buf)
 		return -ENOMEM;
 	memcpy(dsp_buf, q6cal_block_data(cal_block), size);
 	paddr = virt_to_phys(dsp_buf);
 	dev_info(adm->dev, "custom topology paddr %pa (%zu bytes)\n",
 		 &paddr, size);
+	if (upper_32_bits(paddr)) {
+		dev_warn(adm->dev, "custom topology above 4G, not sending\n");
+		ret = -ERANGE;
+		goto err_buf;
+	}
 
 	ret = adm_map_cal_regions(adm, paddr, size);
 	if (ret)
