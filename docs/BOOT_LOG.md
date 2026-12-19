@@ -2034,3 +2034,43 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
 - Falsification: a wedge without the latch/dump firing, or any regression in
   normal playback.
 - Result: PENDING (build via CI).
+
+
+- RESULT: MIXED (evidence captured, tablet still rebooted). The build booted
+  and pstore (console-ramoops) shows exactly the intended trail:
+  	add topologies timed out
+  	ADM latched dead after Add topologies (status -110), no further ADM commands this boot
+  	Failed to close copp -19
+  then "watchdog: Watchdog detected hard LOCKUP" ~10 s later and a reboot
+  loop (uptime 0 min on reconnect). So the ADD path still fires on every
+  boot (the HAL SETs cal type 39 at init), the latch prevents further pokes
+  but cannot prevent the lockup that follows the wedged ADM, and the new
+  DMS KSU module (started at 8 s) made the first COPP open happen at boot
+  instead of at first playback. The DMS module was disabled again and the
+  tablet is expected to idle-stable until the ADD path is removed.
+
+
+## P618-092 (remove the non-stock ADM ADD_TOPOLOGIES and topology substitution)
+
+- Finding (P618-090/091): the stock 4.19 stack never sends
+  ADM_CMD_ADD_TOPOLOGIES (opcode absent from every stock audio module) and
+  never substitutes the ACDB topology in adm_open (no such logic in the
+  4.19 source). Cal type 39 maps to ADM_AUDPROC_CAL in the stock vendor
+  kernel, not to the custom topology slot. Our port did both, and every
+  attempt to send ADD wedged the ADM (P618-082/084/089/091).
+- Change (single): remove adm_add_custom_topologies(), adm_filter_topology(),
+  the cal-topology substitution (adm_get_cal_topology and its match/read
+  helpers), the topo_pending/topo_ready state and buffers, and the
+  ADM_CMD_ADD_TOPOLOGIES response case; register cal type 39 as a plain
+  calibration block (adm_set_cal, like the other ADM cal types) and drop the
+  topo_ready gate that suppressed ADM audproc/audvol sends. The P618-091
+  dead latch and event dump stay.
+- Hypothesis: the ADM wedge is caused only by the non-stock ADD packet (and
+  the bogus 0x1000a100 open); without them the ADM behaves as stock and the
+  audproc/audvol PP calibration can be delivered normally.
+- Prediction: clean boot, no "ADM latched dead" and no watchdog; speaker
+  playback works; MiSound sound-effects page opens without the Dolby crash
+  (with the DMS userspace module), and cal type 11/39 sends report 0 or a
+  plain DSP rejection instead of a wedge.
+- Falsification: another wedge/reboot, or loss of normal playback.
+- Result: PENDING (build via CI).

@@ -35,7 +35,6 @@
 #define ADM_CMD_SHARED_MEM_MAP_REGIONS	0x00010322
 #define ADM_CMDRSP_SHARED_MEM_MAP_REGIONS 0x00010323
 #define ADM_CMD_SHARED_MEM_UNMAP_REGIONS	0x00010324
-#define ADM_CMD_ADD_TOPOLOGIES		0x00010335
 #define ADSP_MEMORY_MAP_SHMEM8_4K_POOL	3
 
 #define TIMEOUT_MS 1000
@@ -43,7 +42,6 @@
 #define INVALID_COPP_ID 0xFF
 #define ADSP_ADM_API_VERSION_V3 3
 #define ADM_NULL_COPP_TOPOLOGY 0x00010312
-#define ADM_MISOUND_TOPOLOGY_ID 0x1000a100
 /* Definition for a legacy device session. */
 #define ADM_LEGACY_DEVICE_SESSION	0
 #define ADM_MATRIX_ID_AUDIO_RX		0
@@ -94,12 +92,7 @@ struct q6adm {
 	wait_queue_head_t topo_wait;
 	int topo_stat;
 	u32 topo_handle;
-	bool topo_pending;
-	bool topo_ready;
 	struct device *dma_dev;
-	void *topo_buf;
-	dma_addr_t topo_iova;
-	size_t topo_cap;
 	void *pp_buf;
 	dma_addr_t pp_iova;
 	u32 pp_handle;
@@ -180,13 +173,6 @@ struct adm_cmd_shared_mem_map_regions {
 	u16 mem_pool_id;
 	u16 num_regions;
 	u32 property_flag;
-} __packed;
-
-struct adm_cmd_set_topologies {
-	u32 payload_addr_lsw;
-	u32 payload_addr_msw;
-	u32 mem_map_handle;
-	u32 payload_size;
 } __packed;
 
 static void q6adm_free_copp(struct kref *ref);
@@ -568,26 +554,6 @@ static bool adm_match_audvol_cal(struct q6cal_block *cal_block, void *data)
 				  info->acdb_id, 0, false);
 }
 
-static bool adm_match_topology_cal(struct q6cal_block *cal_block, void *data)
-{
-	struct audio_cal_info_adm_top *info = q6cal_block_info(cal_block);
-	struct adm_cal_ctx *ctx = data;
-	bool match;
-
-	if (!info)
-		return false;
-
-	match = adm_cal_keys_match(ctx, info->path, info->app_type,
-				   info->acdb_id, info->sample_rate, false);
-	if (!match)
-		dev_info(ctx->adm->dev,
-			 "topology miss: blk(p=%d a=%d acdb=%d sr=%d topo=0x%x) ctx(p=%d a=%d acdb=%d sr=%d)\n",
-			 info->path, info->app_type, info->acdb_id,
-			 info->sample_rate, info->topology, ctx->path,
-			 ctx->app_type, ctx->acdb_id, ctx->sample_rate);
-	return match;
-}
-
 static int adm_send_cal_to_dsp(struct q6cal_block *cal_block, void *data)
 {
 	struct adm_cal_ctx *ctx = data;
@@ -598,10 +564,6 @@ static int adm_send_cal_to_dsp(struct q6cal_block *cal_block, void *data)
 	if (!kvaddr || !size || size > q6cal_block_map_size(cal_block))
 		return -EINVAL;
 
-	/* Never feed a calibration to an ADM that has not accepted it. */
-	if (!ctx->adm->topo_ready)
-		return -EOPNOTSUPP;
-
 	mutex_lock(&ctx->adm->pp_lock);
 	ret = adm_map_pp_cal(ctx->adm, kvaddr, size);
 	if (!ret)
@@ -611,18 +573,6 @@ static int adm_send_cal_to_dsp(struct q6cal_block *cal_block, void *data)
 					       ctx->adm->pp_handle, size);
 	mutex_unlock(&ctx->adm->pp_lock);
 	return ret;
-}
-
-static int adm_read_topology_cal(struct q6cal_block *cal_block, void *data)
-{
-	struct audio_cal_info_adm_top *info = q6cal_block_info(cal_block);
-	struct adm_cal_ctx *ctx = data;
-
-	if (!info)
-		return -EINVAL;
-
-	ctx->topology = info->topology;
-	return 0;
 }
 
 static void adm_send_cal_type(struct q6adm *adm, int32_t cal_type,
@@ -653,41 +603,6 @@ static void adm_send_cal(struct q6adm *adm, int port_id, int copp_idx,
 	adm_send_cal_type(adm, ADM_AUDPROC_PERSISTENT_CAL_TYPE,
 			  adm_match_audproc_cal, &ctx);
 	adm_send_cal_type(adm, ADM_AUDVOL_CAL_TYPE, adm_match_audvol_cal, &ctx);
-}
-
-static int adm_get_cal_topology(struct q6adm *adm, int port_id, int path,
-				int app_type, int acdb_id, int sample_rate,
-				int topology)
-{
-	struct adm_cal_ctx ctx = {
-		.adm = adm,
-		.port_id = port_id,
-		.path = adm_get_cal_path(path),
-		.app_type = app_type,
-		.acdb_id = acdb_id,
-		.sample_rate = sample_rate,
-	};
-	int ret;
-
-	ret = q6cal_process_block(ADM_TOPOLOGY_CAL_TYPE, adm_match_topology_cal,
-				  adm_read_topology_cal, &ctx, false);
-	dev_info(adm->dev, "topology cal: ret=%d topology=0x%x arg=0x%x\n",
-		 ret, ctx.topology, topology);
-	if (!ret && ctx.topology)
-		return ctx.topology;
-
-	return topology;
-}
-
-static bool adm_match_any_block(struct q6cal_block *cal_block, void *data)
-{
-	return q6cal_block_size(cal_block) > 0;
-}
-
-static int adm_capture_block(struct q6cal_block *cal_block, void *data)
-{
-	*(struct q6cal_block **)data = cal_block;
-	return 0;
 }
 
 static int adm_wait_for_topo(struct q6adm *adm, const char *what)
@@ -825,164 +740,6 @@ static int adm_map_pp_cal(struct q6adm *adm, const void *data, size_t size)
 				   &adm->pp_handle);
 }
 
-static int adm_filter_topology(struct q6adm *adm, const void *src,
-			       size_t src_size, void **out, size_t *out_size)
-{
-	const u32 *in = src;
-	size_t words = src_size / sizeof(u32);
-	size_t off = 1, dlen = sizeof(u32);
-	u32 count = 0, n, i;
-	u32 *dst;
-
-	if (!words)
-		return -EINVAL;
-
-	n = in[0];
-	dst = kzalloc(src_size, GFP_KERNEL);
-	if (!dst)
-		return -ENOMEM;
-
-	for (i = 0; i < n; i++) {
-		size_t rwords;
-		u32 npairs;
-
-		if (off + 4 > words)
-			break;
-		npairs = in[off + 3];
-		rwords = 4 + (size_t)npairs * 2;
-		if (rwords > words - off)
-			break;
-		if (in[off + 1] == ADM_MISOUND_TOPOLOGY_ID) {
-			memcpy((u8 *)dst + dlen, &in[off],
-			       rwords * sizeof(u32));
-			dlen += rwords * sizeof(u32);
-			count++;
-		}
-		off += rwords;
-	}
-	dst[0] = count;
-	if (!count) {
-		kfree(dst);
-		dev_warn(adm->dev, "custom topology: no MiSound record in %u\n",
-			 n);
-		return -ENOENT;
-	}
-
-	dev_info(adm->dev, "custom topology: %u records scanned, kept %u (%zu bytes)\n",
-		 n, count, dlen);
-	*out = dst;
-	*out_size = dlen;
-	return 0;
-}
-
-static int adm_add_custom_topologies(struct q6adm *adm)
-{
-	struct adm_cmd_set_topologies *top;
-	struct q6cal_block *cal_block = NULL;
-	struct apr_pkt *pkt;
-	phys_addr_t paddr;
-	dma_addr_t iova;
-	struct device *dma_dev;
-	size_t size;
-	int ret, pkt_size;
-	void *dsp_buf;
-	void *topo;
-	void *p;
-
-	if (adm_unusable(adm))
-		return -ENODEV;
-
-	ret = q6cal_process_block(CORE_CUSTOM_TOPOLOGIES_CAL_TYPE,
-				  adm_match_any_block, adm_capture_block,
-				  &cal_block, false);
-	if (ret || !cal_block)
-		return ret ? ret : -ENOENT;
-
-	ret = adm_filter_topology(adm, q6cal_block_data(cal_block),
-				  q6cal_block_size(cal_block), &topo, &size);
-	if (ret)
-		return ret;
-
-	dma_dev = adm_get_dma_dev(adm);
-	if (!dma_dev) {
-		kfree(topo);
-		dev_err(adm->dev, "no SMMU-backed DMA device for custom topology\n");
-		return -ENODEV;
-	}
-
-	if (adm->topo_buf && size > adm->topo_cap) {
-		kfree(topo);
-		return -E2BIG;
-	}
-
-	if (!adm->topo_buf) {
-		dsp_buf = dma_alloc_coherent(dma_dev, ALIGN(size, 4096),
-					    &iova, GFP_KERNEL);
-		if (!dsp_buf) {
-			kfree(topo);
-			return -ENOMEM;
-		}
-		adm->topo_buf = dsp_buf;
-		adm->topo_iova = iova;
-		adm->topo_cap = size;
-	}
-	memcpy(adm->topo_buf, topo, size);
-	kfree(topo);
-	paddr = adm->topo_iova;
-	dev_info(adm->dev, "custom topology iova %pad size %zu\n",
-		 &adm->topo_iova, size);
-
-	ret = adm_map_cal_regions(adm, paddr, size, &adm->topo_handle);
-	if (ret)
-		return ret;
-
-	pkt_size = APR_HDR_SIZE + sizeof(*top);
-	p = kzalloc(pkt_size, GFP_KERNEL);
-	if (!p)
-		return -ENOMEM;
-
-	pkt = p;
-	pkt->hdr.hdr_field = APR_HDR_FIELD(APR_MSG_TYPE_SEQ_CMD,
-					  APR_HDR_LEN(APR_HDR_SIZE),
-					  APR_PKT_VER);
-	pkt->hdr.pkt_size = pkt_size;
-	pkt->hdr.token = 0;
-	pkt->hdr.opcode = ADM_CMD_ADD_TOPOLOGIES;
-	top = p + APR_HDR_SIZE;
-	top->payload_addr_lsw = lower_32_bits(paddr);
-	top->payload_addr_msw = upper_32_bits(paddr);
-	top->mem_map_handle = adm->topo_handle;
-	top->payload_size = size;
-
-	adm->topo_stat = -1;
-	ret = apr_send_pkt(adm->apr, pkt);
-	if (ret < 0) {
-		dev_err(adm->dev, "add topologies send failed %d\n", ret);
-		goto done;
-	}
-	ret = adm_wait_for_topo(adm, "add topologies");
-	dev_info(adm->dev, "custom topologies sent: paddr=%pa size=%zu handle=%u ret=%d\n",
-		 &paddr, size, adm->topo_handle, ret);
-done:
-	kfree(p);
-	return ret;
-}
-
-static int adm_set_custom_topology_cal(int32_t cal_type, size_t data_size,
-				       void *data)
-{
-	int ret = q6cal_set_cal(data_size, data, cal_type, 0, NULL);
-
-	if (ret < 0) {
-		dev_err(q6adm_ctx->dev, "set cal failed for type %d: %d\n",
-			cal_type, ret);
-		return ret;
-	}
-
-	q6adm_ctx->topo_pending = true;
-	return 0;
-}
-
 static int adm_alloc_cal(int32_t cal_type, size_t data_size, void *data)
 {
 	int ret = q6cal_alloc_cal(data_size, data, cal_type, 0, NULL);
@@ -1054,7 +811,7 @@ static struct q6cal_registration adm_cal_registrations[] = {
 		.cal_type = CORE_CUSTOM_TOPOLOGIES_CAL_TYPE,
 		.alloc = adm_alloc_cal,
 		.dealloc = adm_dealloc_cal,
-		.set_cal = adm_set_custom_topology_cal,
+		.set_cal = adm_set_cal,
 		.get_cal = adm_get_cal,
 	},
 };
@@ -1144,10 +901,6 @@ static int q6adm_callback(struct apr_device *adev, struct apr_resp_pkt *data)
 		case ADM_CMD_MATRIX_MAP_ROUTINGS_V5:
 			adm->result = *result;
 			wake_up(&adm->matrix_map_wait);
-			break;
-		case ADM_CMD_ADD_TOPOLOGIES:
-			adm->topo_stat = result->status;
-			wake_up(&adm->topo_wait);
 			break;
 
 		default:
@@ -1378,7 +1131,6 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 	unsigned long flags;
 	int ret = 0;
 	int default_topology = topology;
-	int cal_topology;
 
 	if (port_id < 0 || port_id >= AFE_MAX_PORTS) {
 		dev_err(dev, "Invalid port_id %d\n", port_id);
@@ -1389,21 +1141,6 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 		dev_err(dev, "ADM is dead, refusing to open\n");
 		return ERR_PTR(-ENODEV);
 	}
-
-	if (adm->topo_pending) {
-		/* One attempt per boot: never retry a timing out ADD. */
-		adm->topo_pending = false;
-		ret = adm_add_custom_topologies(adm);
-		if (!ret)
-			adm->topo_ready = true;
-		else
-			dev_warn(adm->dev, "custom topology failed %d\n", ret);
-	}
-
-	cal_topology = adm_get_cal_topology(adm, port_id, path, app_type,
-					   acdb_id, rate, topology);
-	if (cal_topology)
-		topology = cal_topology;
 
 	copp = q6adm_find_matching_copp(adm, port_id, topology, perf_mode,
 				      rate, channel_mode, bit_width, app_type);
