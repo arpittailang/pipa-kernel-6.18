@@ -1450,3 +1450,46 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   32-bit TDM slots vs the amp ACF profile expectation, the upstream aw88261
   driver never programming awinic,audio-channel (vendor driver did), or amp
   gain at 0 dB clipping.
+
+## P618-072 (speaker static root cause: amps latch 4 slots, AFE fed 2; amp ACF decoded)
+
+- The stock ACF (aw882xx_acf.bin, parsed offline from the aw88395 container)
+  shows per-amp I2SCTRL2 = 0x3000/0x3111/0x3222/0x3333, i.e. SLOT_NUM = TDM4S
+  and RXL = RXR = the amp's own awinic,audio-channel (0..3).  I2SCTRL1 =
+  0x34e8/0x38e8: Philips mode, I2SFS = 32 bits, I2SBCK = 64FS, I2SSR = 48 kHz.
+  So the amps always expected four filled slots.  With only two active AFE
+  channels the amps on slots 2/3 read empty/garbage data - the CRT-style
+  static.  Feeding four channels (tdm_channels=4, tdm_rx_mask=0xf) made the
+  beep clean.
+- The upstream aw88261 DAI had no hw_params/set_fmt/set_tdm_slot at all, so
+  the ACF values were never adapted to the stream.  Ported the upstream
+  syspll configuration and DAI ops (upstream has a May 2026 series by Val
+  Packett that adds exactly this, validated on xiaomi-pipa), each amp is
+  latched on its DT channel wrapped onto the active slots, and the volume
+  mapping now matches upstream with a -45 dB default instead of 0 dB.
+
+## P618-073 (HAL frontend is S24_3LE and must stay advertised)
+
+- Kprobe + logging showed the vendor HAL opens the playback FE as
+  S24_3LE (fmt=32, frame_bits=48, 2ch).  Removing S24_3LE from the
+  q6asm playback FE formats made the HAL fail every pcm open
+  ("cannot set hw params: Invalid argument") and the speaker went
+  completely silent, so the HAL does not fall back to another format.
+  The removal was reverted; the DSP plays packed 24-bit data (a 4ch
+  S24_3LE tone played 3 of 4 channels fine).
+
+## P618-074 (match the stock TDM port: 4 slots/4 ch, 32-bit slots, invert+delay)
+
+- Stock live DT for TERT TDM: sync-src 1, invert-sync 1, data-delay 1,
+  data-align empty, tdm-max-slots 4.  The stock speaker mixer path
+  (mixer_paths_overlay_static.xml) sets TERT_TDM_RX_0 Channels=Four,
+  Format=S32_LE, SampleRate=KHZ_48, and kona_tdm_snd_hw_params used
+  4 slots x 32 bits with mask 0xf.
+- q6tdm_hw_params now forwards invert-sync/data-delay (knobs
+  tdm_invert_sync/tdm_data_delay, default from DT = 1/1) and the AFE bit
+  width defaults to 32.  The backend PCM/COPP stays S24_LE: a 32-bit
+  backend PCM is rejected by the ADM (DSP error 1/2), the S32_LE stock
+  control is the AFE port format, not the COPP.
+- With this configuration (4 slots, mask 0xf, 4 channels, bit width 32,
+  invert 1, delay 1, amp I2SFS 32) the four-tone test is clean.
+
