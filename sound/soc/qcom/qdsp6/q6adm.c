@@ -113,6 +113,8 @@ struct adm_param_hdr {
 	u16 param_size;
 } __packed;
 
+static void q6adm_free_copp(struct kref *ref);
+
 static struct q6copp *q6adm_find_copp(struct q6adm *adm, int port_idx,
 				  int copp_idx)
 {
