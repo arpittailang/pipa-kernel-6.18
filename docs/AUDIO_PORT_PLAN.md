@@ -59,20 +59,47 @@ match the vendor userspace contract with upstream 6.18 drivers.
    com.miui.misound, and the A2DP policy bridge zip is labelled the
    user-validated Dolby BT fix by `port_vendor/build.prop:397` itself.
 
-## 24-bit packed PCM word size (P618-075, root-caused, fix pending)
+## 24-bit packed PCM word size (P618-075/076, fixed and verified)
 
 The HAL always opens the FE as S24_3LE (3-byte packed).  The 4.19 vendor
 driver (techpack msm-pcm-q6-v2.c) passed both bits_per_sample and
 sample_word_size (24/24 for S24_3LE) to the ASM media-format V4/V5 and
 enc-cfg V4/V5 commands, and opened the stream with the matching V4/V5 ids.
-The 6.18 mainline q6asm only implements the V2 media format, which has no
-word-size field, so the DSP assumes 32-bit words and misreads packed 24-bit
-data (measured 4/3 consumption speed).  The port is to add the V4/V5 structs
-and ids (0x1320C / 0x13222), pick V5 when the ASM api_version >= 2 else V4,
-and thread sample_word_size from hw_params through prepare.  S24_3LE must
-stay advertised: the HAL does not fall back when it is removed.  Upstream
-fixed the same bug for Elisp/SM8250 in a November 2026 series by Srinivas
-Kandagatla.
+The 6.18 mainline q6asm only implemented the V2 media format, which has no
+word-size field, so the DSP assumed 32-bit words and misread packed 24-bit
+data (measured 4/3 consumption speed).  5c1f25da7 adds the V4/V5 structs
+and ids (0x1320C / 0x13222), picks V5 when the ASM api_version >= 2 else V4,
+and threads sample_word_size from hw_params through prepare.  Verified:
+S24_3LE now consumes at real time.  S24_3LE must stay advertised: the HAL
+does not fall back when it is removed.
+
+## DSP calibration port for Dolby (P618-077, planned)
+
+Goal: make the stock HyperOS Dolby DAP stack audible by porting the 4.19
+calibration interface into the 6.18 q6dsp drivers (the MiSound/Dolby DSP
+tuning needs the same path).
+
+Userspace contract (observed on the running ROM; the audio HAL is 32-bit
+and hosts the effects): libacdbloader.so opens /dev/msm_audio_cal and uses
+the AUDIO_* ioctls from techpack include/uapi/linux/msm_audio_calibration.h
+(AUDIO_ALLOCATE/PREPARE/SET/GET/POST_CALIBRATION plus RTAC).  libqtigef.so
+is only a thin dlopen wrapper around the real GEF.
+
+Kernel pieces to port (4.19 techpack reference):
+1. dsp/audio_calibration.c + dsp/audio_cal_utils.c: misc device, cal type
+   registration, block storage and ION/dma-buf import of the HAL buffers.
+2. ADM cal callbacks (dsp/q6adm.c: send_adm_cal_block -> ADM PP params;
+   COPP topology selection from the ADM topology cal block).
+3. AFE/ASM cal callbacks (q6afe afe cal + topology, q6asm custom
+   topology).
+4. Machine driver registration in pipa.c.
+Memory: cal blocks arrive as ION fds; mainline uses dma-buf and the tree
+already carries include/uapi/linux/msm_ion.h compat.
+
+Milestones:
+M1 /dev/msm_audio_cal skeleton with allocate/prepare/set/get ioctls.
+M2 ADM topology + audproc/audvol PP params wired into q6adm_open.
+M3 Verify Dolby audibly (MiSound toggle) and keep BOOT_LOG updated.
 
 ## Verification method
 
