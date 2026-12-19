@@ -1678,6 +1678,25 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   shows android.hardware.media.c2.IComponentStore/software, so the
   hardware VP9 decoder is not being offered to the framework.
 
+## P618-081 (DSP topology route closed: no low ADSP address available)
+
+- Tried to move the ADM topology payload below 4G, since every working
+  ADSP buffer is low DDR and the HAL cal buffer sits at ~6G:
+  kmalloc(GFP_DMA32) gave 0x1d36aa000 (7.3G) and kmalloc(GFP_DMA) gave
+  0x121674000 (4.85G) - this arm64 kernel has no usable low zone, so the
+  sub-4G test cannot be forced that way.
+- The GFP_DMA build skips the DSP command when the address is still above
+  4G, so the ADSP was not touched on 21ef6c97a: no DSP errors this boot and
+  speaker sound is fine (user confirmed).  The Dolby settings crash on
+  this boot was again the DMS HAL not running; restarting it fixes the app.
+- Conclusion: with a physical address the ADSP ignores
+  ADM_CMD_ADD_TOPOLOGIES (no response, ADM wedges; reproduced at 5.8G and
+  7.8G), and we cannot produce a lower address or an ADSP IOVA for the HAL
+  cal buffer in mainline.  The 4.19 HW DAP route is therefore closed; the
+  remaining Dolby option is the userspace SW DAP path (libswdap), which
+  processes audio on the AP but is bypassed by the HyperOS stack's pregain.
+
+
 
 
 
