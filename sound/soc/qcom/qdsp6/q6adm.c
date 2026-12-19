@@ -647,7 +647,6 @@ static int adm_add_custom_topologies(struct q6adm *adm)
 			return -ENOMEM;
 		adm->topo_buf = dsp_buf;
 		adm->topo_iova = iova;
-		adm->topo_size = size;
 	}
 	memcpy(dsp_buf, q6cal_block_data(cal_block), size);
 	paddr = iova;

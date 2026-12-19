@@ -1728,6 +1728,9 @@ Evidence from the live tablet (Elaina 6.18 build) with tracefs kprobes and /proc
   working); Dolby/MiSound toggles change the output.
 - Falsification: map error, ADD timeout/DSP error again, or ADM wedge/silence
   despite a 32-bit SMMU IOVA.
+- Build attempt 1 (run 50496587809) FAILED to compile: q6adm.c:650 still
+  referenced the removed topo_size field. Fixed (no behavior change) and
+  rebuilt; no device action.
 - Result: PENDING (build 1 of 2).
 
 
