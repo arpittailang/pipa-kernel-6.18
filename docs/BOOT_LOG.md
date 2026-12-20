@@ -2518,4 +2518,14 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
 - Prediction: during playback no ENEEDMORE for the DAP packet, and
   toggling Dolby changes the sound.
 - Falsification: ENEEDMORE persists after the ack, or a wedge appears.
-- Result: pending flash.
+- Result: FAIL (wedge, reverted). The reordered PP send got NO response: the
+  pstore console shows ADM copp cmd timedout (opcode 0x10328 rsp 0),
+  ADM latched dead after copp cmd (status -110), no further ADM commands
+  this boot, then a q6asm CMD timeout; the tablet hung with a long beep
+  and was brought to fastboot by the owner. Compare P618-105: ENEEDMORE but
+  no wedge. Sending the PP cal after the matrix map is worse on this
+  firmware. The send placement was reverted; the stock -ENODATA mapping of
+  ENEEDMORE stays (it only changes the returned errno). Follow-up: stock's
+  adm_remap_and_send_cal_block may transform/filter the payload before
+  sending, which our raw forward does not do - that is the next thing to
+  decode, not another timing guess.

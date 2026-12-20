@@ -358,6 +358,35 @@ were the NDK API clamp (requesting an API level the NDK does not ship loses
 `crtbegin_so.o`, `crtend_so.o` and `-llog` in one go, because all three live
 in the per-API sysroot lib dir) and the consolidated v4l2 source patch.
 
+### Community solution found (2026-12-20 web/GitHub research)
+
+- **LineageOS already ships v4l2_codec2 as the codec2 HAL on mainline
+  Qualcomm kernels** (`device_mainline_qcom-common`, topic
+  `v4l2-codec2-mainline`, merged 2026-06): sm8550/sm8750 device configs with
+  `media_codecs_c2.xml`, properties
+  `ro.vendor.v4l2_codec2.decoder.supported.{av1,h264,hevc,vp9}=true`,
+  `debug.stagefright.c2-poolmask=0x1f50000`, and
+  `TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false`.
+- Critically, LineageOS **switched the HAL to AIDL**
+  (`mainline/common: v4l2_codec2: Switch to aidl hal`). Their fork
+  `LineageOS/android_external_v4l2_codec2` (lineage-24.0) builds
+  `android.hardware.media.c2-service-v4l2` against `codec2/aidl/ComponentStore.h`
+  and registers `android.hardware.media.c2.IComponentStore/default` through
+  `AServiceManager_addService`. Android 17's framework is AIDL codec2 (the
+  stock QTI service registers `/software` on the same interface), which is
+  why the AOSP-main HIDL 1.2 service can never be picked up by it.
+- `drivers/media/platform/qcom/venus/vdec.c` in our 6.18 tree already
+  contains the SM8250/IRIS2 VP9 EOS quirk (`IS_IRIS2 && fw <= 1.0.87 ->
+  NULL EOS addr`, vdec.c:571) - no port needed there.
+- Independent proof that Venus V4L2 stateful decode is usable for
+  H.264/HEVC/VP9/VP8/AV1: the `Re-s/droidspaces-media-decode` VA-API driver
+  drives the Qualcomm V4L2 decoder directly and reports byte-identical
+  output to software decode for those codecs.
+
+Consequence: the build target should move from AOSP main (HIDL 1.2) to the
+LineageOS fork (AIDL), mirroring their device configuration, instead of
+trying to deploy the HIDL service.
+
 ### Service executable closure (next milestone, prepared offline)
 
 Mirror of the include roots over `service/service.cpp` plus the codec2 HAL

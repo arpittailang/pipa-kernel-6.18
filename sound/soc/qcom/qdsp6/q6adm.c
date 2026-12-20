@@ -1524,6 +1524,8 @@ int q6adm_matrix_map(struct device *dev, int path,
 		}
 
 		copps_list[i] = copp->id;
+		adm_send_cal(adm, port_idx, copp_idx, copp->path,
+			     copp->app_type, copp->acdb_id, copp->rate);
 		kref_put(&copp->refcount, q6adm_free_copp);
 	}
 
@@ -1555,25 +1557,6 @@ int q6adm_matrix_map(struct device *dev, int path,
 fail_cmd:
 	mutex_unlock(&adm->lock);
 	kfree(pkt);
-
-	/*
-	 * Stock sends the audproc/persistent/audvol PP calibration only
-	 * after the ADM acknowledged the routing. Sending it before the
-	 * matrix map is set up makes the ADM reject the parameter set.
-	 */
-	if (ret >= 0) {
-		for (i = 0; i < payload_map.num_copps; i++) {
-			copp = q6adm_find_copp(adm, payload_map.port_id[i],
-					       payload_map.copp_idx[i]);
-			if (!copp)
-				continue;
-			adm_send_cal(adm, payload_map.port_id[i],
-				     payload_map.copp_idx[i], copp->path,
-				     copp->app_type, copp->acdb_id, copp->rate);
-			kref_put(&copp->refcount, q6adm_free_copp);
-		}
-	}
-
 	return ret;
 }
 EXPORT_SYMBOL_GPL(q6adm_matrix_map);
