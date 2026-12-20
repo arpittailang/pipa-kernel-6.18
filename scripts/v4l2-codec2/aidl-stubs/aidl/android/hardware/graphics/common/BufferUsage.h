@@ -32,6 +32,7 @@ enum class BufferUsage : int64_t {
   GPU_MIPMAP_COMPLETE = 1 << 26,
   HW_IMAGE_ENCODER = 1 << 27,
   FRONT_BUFFER = 1L << 32,
+  NPU = 1L << 33,
   VENDOR_MASK = 0xfL << 28,
   VENDOR_MASK_HI = (1L * 0xffff) << 48,
 };

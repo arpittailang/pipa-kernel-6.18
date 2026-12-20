@@ -25,6 +25,7 @@ enum class PixelFormat : int32_t {
   RAW10 = 0x25,
   RAW12 = 0x26,
   RGBA_1010102 = 0x2B,
+  RAW14 = 0x2C,
   Y8 = 0x20203859,
   Y16 = 0x20363159,
   YV12 = 0x32315659,
@@ -41,6 +42,14 @@ enum class PixelFormat : int32_t {
   RG_1616_UINT = 0x3a,
   RGBA_10101010 = 0x3b,
   YCBCR_P210 = 0x3c,
+  R_12_UINT = 0x3d,
+  R_14_UINT = 0x3e,
+  RG_1212_UINT = 0x3f,
+  RG_1414_UINT = 0x40,
+  RGBA_12121212_UINT = 0x41,
+  RGBA_14141414_UINT = 0x42,
+  BGRA_1010102 = 0x43,
+  BGRX_1010102 = 0x44,
 };
 
 }  // namespace aidl::android::hardware::graphics::common

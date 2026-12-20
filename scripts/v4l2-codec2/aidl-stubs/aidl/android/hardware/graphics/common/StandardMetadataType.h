@@ -31,6 +31,7 @@ enum class StandardMetadataType : int64_t {
   SMPTE2094_40 = 21,
   SMPTE2094_10 = 22,
   STRIDE = 23,
+  SMPTE2094_50 = 24,
 };
 
 }  // namespace aidl::android::hardware::graphics::common

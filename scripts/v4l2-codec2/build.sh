@@ -13,8 +13,13 @@ SRC="$OUT/v4l2_codec2"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$OUT"
 
+# Pin the source to the same Android 17 release as the device and the
+# header checkouts: ABI details (e.g. C2PlatformAllocatorDescV2) differ
+# between main and the release.
+V4L2_BRANCH="${V4L2_BRANCH:-android-17.0.0_r2}"
 if [ ! -d "$SRC/.git" ]; then
-    git clone --depth 1 https://android.googlesource.com/platform/external/v4l2_codec2 "$SRC"
+    git clone --depth 1 -b "$V4L2_BRANCH" \
+        https://android.googlesource.com/platform/external/v4l2_codec2 "$SRC"
 fi
 
 # Local fixes for compile errors in upstream main (see patches/).

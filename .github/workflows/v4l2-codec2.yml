@@ -14,7 +14,7 @@ on:
       aosp_branch:
         description: AOSP branch or tag for headers
         required: false
-        default: main
+        default: android-17.0.0_r2
       ndk_api:
         description: Android API level for the NDK sysroot
         required: false
@@ -48,7 +48,7 @@ jobs:
       - name: Build libc2plugin_store
         run: |
           set -o pipefail
-          AOSP_BRANCH="${{ inputs.aosp_branch || 'main' }}"
+          AOSP_BRANCH="${{ inputs.aosp_branch || 'android-17.0.0_r2' }}"
           NDK_API="${{ inputs.ndk_api || '36' }}"
           bash scripts/v4l2-codec2/fetch-aosp.sh "$AOSP_BRANCH" "$PWD/aosp" 2>&1 | tee build.log
           bash scripts/v4l2-codec2/build.sh "$PWD/aosp" "$PWD/out" "$PWD/android-ndk-r28b" "$NDK_API" 2>&1 | tee -a build.log
