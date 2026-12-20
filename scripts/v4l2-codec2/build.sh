@@ -351,7 +351,7 @@ for soname in \
                android.hardware.media.c2@1.0.so \
                android.hardware.media.c2@1.1.so \
                android.hardware.media.c2@1.2.so \
-               libandroid.so libavservices_minijail.so libbase.so libbinder.so libbinder_ndk.so \
+               libmediandk.so libavservices_minijail.so libbase.so libbinder.so libbinder_ndk.so \
                libc++.so libchrome.so libcodec2_hal_common.so libcodec2_hidl@1.0.so \
                libcodec2_soft_common.so libcodec2_vndk.so libcutils.so \
                libdmabufheap.so libhidlbase.so libion.so liblog.so libmediautils.so \
@@ -487,7 +487,7 @@ AIDL_SVC_OUT="$OUT/android.hardware.media.c2-service-v4l2"
     -L"$OUT" -l:libc2plugin_store.so \
     -L"$STUB" -l:libbinder_ndk.so -l:libbase.so -l:liblog.so \
     -l:libavservices_minijail.so -l:libcodec2_vndk.so -l:libdmabufheap.so \
-    -l:libutils.so -l:libcutils.so -l:libchrome.so -l:libui.so -l:libion.so -l:libandroid.so -l:libstagefright_foundation.so
+    -l:libutils.so -l:libcutils.so -l:libchrome.so -l:libui.so -l:libion.so -l:libmediandk.so -l:libstagefright_foundation.so
 
 echo "built $AIDL_SVC_OUT"
 
