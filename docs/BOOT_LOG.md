@@ -2144,3 +2144,30 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   path+app+acdb+rate exactly and falls back to app type; the port's match is
   lenient). A read-only q6cal debugfs dump of stored blocks would give the
   exact payloads without touching the DSP.
+
+
+## P618-095 (why toggling Xiaomi Sound / Dolby is not audible)
+
+- No boot change. Device runs P618-092 with DMS up and the MiSound
+  sound-effects UI working, but toggling Xiaomi Sound / Dolby changes
+  nothing audible.
+- Audio policy shows the output mix (I/O handle 13) carrying two effects:
+  "MiSound" (libmisoundfx.so, Disabled) and "DAP_offload" (libhwdap.so,
+  Enabled, Active). audio_effects.xml maps the dap effect UUID
+  9d4921da-8225-4f29-aefa-39537a04bcaa to libhwdap.so.
+- libhwdap.so is only 103 KB and its symbols are DlbEffectQdspDap /
+  EffectQdspDap / DapEffectContext / connectDolbyService - it is a proxy
+  that ships DAP parameters to the QDSP DAP module through DMS. The actual
+  processing library, libswdap.so (2 MB, full CPDP chain), exists in
+  /vendor/lib64/soundfx but is not referenced by audio_effects.xml.
+- The parameter sink is missing in our kernel: `tinymix` lists 1205
+  controls and none match dap/dolby/ds2. The stock 4.19 kernel had the
+  msm-ds2-dap-config mixer controls (asoc_msm-ds2-dap-config.c) that the
+  HAL writes and that end in adm_set_pp_params -> SET_PP_PARAMS.
+- Conclusion: the toggles are silent because (1) the DAP parameter
+  control surface is not ported into the 6.18 kernel and (2) even with it,
+  SET_PP_PARAMS to the null-topology COPP hangs the ADM (P618-093). Both
+  must be solved for audible Dolby. A possible shorter path is making the
+  dap effect use the software DAP (libswdap.so) instead of the DSP proxy,
+  but DMS drives the hwdap interface, so that needs verification in the
+  Dolby HAL, not in the kernel.
