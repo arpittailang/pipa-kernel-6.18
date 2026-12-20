@@ -1,0 +1,39 @@
+diff --git a/components/DecodeComponent.cpp b/components/DecodeComponent.cpp
+index 0aced4f..d8e6e2f 100644
+--- a/components/DecodeComponent.cpp
++++ b/components/DecodeComponent.cpp
+@@ -159,9 +159,15 @@ c2_status_t DecodeComponent::start() {
+         ALOGE("Decoder thread failed to start.");
+         return C2_CORRUPTED;
+     }
++    // base::Thread::Start() returns before the thread binds its message loop,
++    // and task_runner() is null until then. Without this wait the PostTask()
++    // below dereferences a null task runner.
++    if (!mDecoderThread.WaitUntilThreadStarted()) {
++        ALOGE("Decoder thread did not start.");
++        return C2_CORRUPTED;
++    }
+     mDecoderTaskRunner = mDecoderThread.task_runner();
+-    ALOGI("%s: thread_running=%d runner=%p", __func__, (int)mDecoderThread.IsRunning(),
+-          mDecoderTaskRunner.get());
++    ALOGI("%s: runner=%p", __func__, mDecoderTaskRunner.get());
+     mWeakThis = mWeakThisFactory.GetWeakPtr();
+ 
+     c2_status_t status = C2_CORRUPTED;
+diff --git a/components/EncodeComponent.cpp b/components/EncodeComponent.cpp
+index 65de283..5dde95d 100644
+--- a/components/EncodeComponent.cpp
++++ b/components/EncodeComponent.cpp
+@@ -221,6 +221,12 @@ c2_status_t EncodeComponent::start() {
+         ALOGE("Failed to start encoder thread");
+         return C2_CORRUPTED;
+     }
++    // base::Thread::Start() returns before the thread binds its message loop,
++    // and task_runner() is null until then.
++    if (!mEncoderThread.WaitUntilThreadStarted()) {
++        ALOGE("Encoder thread did not start");
++        return C2_CORRUPTED;
++    }
+     mEncoderTaskRunner = mEncoderThread.task_runner();
+     mWeakThis = mWeakThisFactory.GetWeakPtr();
+ 
