@@ -5,21 +5,251 @@ Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/patches/0001-fix-upstream-compile-errors.patch:62: new blank line at EOF.
 +
 warning: 2 lines add whitespace errors.
-generated 20 AIDL stub headers in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/aidl-includes/aidl
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:25:10: fatal error: 'aidl/android/hardware/graphics/common/PlaneLayout.h' file not found
-   25 | #include <aidl/android/hardware/graphics/common/PlaneLayout.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:25:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/PlaneLayout.h:10:15: error: use of undeclared identifier 'PlaneLayoutComponent'
+   10 |   std::vector<PlaneLayoutComponent> components = {};
+      |               ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:10:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   10 |   XyColor primaryRed = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:11:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   11 |   XyColor primaryGreen = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:12:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   12 |   XyColor primaryBlue = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:13:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   13 |   XyColor whitePoint = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:8: error: no type named 'XyColor' in namespace 'aidl::android::hardware::graphics::common'; did you mean 'C2Color'?
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |        C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:55: error: no member named 'XyColor' in namespace 'aidl::android::hardware::graphics::common'
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:62: error: expected ';' after return statement
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |                                                              ^
+      |                                                              ;
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:71:36: error: no matching function for call to 'translate'
+   71 |     return Smpte2086{.primaryRed = translate(metadata.displayPrimaryRed),
+      |                                    ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:72:38: error: no matching function for call to 'translate'
+   72 |                      .primaryGreen = translate(metadata.displayPrimaryGreen),
+      |                                      ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:73:37: error: no matching function for call to 'translate'
+   73 |                      .primaryBlue = translate(metadata.displayPrimaryBlue),
+      |                                     ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:74:36: error: no matching function for call to 'translate'
+   74 |                      .whitePoint = translate(metadata.whitePoint),
+      |                                    ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:71:36: error: initializer for aggregate with no elements requires explicit braces
+   71 |     return Smpte2086{.primaryRed = translate(metadata.displayPrimaryRed),
+      |                                    ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:72:38: error: initializer for aggregate with no elements requires explicit braces
+   72 |                      .primaryGreen = translate(metadata.displayPrimaryGreen),
+      |                                      ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:73:37: error: initializer for aggregate with no elements requires explicit braces
+   73 |                      .primaryBlue = translate(metadata.displayPrimaryBlue),
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:74:36: error: initializer for aggregate with no elements requires explicit braces
+   74 |                      .whitePoint = translate(metadata.whitePoint),
+      |                                    ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:144:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  144 |             aidl::android::hardware::graphics::common::ExtendableType* outCompression);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:148:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  148 |             aidl::android::hardware::graphics::common::ExtendableType* outInterlaced);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:152:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  152 |             aidl::android::hardware::graphics::common::ExtendableType* outChromaSiting);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   32 |     uint8_t type() const;
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:47:21: note: overridden virtual function is here
+   47 |     virtual uint8_t type() const = 0;
+      |                     ^
+1 warning and 19 errors generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:25:10: fatal error: 'aidl/android/hardware/graphics/common/PlaneLayout.h' file not found
-   25 | #include <aidl/android/hardware/graphics/common/PlaneLayout.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:25:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/PlaneLayout.h:10:15: error: use of undeclared identifier 'PlaneLayoutComponent'
+   10 |   std::vector<PlaneLayoutComponent> components = {};
+      |               ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:10:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   10 |   XyColor primaryRed = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:11:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   11 |   XyColor primaryGreen = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:12:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   12 |   XyColor primaryBlue = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:13:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   13 |   XyColor whitePoint = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:8: error: no type named 'XyColor' in namespace 'aidl::android::hardware::graphics::common'; did you mean 'C2Color'?
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |        C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:55: error: no member named 'XyColor' in namespace 'aidl::android::hardware::graphics::common'
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:62: error: expected ';' after return statement
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |                                                              ^
+      |                                                              ;
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:71:36: error: no matching function for call to 'translate'
+   71 |     return Smpte2086{.primaryRed = translate(metadata.displayPrimaryRed),
+      |                                    ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:72:38: error: no matching function for call to 'translate'
+   72 |                      .primaryGreen = translate(metadata.displayPrimaryGreen),
+      |                                      ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:73:37: error: no matching function for call to 'translate'
+   73 |                      .primaryBlue = translate(metadata.displayPrimaryBlue),
+      |                                     ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:74:36: error: no matching function for call to 'translate'
+   74 |                      .whitePoint = translate(metadata.whitePoint),
+      |                                    ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:71:36: error: initializer for aggregate with no elements requires explicit braces
+   71 |     return Smpte2086{.primaryRed = translate(metadata.displayPrimaryRed),
+      |                                    ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:72:38: error: initializer for aggregate with no elements requires explicit braces
+   72 |                      .primaryGreen = translate(metadata.displayPrimaryGreen),
+      |                                      ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:73:37: error: initializer for aggregate with no elements requires explicit braces
+   73 |                      .primaryBlue = translate(metadata.displayPrimaryBlue),
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:74:36: error: initializer for aggregate with no elements requires explicit braces
+   74 |                      .whitePoint = translate(metadata.whitePoint),
+      |                                    ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:144:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  144 |             aidl::android::hardware::graphics::common::ExtendableType* outCompression);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:148:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  148 |             aidl::android::hardware::graphics::common::ExtendableType* outInterlaced);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:152:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  152 |             aidl::android::hardware::graphics::common::ExtendableType* outChromaSiting);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+19 errors generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/H264NalParser.cpp:8:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
    32 |     uint8_t type() const;
@@ -32,18 +262,247 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:25:10: fatal error: 'aidl/android/hardware/graphics/common/PlaneLayout.h' file not found
-   25 | #include <aidl/android/hardware/graphics/common/PlaneLayout.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:25:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/PlaneLayout.h:10:15: error: use of undeclared identifier 'PlaneLayoutComponent'
+   10 |   std::vector<PlaneLayoutComponent> components = {};
+      |               ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:10:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   10 |   XyColor primaryRed = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:11:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   11 |   XyColor primaryGreen = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:12:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   12 |   XyColor primaryBlue = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:13:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   13 |   XyColor whitePoint = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:8: error: no type named 'XyColor' in namespace 'aidl::android::hardware::graphics::common'; did you mean 'C2Color'?
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |        C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:55: error: no member named 'XyColor' in namespace 'aidl::android::hardware::graphics::common'
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:62: error: expected ';' after return statement
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |                                                              ^
+      |                                                              ;
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:71:36: error: no matching function for call to 'translate'
+   71 |     return Smpte2086{.primaryRed = translate(metadata.displayPrimaryRed),
+      |                                    ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:72:38: error: no matching function for call to 'translate'
+   72 |                      .primaryGreen = translate(metadata.displayPrimaryGreen),
+      |                                      ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:73:37: error: no matching function for call to 'translate'
+   73 |                      .primaryBlue = translate(metadata.displayPrimaryBlue),
+      |                                     ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:74:36: error: no matching function for call to 'translate'
+   74 |                      .whitePoint = translate(metadata.whitePoint),
+      |                                    ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:71:36: error: initializer for aggregate with no elements requires explicit braces
+   71 |     return Smpte2086{.primaryRed = translate(metadata.displayPrimaryRed),
+      |                                    ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:72:38: error: initializer for aggregate with no elements requires explicit braces
+   72 |                      .primaryGreen = translate(metadata.displayPrimaryGreen),
+      |                                      ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:73:37: error: initializer for aggregate with no elements requires explicit braces
+   73 |                      .primaryBlue = translate(metadata.displayPrimaryBlue),
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:74:36: error: initializer for aggregate with no elements requires explicit braces
+   74 |                      .whitePoint = translate(metadata.whitePoint),
+      |                                    ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:144:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  144 |             aidl::android::hardware::graphics::common::ExtendableType* outCompression);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:148:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  148 |             aidl::android::hardware::graphics::common::ExtendableType* outInterlaced);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:152:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  152 |             aidl::android::hardware::graphics::common::ExtendableType* outChromaSiting);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:25:10: fatal error: 'aidl/android/hardware/graphics/common/PlaneLayout.h' file not found
-   25 | #include <aidl/android/hardware/graphics/common/PlaneLayout.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:25:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/PlaneLayout.h:10:15: error: use of undeclared identifier 'PlaneLayoutComponent'
+   10 |   std::vector<PlaneLayoutComponent> components = {};
+      |               ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:10:3: error: unknown type name 'XyColor'
+   10 |   XyColor primaryRed = {};
+      |   ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:11:3: error: unknown type name 'XyColor'
+   11 |   XyColor primaryGreen = {};
+      |   ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:12:3: error: unknown type name 'XyColor'
+   12 |   XyColor primaryBlue = {};
+      |   ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:13:3: error: unknown type name 'XyColor'
+   13 |   XyColor whitePoint = {};
+      |   ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:51: error: no type named 'XyColor' in namespace 'aidl::android::hardware::graphics::common'
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:12: error: no member named 'XyColor' in namespace 'aidl::android::hardware::graphics::common'; did you mean 'color'?
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |            color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:93: note: 'color' declared here
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |                                                                                             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:55: error: no viable conversion from returned value of type 'const android_xy_color' to function return type 'int'
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |                                                       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:62: error: expected ';' after return statement
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |                                                              ^
+      |                                                              ;
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:71:36: error: no matching function for call to 'translate'
+   71 |     return Smpte2086{.primaryRed = translate(metadata.displayPrimaryRed),
+      |                                    ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:72:38: error: no matching function for call to 'translate'
+   72 |                      .primaryGreen = translate(metadata.displayPrimaryGreen),
+      |                                      ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:73:37: error: no matching function for call to 'translate'
+   73 |                      .primaryBlue = translate(metadata.displayPrimaryBlue),
+      |                                     ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:74:36: error: no matching function for call to 'translate'
+   74 |                      .whitePoint = translate(metadata.whitePoint),
+      |                                    ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:144:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  144 |             aidl::android::hardware::graphics::common::ExtendableType* outCompression);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:148:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  148 |             aidl::android::hardware::graphics::common::ExtendableType* outInterlaced);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:152:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  152 |             aidl::android::hardware::graphics::common::ExtendableType* outChromaSiting);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:27:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h:138:5: error: no type named 'SequenceChecker' in namespace 'android::base'; did you mean '::base::SequenceChecker'?
+  138 |     SEQUENCE_CHECKER(mSequenceChecker);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libchrome/base/sequence_checker.h:52:32: note: expanded from macro 'SEQUENCE_CHECKER'
+   52 | #define SEQUENCE_CHECKER(name) base::SequenceChecker name
+      |                                ^~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libchrome/base/sequence_checker.h:79:7: note: '::base::SequenceChecker' declared here
+   79 | class SequenceChecker : public SequenceCheckerImpl {
+      |       ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:27:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h:185:5: error: no type named 'SequenceChecker' in namespace 'android::base'; did you mean '::base::SequenceChecker'?
+  185 |     SEQUENCE_CHECKER(mSequenceChecker);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libchrome/base/sequence_checker.h:52:32: note: expanded from macro 'SEQUENCE_CHECKER'
+   52 | #define SEQUENCE_CHECKER(name) base::SequenceChecker name
+      |                                ^~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libchrome/base/sequence_checker.h:79:7: note: '::base::SequenceChecker' declared here
+   79 | class SequenceChecker : public SequenceCheckerImpl {
+      |       ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:27:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h:340:5: error: no type named 'SequenceChecker' in namespace 'android::base'; did you mean '::base::SequenceChecker'?
+  340 |     SEQUENCE_CHECKER(mSequenceChecker);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libchrome/base/sequence_checker.h:52:32: note: expanded from macro 'SEQUENCE_CHECKER'
+   52 | #define SEQUENCE_CHECKER(name) base::SequenceChecker name
+      |                                ^~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libchrome/base/sequence_checker.h:79:7: note: '::base::SequenceChecker' declared here
+   79 | class SequenceChecker : public SequenceCheckerImpl {
+      |       ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/DecodeComponent.cpp:31:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
    32 |     uint8_t type() const;
@@ -55,7 +514,119 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:25:10: fatal error: 'aidl/android/hardware/graphics/common/PlaneLayout.h' file not found
-   25 | #include <aidl/android/hardware/graphics/common/PlaneLayout.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:25:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/PlaneLayout.h:10:15: error: use of undeclared identifier 'PlaneLayoutComponent'
+   10 |   std::vector<PlaneLayoutComponent> components = {};
+      |               ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:10:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   10 |   XyColor primaryRed = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:11:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   11 |   XyColor primaryGreen = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:12:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   12 |   XyColor primaryBlue = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-stubs/aidl/android/hardware/graphics/common/Smpte2086.h:13:3: error: unknown type name 'XyColor'; did you mean 'C2Color'?
+   13 |   XyColor whitePoint = {};
+      |   ^~~~~~~
+      |   C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:8: error: no type named 'XyColor' in namespace 'aidl::android::hardware::graphics::common'; did you mean 'C2Color'?
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |        C2Color
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1702:8: note: 'C2Color' declared here
+ 1702 | struct C2Color {
+      |        ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:55: error: no member named 'XyColor' in namespace 'aidl::android::hardware::graphics::common'
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:62: error: expected ';' after return statement
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |                                                              ^
+      |                                                              ;
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:71:36: error: no matching function for call to 'translate'
+   71 |     return Smpte2086{.primaryRed = translate(metadata.displayPrimaryRed),
+      |                                    ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:72:38: error: no matching function for call to 'translate'
+   72 |                      .primaryGreen = translate(metadata.displayPrimaryGreen),
+      |                                      ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:73:37: error: no matching function for call to 'translate'
+   73 |                      .primaryBlue = translate(metadata.displayPrimaryBlue),
+      |                                     ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:74:36: error: no matching function for call to 'translate'
+   74 |                      .whitePoint = translate(metadata.whitePoint),
+      |                                    ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:70:18: note: candidate function not viable: no known conversion from 'const struct android_xy_color' to 'const android_smpte2086_metadata' for 1st argument
+   70 | inline Smpte2086 translate(const android_smpte2086_metadata& metadata) {
+      |                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:71:36: error: initializer for aggregate with no elements requires explicit braces
+   71 |     return Smpte2086{.primaryRed = translate(metadata.displayPrimaryRed),
+      |                                    ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:72:38: error: initializer for aggregate with no elements requires explicit braces
+   72 |                      .primaryGreen = translate(metadata.displayPrimaryGreen),
+      |                                      ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:73:37: error: initializer for aggregate with no elements requires explicit braces
+   73 |                      .primaryBlue = translate(metadata.displayPrimaryBlue),
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:74:36: error: initializer for aggregate with no elements requires explicit braces
+   74 |                      .whitePoint = translate(metadata.whitePoint),
+      |                                    ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:144:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  144 |             aidl::android::hardware::graphics::common::ExtendableType* outCompression);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:148:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  148 |             aidl::android::hardware::graphics::common::ExtendableType* outInterlaced);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:152:56: error: no type named 'ExtendableType' in namespace 'aidl::android::hardware::graphics::common'
+  152 |             aidl::android::hardware::graphics::common::ExtendableType* outChromaSiting);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+19 errors generated.
