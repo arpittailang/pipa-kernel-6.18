@@ -346,10 +346,10 @@ for soname in \
                android.hardware.media.c2@1.0.so \
                android.hardware.media.c2@1.1.so \
                android.hardware.media.c2@1.2.so \
-               libavservices_minijail.so libbase.so libbinder.so libc++.so \
-               libchrome.so libcodec2_hal_common.so libcodec2_hidl@1.0.so \
+               libavservices_minijail.so libbase.so libbinder.so libbinder_ndk.so \
+               libc++.so libchrome.so libcodec2_hal_common.so libcodec2_hidl@1.0.so \
                libcodec2_soft_common.so libcodec2_vndk.so libcutils.so \
-               libdmabufheap.so libhidlbase.so liblog.so libmediautils.so \
+               libdmabufheap.so libhidlbase.so libion.so liblog.so libmediautils.so \
                libsfplugin_ccodec_utils.so libstagefright_bufferpool@2.0.1.so \
                libstagefright_foundation.so libui.so libutils.so libyuv.so; do
     printf 'int __pipa_stub;\n' | \
@@ -419,6 +419,59 @@ echo "built $OUT/libv4l2_codec2_vendor_allocator.so"
     -L"$STUB" "${STUB_FLAGS[@]}"
 
 echo "built $SERVICE_OUT"
+
+# ---------------------------------------------------------------------------
+# AIDL service: android.hardware.media.c2-service-v4l2
+#
+# The HIDL store cannot serve as the framework's default component store:
+# CCodec hands the default store to C2PlatformAllocatorStoreImpl, whose ion
+# usage mapper needs a param round trip only the AIDL IConfigurable provides.
+# The AIDL store registers as IComponentStore/default (aidl/service.cpp) and
+# the framework selects AIDL with media.c2.hal.selection=aidl.
+#
+# The AIDL headers/sources under aidl-media-c2/ are generated with the SDK
+# aidl compiler from the android-17.0.0_r2 interface sources (media.c2,
+# media.bufferpool2, common.fmq, graphics.common, common.NativeHandle and the
+# framework types Surface/ParcelFileDescriptor) and committed so CI is
+# deterministic.
+# ---------------------------------------------------------------------------
+AIDL_SVC_SRCS=("$SCRIPT_DIR/aidl/service.cpp")
+for f in "$AOSP/av/media/codec2/hal/aidl"/*.cpp \
+         "$AOSP/av/media/codec2/hal/aidl/inputsurface"/*.cpp \
+         "$AOSP/av/media/codec2/hal/common"/*.cpp \
+         "$AOSP/av/media/codec2/sfplugin/utils/Codec2Mapper.cpp"; do
+    case "$f" in
+        */fuzzer.cpp) continue ;;
+    esac
+    [ -e "$f" ] && AIDL_SVC_SRCS+=("$f")
+done
+while IFS= read -r f; do
+    AIDL_SVC_SRCS+=("$f")
+done < <(find "$SCRIPT_DIR/aidl-media-c2/android" -name '*.cpp')
+
+AIDL_SVC_INCLUDES=(
+    -I"$SCRIPT_DIR/aidl-media-c2/aidl"
+    -I"$AOSP/av/media/codec2/hal/aidl/include"
+)
+
+AIDL_SVC_OUT="$OUT/android.hardware.media.c2-service-v4l2"
+
+"$CXX" --target="aarch64-linux-android$API" \
+    -std=c++23 -O2 -fPIE -pie -nostdlib++ \
+    "${LIBCXX_FLAGS[@]}" \
+    -DV4L2_CODEC2_SERVICE_V4L2_STORE \
+    -Wno-unused-parameter -Wno-deprecated-declarations \
+    "${AIDL_SVC_INCLUDES[@]}" \
+    "${INCLUDES[@]}" \
+    -Wl,--unresolved-symbols=ignore-all -Wl,--allow-shlib-undefined \
+    -Wl,--no-as-needed \
+    -o "$AIDL_SVC_OUT" "${AIDL_SVC_SRCS[@]}" \
+    -L"$OUT" -l:libc2plugin_store.so \
+    -L"$STUB" -l:libbinder_ndk.so -l:libbase.so -l:liblog.so \
+    -l:libavservices_minijail.so -l:libcodec2_vndk.so -l:libdmabufheap.so \
+    -l:libutils.so -l:libcutils.so -l:libchrome.so -l:libui.so -l:libion.so
+
+echo "built $AIDL_SVC_OUT"
 
 
 
