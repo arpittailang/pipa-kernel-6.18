@@ -62,8 +62,6 @@ bool CallbackBase::MaybeValid() const {
   return bind_state_->MaybeValid();
 }
 
-}  // namespace internal
-
 bool WeakReference::IsValid() const {
   return flag_ && flag_->IsValid();
 }
@@ -71,5 +69,7 @@ bool WeakReference::IsValid() const {
 bool WeakReference::MaybeValid() const {
   return flag_ && flag_->MaybeValid();
 }
+
+}  // namespace internal
 
 }  // namespace base
