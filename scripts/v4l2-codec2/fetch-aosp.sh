@@ -25,10 +25,14 @@ clone_repo frameworks/av
 clone_repo frameworks/native
 clone_repo system/core
 clone_repo system/logging
+clone_repo system/libbase
+clone_repo system/libhidl
+clone_repo system/tools/hidl
 clone_repo hardware/interfaces
 clone_repo hardware/libhardware
 clone_repo external/libchrome
 clone_repo external/libyuv
+clone_repo external/jsoncpp
 clone_repo external/minijail
 
 echo "AOSP sources in $DEST"
