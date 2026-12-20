@@ -43,11 +43,11 @@ build_hidl_gen() {
           -I"$HIDL_SRC/utils/include")
     for f in "$AOSP"/libbase/*.cpp; do
         case "$f" in
-        *_test.cpp | */test_*.cpp | */test_main.cpp | */utf8.cpp) ;;
+        *_test.cpp | */test_*.cpp | */test_main.cpp | */utf8.cpp | *fuzzer*.cpp | */posix_strerror_r.cpp) ;;
         *) srcs+=("$f") ;;
         esac
     done
-    "$cxx" -std=c++20 -O1 -w -include algorithm -include cstdint -include memory -include string -include vector \
+    "$cxx" -std=c++20 -O1 -w -D'__builtin_available(...)=1' -include algorithm -include cstdint -include memory -include string -include vector \
         "${inc[@]}" -I"$obj" -I"$AOSP/libbase/include" \
         -I"$AOSP/native/libs/utils/include" -I"$AOSP/core/libutils/include" \
         -I"$AOSP/fmtlib/include" \
