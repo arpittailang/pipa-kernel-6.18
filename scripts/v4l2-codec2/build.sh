@@ -109,7 +109,7 @@ EOF
 generate_hidl_headers() {
     local stage="$OUT/hidl-stage" pkg base_root
     mkdir -p "$stage" "$HIDL_INC"
-    for pkg in graphics/common/1.0 graphics/common/1.2 \
+    for pkg in graphics/common/1.0 graphics/common/1.1 graphics/common/1.2 \
                graphics/bufferqueue/2.0 media/c2/1.0 media/c2/1.2; do
         mkdir -p "$stage/$(dirname "$pkg")"
         ln -sfn "$AOSP/interfaces/$pkg" "$stage/$pkg"
@@ -118,6 +118,7 @@ generate_hidl_headers() {
         -path '*base/1.0/types.hal' | head -1)")")
     ln -sfn "$base_root" "$stage/base"
     for pkg in android.hidl.base@1.0 android.hardware.graphics.common@1.0 \
+               android.hardware.graphics.common@1.1 \
                android.hardware.graphics.common@1.2 \
                android.hardware.graphics.bufferqueue@2.0 \
                android.hardware.media.c2@1.0 android.hardware.media.c2@1.2; do
@@ -188,6 +189,7 @@ SRCS=(
     -llog -o "$OUT/libc2plugin_store.so"
 
 echo "built $OUT/libc2plugin_store.so"
+
 
 
 
