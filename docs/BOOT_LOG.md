@@ -2672,3 +2672,57 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   the earlier research already pointed at; HIDL "default" cannot be shared
   with the QTI store.
 
+
+## P618-114 (AIDL v4l2 codec2 service build)
+
+- Goal: build the AIDL codec2 service (registers IComponentStore/default)
+  so the platform ion usage mapper can finally get its params back and the
+  QTI HIDL store never has to be displaced.
+- Sources: LineageOS android_external_v4l2_codec2 lineage-24.0 provides the
+  AIDL service (service/service.cpp); its rc runs as user media and its
+  VINTF fragment declares AIDL IComponentStore/default.
+- AIDL headers are generated locally with the SDK aidl compiler from the
+  android-17.0.0_r2 interface sources and committed under
+  scripts/v4l2-codec2/aidl-media-c2 (184 files) so CI is deterministic:
+    aidl --lang=ndk --structured --stability=vintf --version=1 \
+         -I<iface roots> -o <out> -h <out> <file>
+  - --version=1 is required: without it the generated interfaces lack
+    getInterfaceVersion() and the HAL utils do not compile.
+  - Include roots: media/c2/aidl, common/aidl, graphics/common/aidl,
+    media/bufferpool/aidl, common/fmq/aidl, frameworks/base core+graphics
+    java, frameworks/native aidl/gui, plus a minimal
+    android/os/ParcelFileDescriptor.aidl stub (nothing in AOSP 17 declares
+    it anywhere we could find).
+  - Only the import closure is generated; the framework types Surface /
+  HardwareBuffer / ParcelFileDescriptor fail to generate headers but are
+  never included by compiled code.
+- build.sh integration: compiles the fork service.cpp, av hal/aidl,
+  hal/aidl/inputsurface, hal/common, hal/plugin (minus FilterWrapperStub
+  .cpp, which duplicates FilterWrapper.cpp symbols) and sfplugin/utils
+  Codec2Mapper.cpp, links the generated AIDL cpp sources, and links
+  libc2plugin_store.so plus device stubs.
+- Other build findings:
+  - The toolchain sysroot stops at API 36 (device is API 37):
+    -D__ANDROID_UNAVAILABLE_SYMBOLS_ARE_WEAK__ makes the NDK gate the
+    AImageReader / binder-ndk 36/37 declarations as weak instead of
+    unavailable (-D__ANDROID_API__=37 does NOT work, the driver injects it).
+  - Patch 0003 removes the store's HIDL-only
+    InputBufferManager::setNotificationInterval call (V1_0 namespace, not
+    present in the AIDL service).
+  - Missing aconfig flag header: shim adds aidl_hal() = true.
+- Runtime symbol resolution: out/v4l2-deploy/resolve_syms.py resolves EVERY
+  undefined symbol of an ELF against the real device libraries (pulling
+  DT_NEEDED libs over adb) so a whole set of load-time failures is visible
+  at once instead of one per boot. Current state: swapping libandroid ->
+  libmediandk (libandroid drags in libandroid_runtime/minikin/pdfium/
+  sqlite, whose ICU symbols are only available with the i18n apex in the
+  library path - use /apex/com.android.i18n/lib64 in LD_LIBRARY_PATH);
+  CI build for the swap is in progress.
+- Next steps: deploy the AIDL service + store, start it, check
+  `service list | grep media.c2` (expect /default from ours), THEN set
+  media.c2.hal.selection=aidl (setting it without an AIDL default store
+  crashes mediaserver32), and run the local-video + NewPipe 4K tests with
+  the codec trace.
+- Tablet state: boots normally with pipa_v4l2_codec2 active; HIDL store
+  runs at boot; local video plays.
+
