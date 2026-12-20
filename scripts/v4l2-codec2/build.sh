@@ -61,8 +61,8 @@ build_hidl_gen() {
 #include <cstring>
 #include <log/log.h>
 extern "C" {
-void __android_log_set_logger(struct logger *) {}
-void __android_log_set_aborter(android_log_aborter_t) {}
+void __android_log_set_logger(__android_logger_function) {}
+void __android_log_set_aborter(__android_aborter_function) {}
 void __android_log_call_aborter(const char *) {}
 void __android_log_set_default_tag(const char *) {}
 void __android_log_write_log_message(struct __android_log_message *) {}
