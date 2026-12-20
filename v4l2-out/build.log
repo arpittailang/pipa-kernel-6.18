@@ -1,28 +1,329 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/patches/0001-fix-upstream-compile-errors.patch:45: new blank line at EOF.
++
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/patches/0001-fix-upstream-compile-errors.patch:62: new blank line at EOF.
++
+warning: 2 lines add whitespace errors.
 ERROR: /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/interfaces/graphics/common/aidl/android/hardware/graphics/common/HardwareBuffer.aidl: Couldn't find import for class android.hardware.common.NativeHandle. Searched here:
  - /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/interfaces/graphics/common/aidl/
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/plugin_store/V4L2PluginStore.cpp:15:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2BqBufferPriv.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/bufferqueue/2.0/IGraphicBufferProducer.h:4:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/bufferqueue/2.0/IProducerListener.h:6:10: fatal error: 'android/hidl/manager/1.0/IServiceNotification.h' file not found
-    6 | #include <android/hidl/manager/1.0/IServiceNotification.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:19:10: fatal error: 'aidl/android/hardware/graphics/common/BlendMode.h' file not found
-   19 | #include <aidl/android/hardware/graphics/common/BlendMode.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:51:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   51 | using aidl::android::hardware::graphics::common::BlendMode;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:51:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   51 | using aidl::android::hardware::graphics::common::BlendMode;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:52:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   52 | using aidl::android::hardware::graphics::common::Cta861_3;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:52:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   52 | using aidl::android::hardware::graphics::common::Cta861_3;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:53:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   53 | using aidl::android::hardware::graphics::common::Hdr;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:53:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   53 | using aidl::android::hardware::graphics::common::Hdr;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:54:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   54 | using aidl::android::hardware::graphics::common::PlaneLayout;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:54:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   54 | using aidl::android::hardware::graphics::common::PlaneLayout;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:55:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   55 | using aidl::android::hardware::graphics::common::Smpte2086;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:55:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   55 | using aidl::android::hardware::graphics::common::Smpte2086;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:62:22: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   62 | using ChromaSiting = aidl::android::hardware::graphics::common::ChromaSiting;
+      |                      ^~~~
+      |                      hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:62:22: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   62 | using ChromaSiting = aidl::android::hardware::graphics::common::ChromaSiting;
+      |                      ^~~~~~~~~~~~~
+      |                      android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:63:21: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   63 | using Compression = aidl::android::hardware::graphics::common::Compression;
+      |                     ^~~~
+      |                     hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:63:21: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   63 | using Compression = aidl::android::hardware::graphics::common::Compression;
+      |                     ^~~~~~~~~~~~~
+      |                     android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:64:20: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   64 | using Interlaced = aidl::android::hardware::graphics::common::Interlaced;
+      |                    ^~~~
+      |                    hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:64:20: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   64 | using Interlaced = aidl::android::hardware::graphics::common::Interlaced;
+      |                    ^~~~~~~~~~~~~
+      |                    android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:8: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |        ^~~~
+      |        hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:8: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |        ^~~~~~~~~~~~~
+      |        android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:12: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |            ^~~~
+      |            hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:19:10: fatal error: 'aidl/android/hardware/graphics/common/BlendMode.h' file not found
-   19 | #include <aidl/android/hardware/graphics/common/BlendMode.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:51:7: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   51 | using aidl::android::hardware::graphics::common::BlendMode;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:52:7: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   52 | using aidl::android::hardware::graphics::common::Cta861_3;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:53:7: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   53 | using aidl::android::hardware::graphics::common::Hdr;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:54:7: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   54 | using aidl::android::hardware::graphics::common::PlaneLayout;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:55:7: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   55 | using aidl::android::hardware::graphics::common::Smpte2086;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:62:22: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   62 | using ChromaSiting = aidl::android::hardware::graphics::common::ChromaSiting;
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:63:21: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   63 | using Compression = aidl::android::hardware::graphics::common::Compression;
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                     hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:64:20: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   64 | using Interlaced = aidl::android::hardware::graphics::common::Interlaced;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                    hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:8: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |        hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:12: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |            hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:37: error: initialization of non-aggregate type 'hardware::graphics::common::XyColor' with a designated initializer list
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |                                     ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:71:12: error: initialization of non-aggregate type 'Smpte2086' with a designated initializer list
+   71 |     return Smpte2086{.primaryRed = translate(metadata.displayPrimaryRed),
+      |            ^        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                      .primaryGreen = translate(metadata.displayPrimaryGreen),
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                      .primaryBlue = translate(metadata.displayPrimaryBlue),
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                      .whitePoint = translate(metadata.whitePoint),
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   75 |                      .maxLuminance = metadata.maxLuminance,
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   76 |                      .minLuminance = metadata.minLuminance};
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:80:12: error: initialization of non-aggregate type 'Cta861_3' with a designated initializer list
+   80 |     return Cta861_3{.maxContentLightLevel = metadata.maxContentLightLevel,
+      |            ^       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   81 |                     .maxFrameAverageLightLevel = metadata.maxFrameAverageLightLevel};
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:144:13: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+  144 |             aidl::android::hardware::graphics::common::ExtendableType* outCompression);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:148:13: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+  148 |             aidl::android::hardware::graphics::common::ExtendableType* outInterlaced);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:152:13: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+  152 |             aidl::android::hardware::graphics::common::ExtendableType* outChromaSiting);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+16 errors generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/H264NalParser.cpp:8:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
    32 |     uint8_t type() const;
@@ -31,102 +332,356 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4
    47 |     virtual uint8_t type() const = 0;
       |                     ^
 1 warning generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:240:17: error: no matching function for call to 'isValidPlane'
-  240 |     ALOG_ASSERT(isValidPlane(plane, format));
-      |                 ^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
-  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
-      |                                               ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
-  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
-      |                                                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
-  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
-      |                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
-  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
-      |                                                   ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoPixelFormat.h:83:6: note: candidate function not viable: no known conversion from 'size_t' (aka 'unsigned long') to 'VideoPixelFormat' for 1st argument
-   83 | bool isValidPlane(VideoPixelFormat format, size_t plane);
-      |      ^            ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:260:17: error: no matching function for call to 'isValidPlane'
-  260 |     ALOG_ASSERT(isValidPlane(plane, format));
-      |                 ^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
-  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
-      |                                               ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
-  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
-      |                                                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
-  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
-      |                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
-  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
-      |                                                   ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoPixelFormat.h:83:6: note: candidate function not viable: no known conversion from 'size_t' (aka 'unsigned long') to 'VideoPixelFormat' for 1st argument
-   83 | bool isValidPlane(VideoPixelFormat format, size_t plane);
-      |      ^            ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:268:17: error: no matching function for call to 'isValidPlane'
-  268 |     ALOG_ASSERT(isValidPlane(plane, format));
-      |                 ^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
-  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
-      |                                               ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
-  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
-      |                                                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
-  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
-      |                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
-  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
-      |                                                   ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoPixelFormat.h:83:6: note: candidate function not viable: no known conversion from 'size_t' (aka 'unsigned long') to 'VideoPixelFormat' for 1st argument
-   83 | bool isValidPlane(VideoPixelFormat format, size_t plane);
-      |      ^            ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:302:35: error: no member named 'size' in namespace 'base'
-  302 |         ALOG_ASSERT(plane < base::size(bytes_per_element));
-      |                             ~~~~~~^
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
-  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
-      |                                               ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
-  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
-      |                                                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
-  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
-      |                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
-  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
-      |                                                   ^~~
-4 errors generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentFactory.cpp:10:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputBufferManager.h:20:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/media/c2/1.0/IComponentListener.h:7:10: fatal error: 'android/hidl/manager/1.0/IServiceNotification.h' file not found
-    7 | #include <android/hidl/manager/1.0/IServiceNotification.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:19:10: fatal error: 'aidl/android/hardware/graphics/common/BlendMode.h' file not found
-   19 | #include <aidl/android/hardware/graphics/common/BlendMode.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:51:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   51 | using aidl::android::hardware::graphics::common::BlendMode;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:51:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   51 | using aidl::android::hardware::graphics::common::BlendMode;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:52:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   52 | using aidl::android::hardware::graphics::common::Cta861_3;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:52:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   52 | using aidl::android::hardware::graphics::common::Cta861_3;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:53:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   53 | using aidl::android::hardware::graphics::common::Hdr;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:53:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   53 | using aidl::android::hardware::graphics::common::Hdr;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:54:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   54 | using aidl::android::hardware::graphics::common::PlaneLayout;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:54:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   54 | using aidl::android::hardware::graphics::common::PlaneLayout;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:55:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   55 | using aidl::android::hardware::graphics::common::Smpte2086;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:55:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   55 | using aidl::android::hardware::graphics::common::Smpte2086;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:62:22: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   62 | using ChromaSiting = aidl::android::hardware::graphics::common::ChromaSiting;
+      |                      ^~~~
+      |                      hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:62:22: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   62 | using ChromaSiting = aidl::android::hardware::graphics::common::ChromaSiting;
+      |                      ^~~~~~~~~~~~~
+      |                      android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:63:21: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   63 | using Compression = aidl::android::hardware::graphics::common::Compression;
+      |                     ^~~~
+      |                     hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:63:21: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   63 | using Compression = aidl::android::hardware::graphics::common::Compression;
+      |                     ^~~~~~~~~~~~~
+      |                     android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:64:20: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   64 | using Interlaced = aidl::android::hardware::graphics::common::Interlaced;
+      |                    ^~~~
+      |                    hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:64:20: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   64 | using Interlaced = aidl::android::hardware::graphics::common::Interlaced;
+      |                    ^~~~~~~~~~~~~
+      |                    android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:8: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |        ^~~~
+      |        hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:8: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |        ^~~~~~~~~~~~~
+      |        android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:12: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |            ^~~~
+      |            hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:19:10: fatal error: 'aidl/android/hardware/graphics/common/BlendMode.h' file not found
-   19 | #include <aidl/android/hardware/graphics/common/BlendMode.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/ComponentStore.cpp:126:17: error: use of undeclared identifier 'V4L2ComponentName'
-  126 |     ALOG_ASSERT(V4L2ComponentName::isValid(name.c_str()));
-      |                 ^
-1 error generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:51:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   51 | using aidl::android::hardware::graphics::common::BlendMode;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:51:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   51 | using aidl::android::hardware::graphics::common::BlendMode;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:52:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   52 | using aidl::android::hardware::graphics::common::Cta861_3;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:52:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   52 | using aidl::android::hardware::graphics::common::Cta861_3;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:53:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   53 | using aidl::android::hardware::graphics::common::Hdr;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:53:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   53 | using aidl::android::hardware::graphics::common::Hdr;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:54:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   54 | using aidl::android::hardware::graphics::common::PlaneLayout;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:54:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   54 | using aidl::android::hardware::graphics::common::PlaneLayout;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:55:7: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   55 | using aidl::android::hardware::graphics::common::Smpte2086;
+      |       ^~~~
+      |       hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:55:7: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   55 | using aidl::android::hardware::graphics::common::Smpte2086;
+      |       ^~~~~~~~~~~~~
+      |       android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:62:22: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   62 | using ChromaSiting = aidl::android::hardware::graphics::common::ChromaSiting;
+      |                      ^~~~
+      |                      hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:62:22: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   62 | using ChromaSiting = aidl::android::hardware::graphics::common::ChromaSiting;
+      |                      ^~~~~~~~~~~~~
+      |                      android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:63:21: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   63 | using Compression = aidl::android::hardware::graphics::common::Compression;
+      |                     ^~~~
+      |                     hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:63:21: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   63 | using Compression = aidl::android::hardware::graphics::common::Compression;
+      |                     ^~~~~~~~~~~~~
+      |                     android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:64:20: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   64 | using Interlaced = aidl::android::hardware::graphics::common::Interlaced;
+      |                    ^~~~
+      |                    hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:64:20: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   64 | using Interlaced = aidl::android::hardware::graphics::common::Interlaced;
+      |                    ^~~~~~~~~~~~~
+      |                    android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:8: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |        ^~~~
+      |        hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:8: error: no member named 'android' in namespace 'android::hidl'; did you mean simply 'android'?
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |        ^~~~~~~~~~~~~
+      |        android
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:31:11: note: 'android' declared here
+   31 | namespace android {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:12: error: use of undeclared identifier 'aidl'; did you mean 'hidl'?
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |            ^~~~
+      |            hidl
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:56:11: note: 'hidl' declared here
+   56 | namespace hidl {
+      |           ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/DecodeComponent.cpp:31:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
    32 |     uint8_t type() const;
@@ -138,7 +693,152 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:19:10: fatal error: 'aidl/android/hardware/graphics/common/BlendMode.h' file not found
-   19 | #include <aidl/android/hardware/graphics/common/BlendMode.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:51:7: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   51 | using aidl::android::hardware::graphics::common::BlendMode;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:52:7: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   52 | using aidl::android::hardware::graphics::common::Cta861_3;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:53:7: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   53 | using aidl::android::hardware::graphics::common::Hdr;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:54:7: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   54 | using aidl::android::hardware::graphics::common::PlaneLayout;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:55:7: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   55 | using aidl::android::hardware::graphics::common::Smpte2086;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:62:22: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   62 | using ChromaSiting = aidl::android::hardware::graphics::common::ChromaSiting;
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                      hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:63:21: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   63 | using Compression = aidl::android::hardware::graphics::common::Compression;
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                     hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:64:20: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   64 | using Interlaced = aidl::android::hardware::graphics::common::Interlaced;
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                    hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:66:8: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   66 | inline aidl::android::hardware::graphics::common::XyColor translate(const android_xy_color& color) {
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |        hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:12: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |            hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:67:37: error: initialization of non-aggregate type 'hardware::graphics::common::XyColor' with a designated initializer list
+   67 |     return aidl::android::hardware::graphics::common::XyColor{.x = color.x, .y = color.y};
+      |                                     ^                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:71:12: error: initialization of non-aggregate type 'Smpte2086' with a designated initializer list
+   71 |     return Smpte2086{.primaryRed = translate(metadata.displayPrimaryRed),
+      |            ^        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                      .primaryGreen = translate(metadata.displayPrimaryGreen),
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                      .primaryBlue = translate(metadata.displayPrimaryBlue),
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                      .whitePoint = translate(metadata.whitePoint),
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   75 |                      .maxLuminance = metadata.maxLuminance,
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   76 |                      .minLuminance = metadata.minLuminance};
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:80:12: error: initialization of non-aggregate type 'Cta861_3' with a designated initializer list
+   80 |     return Cta861_3{.maxContentLightLevel = metadata.maxContentLightLevel,
+      |            ^       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   81 |                     .maxFrameAverageLightLevel = metadata.maxFrameAverageLightLevel};
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:144:13: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+  144 |             aidl::android::hardware::graphics::common::ExtendableType* outCompression);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:148:13: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+  148 |             aidl::android::hardware::graphics::common::ExtendableType* outInterlaced);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:152:13: error: no member named 'graphics' in namespace 'aidl::android::hardware'; did you mean 'hardware::graphics'?
+  152 |             aidl::android::hardware::graphics::common::ExtendableType* outChromaSiting);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             hardware::graphics
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.2/types.h:14:11: note: 'hardware::graphics' declared here
+   14 | namespace graphics {
+      |           ^
+16 errors generated.
