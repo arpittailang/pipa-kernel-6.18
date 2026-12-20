@@ -1,233 +1,692 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/plugin_store/V4L2PluginStore.cpp:15:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2BqBufferPriv.h:20:10: fatal error: 'android/hardware/graphics/bufferqueue/2.0/IGraphicBufferProducer.h' file not found
-   20 | #include <android/hardware/graphics/bufferqueue/2.0/IGraphicBufferProducer.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/Common.cpp:5:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:14:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/Rect.h:27:10: fatal error: 'math/HashCombine.h' file not found
-   27 | #include <math/HashCombine.h>
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateCppImpl.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/TypeDef.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/TypeDef.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Interface.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Interface.h:24:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   24 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DeathRecipientType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DeathRecipientType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Annotation.cpp:20:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   20 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/HandleType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/HandleType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateJava.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateJavaImpl.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/HidlTypeAssertion.cpp:19:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   19 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ConstantExpression.h:28,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/EnumType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/EnumType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
+   22 | #include <hidl-util/FQName.h>
       |          ^~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:28:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/ANativeObjectBase.h:22:10: fatal error: 'nativebase/nativebase.h' file not found
-   22 | #include <nativebase/nativebase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2PlatformSupport.h:25:10: fatal error: 'android-base/unique_fd.h' file not found
-   25 | #include <android-base/unique_fd.h>
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/metadata/test.cpp:17:10: fatal error: gmock/gmock.h: No such file or directory
+   17 | #include <gmock/gmock.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/oneway.cpp:22:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/namingConventions.cpp:17:10: fatal error: hidl-util/StringHelper.h: No such file or directory
+   17 | #include <hidl-util/StringHelper.h>
       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/H264NalParser.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:10:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:10:10: fatal error: 'media/stagefright/foundation/ABitReader.h' file not found
-   10 | #include <media/stagefright/foundation/ABitReader.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/HEVCNalParser.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/HEVCNalParser.h:10:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:10:10: fatal error: 'media/stagefright/foundation/ABitReader.h' file not found
-   10 | #include <media/stagefright/foundation/ABitReader.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/NalParser.cpp:10:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:10:10: fatal error: 'media/stagefright/foundation/ABitReader.h' file not found
-   10 | #include <media/stagefright/foundation/ABitReader.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:240:17: error: no matching function for call to 'isValidPlane'
-  240 |     ALOG_ASSERT(isValidPlane(plane, format));
-      |                 ^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
-  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
-      |                                               ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
-  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
-      |                                                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
-  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
-      |                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
-  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
-      |                                                   ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoPixelFormat.h:83:6: note: candidate function not viable: no known conversion from 'size_t' (aka 'unsigned long') to 'VideoPixelFormat' for 1st argument
-   83 | bool isValidPlane(VideoPixelFormat format, size_t plane);
-      |      ^            ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:260:17: error: no matching function for call to 'isValidPlane'
-  260 |     ALOG_ASSERT(isValidPlane(plane, format));
-      |                 ^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
-  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
-      |                                               ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
-  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
-      |                                                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
-  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
-      |                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
-  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
-      |                                                   ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoPixelFormat.h:83:6: note: candidate function not viable: no known conversion from 'size_t' (aka 'unsigned long') to 'VideoPixelFormat' for 1st argument
-   83 | bool isValidPlane(VideoPixelFormat format, size_t plane);
-      |      ^            ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:268:17: error: no matching function for call to 'isValidPlane'
-  268 |     ALOG_ASSERT(isValidPlane(plane, format));
-      |                 ^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
-  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
-      |                                               ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
-  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
-      |                                                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
-  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
-      |                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
-  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
-      |                                                   ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoPixelFormat.h:83:6: note: candidate function not viable: no known conversion from 'size_t' (aka 'unsigned long') to 'VideoPixelFormat' for 1st argument
-   83 | bool isValidPlane(VideoPixelFormat format, size_t plane);
-      |      ^            ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:302:35: error: no member named 'size' in namespace 'base'
-  302 |         ALOG_ASSERT(plane < base::size(bytes_per_element));
-      |                             ~~~~~~^
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
-  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
-      |                                               ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
-  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
-      |                                                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
-  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
-      |                     ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
-  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
-      |                                                   ^~~
-4 errors generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoTypes.cpp:8:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:10: fatal error: 'android/hardware/graphics/common/1.0/types.h' file not found
-   12 | #include <android/hardware/graphics/common/1.0/types.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentCommon.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2ComponentCommon.h:8:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:10: fatal error: 'android/hardware/graphics/common/1.0/types.h' file not found
-   12 | #include <android/hardware/graphics/common/1.0/types.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentFactory.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2ComponentFactory.h:13:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:14:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/Rect.h:27:10: fatal error: 'math/HashCombine.h' file not found
-   27 | #include <math/HashCombine.h>
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/safeunion.cpp:22:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/emptyStructs.cpp:19:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/methodDocComment.cpp:18:10: fatal error: hidl-util/StringHelper.h: No such file or directory
+   18 | #include <hidl-util/StringHelper.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/importTypes.cpp:17:10: fatal error: hidl-util/FQName.h: No such file or directory
+   17 | #include <hidl-util/FQName.h>
       |          ^~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentStore.cpp:18:10: fatal error: 'media/stagefright/foundation/MediaDefs.h' file not found
-   18 | #include <media/stagefright/foundation/MediaDefs.h>
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/unhandledComments.cpp:19:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/methodVersions.cpp:19:10: fatal error: hidl-util/FQName.h: No such file or directory
+   19 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/enumMaxAndAll.cpp:18:10: fatal error: hidl-util/StringHelper.h: No such file or directory
+   18 | #include <hidl-util/StringHelper.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/main.cpp:17:10: fatal error: hidl-util/FQName.h: No such file or directory
+   17 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/test/main.cpp:17:10: fatal error: gmock/gmock.h: No such file or directory
+   17 | #include <gmock/gmock.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
+   22 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateInheritanceHierarchy.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateDependencies.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateCpp.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/FmqType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/FmqType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/CompoundType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/CompoundType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
+   22 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/main.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateVts.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ArrayType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ArrayType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
+   22 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/VectorType.h:23,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/VectorType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
+   22 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ScalarType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ScalarType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/utils/FQName.cpp:17:10: fatal error: FQName.h: No such file or directory
+   17 | #include "FQName.h"
+      |          ^~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/utils/FqInstance.cpp:17:10: fatal error: FqInstance.h: No such file or directory
+   17 | #include "FqInstance.h"
+      |          ^~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/Hash.cpp:17:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   17 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/host_utils_test/main.cpp:19:10: fatal error: hidl-util/StringHelper.h: No such file or directory
+   19 | #include <hidl-util/StringHelper.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/java_test/hidl_test_java_native.cpp:23:10: fatal error: android/hardware/tests/baz/1.0/IBaz.h: No such file or directory
+   23 | #include <android/hardware/tests/baz/1.0/IBaz.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/host_test/main.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/FooCallback.cpp:4:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/FooCallback.h:4:10: fatal error: android/hardware/tests/foo/1.0/IFooCallback.h: No such file or directory
+    4 | #include <android/hardware/tests/foo/1.0/IFooCallback.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/static_test.cpp:2:10: fatal error: android/hardware/tests/bar/1.0/IImportRules.h: No such file or directory
+    2 | #include <android/hardware/tests/bar/1.0/IImportRules.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/hidl_test_servers.cpp:19:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/hidl_test.h:20:10: fatal error: android/hardware/tests/bar/1.0/IBar.h: No such file or directory
+   20 | #include <android/hardware/tests/bar/1.0/IBar.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/hidl_test_client.cpp:3:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/FooCallback.h:4:10: fatal error: android/hardware/tests/foo/1.0/IFooCallback.h: No such file or directory
+    4 | #include <android/hardware/tests/foo/1.0/IFooCallback.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/lazy_test/hidl_lazy_test.cpp:30:10: fatal error: android/hardware/tests/lazy/1.1/ILazy.h: No such file or directory
+   30 | #include <android/hardware/tests/lazy/1.1/ILazy.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/lazy_test/hidl_lazy_test_server.cpp:18:10: fatal error: android/hardware/tests/lazy/1.1/ILazy.h: No such file or directory
+   18 | #include <android/hardware/tests/lazy/1.1/ILazy.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/lazy_test/hidl_lazy_cb_test_server.cpp:20:10: fatal error: android/hardware/tests/lazy_cb/1.0/ILazyCb.h: No such file or directory
+   20 | #include <android/hardware/tests/lazy_cb/1.0/ILazyCb.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/export_test/test.cpp:17:10: fatal error: export-base.h: No such file or directory
+   17 | #include <export-base.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/utils_test/main.cpp:19:10: fatal error: hidl-util/FqInstance.h: No such file or directory
+   19 | #include <hidl-util/FqInstance.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/utils_test/fuzzer.cpp:17:10: fatal error: hidl-util/FQName.h: No such file or directory
+   17 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DocComment.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DocComment.h:21:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   21 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/MemoryType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/MemoryType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateFormattedHidl.cpp:17:10: fatal error: hidl-util/FQName.h: No such file or directory
+   17 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/PointerType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/PointerType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/CompositeDeclaration.h:20,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/CompositeDeclaration.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   24 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/TypeDef.h:24,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/TypeDef.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   24 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/AST.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/AST.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Expression.h:22:10: fatal error: hidl-util/StringHelper.h: No such file or directory
+   22 | #include <hidl-util/StringHelper.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   24 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Include.h:20,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Include.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   24 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Type.h:20,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Type.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Expression.h:22:10: fatal error: hidl-util/StringHelper.h: No such file or directory
+   22 | #include <hidl-util/StringHelper.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/EnumVarDeclaration.cpp:17:10: fatal error: hidl-util/StringHelper.h: No such file or directory
+   17 | #include <hidl-util/StringHelper.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Expression.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Expression.h:22:10: fatal error: hidl-util/StringHelper.h: No such file or directory
+   22 | #include <hidl-util/StringHelper.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/FunctionDeclaration.h:20,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/FunctionDeclaration.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   24 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/AST.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/main.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Expression.h:22:10: fatal error: hidl-util/StringHelper.h: No such file or directory
+   22 | #include <hidl-util/StringHelper.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/VarDeclaration.h:20,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/VarDeclaration.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   24 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Define.h:24,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Define.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   24 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Note.h:24,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Note.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   24 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/host_utils/StringHelper.cpp:17:10: fatal error: StringHelper.h: No such file or directory
+   17 | #include "StringHelper.h"
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/host_utils/Formatter.cpp:17:10: fatal error: Formatter.h: No such file or directory
+   17 | #include "Formatter.h"
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ConstantExpression.h:28,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ConstantExpression.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
+   22 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Method.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Method.h:22:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   22 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/StringType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/StringType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:23,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlNamedType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
+   22 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.cpp:20:10: fatal error: hidl-util/FQName.h: No such file or directory
+   20 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/main.cpp:19:10: fatal error: hidl-util/FQName.h: No such file or directory
+   19 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:17:10: fatal error: hidl-util/FQName.h: No such file or directory
+   17 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/test/translate_cpp_test.cpp:17:10: fatal error: hidl2aidl/test/extension/translate-cpp.h: No such file or directory
+   17 | #include <hidl2aidl/test/extension/translate-cpp.h>
       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2DecodeComponent.h:5:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeComponent.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h:15:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:14:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/Rect.h:27:10: fatal error: 'math/HashCombine.h' file not found
-   27 | #include <math/HashCombine.h>
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/test/translate_ndk_test.cpp:17:10: fatal error: hidl2aidl/test/extension/translate-ndk.h: No such file or directory
+   17 | #include <hidl2aidl/test/extension/translate-ndk.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/test/ndk_test_compile.cpp:20:10: fatal error: aidl/hidl2aidl/test/BnBar.h: No such file or directory
+   20 | #include <aidl/hidl2aidl/test/BnBar.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/test/cpp_test_compile.cpp:20:10: fatal error: hidl2aidl/test/BnBar.h: No such file or directory
+   20 | #include <hidl2aidl/test/BnBar.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlInterface.cpp:20:10: fatal error: hidl-util/FQName.h: No such file or directory
+   20 | #include <hidl-util/FQName.h>
       |          ^~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:28:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/ANativeObjectBase.h:22:10: fatal error: 'nativebase/nativebase.h' file not found
-   22 | #include <nativebase/nativebase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Device.cpp:13:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:14:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/Rect.h:27:10: fatal error: 'math/HashCombine.h' file not found
-   27 | #include <math/HashCombine.h>
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:19:10: fatal error: hidl-util/FQName.h: No such file or directory
+   19 | #include <hidl-util/FQName.h>
       |          ^~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DevicePoller.cpp:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:14:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/Rect.h:27:10: fatal error: 'math/HashCombine.h' file not found
-   27 | #include <math/HashCombine.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2EncodeComponent.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2EncodeComponent.h:8:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/EncodeComponent.h:21:10: fatal error: 'SimpleC2Interface.h' file not found
-   21 | #include <SimpleC2Interface.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Encoder.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Encoder.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:14:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/Rect.h:27:10: fatal error: 'math/HashCombine.h' file not found
-   27 | #include <math/HashCombine.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/ComponentStore.cpp:8:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/ComponentStore.h:13:10: fatal error: 'android-base/thread_annotations.h' file not found
-   13 | #include <android-base/thread_annotations.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/DecodeComponent.cpp:9:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeComponent.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h:15:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:14:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/Rect.h:27:10: fatal error: 'math/HashCombine.h' file not found
-   27 | #include <math/HashCombine.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/DecodeInterface.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h:15:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:14:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/Rect.h:27:10: fatal error: 'math/HashCombine.h' file not found
-   27 | #include <math/HashCombine.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:9:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/EncodeComponent.h:21:10: fatal error: 'SimpleC2Interface.h' file not found
-   21 | #include <SimpleC2Interface.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeInterface.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/EncodeInterface.h:17:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:14:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/Rect.h:27:10: fatal error: 'math/HashCombine.h' file not found
-   27 | #include <math/HashCombine.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/VideoDecoder.cpp:5:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/VideoDecoder.h:13:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:10: fatal error: 'android/hardware/graphics/common/1.0/types.h' file not found
-   12 | #include <android/hardware/graphics/common/1.0/types.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/VideoEncoder.cpp:5:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/VideoEncoder.h:15:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:14:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/Rect.h:27:10: fatal error: 'math/HashCombine.h' file not found
-   27 | #include <math/HashCombine.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/VideoFrame.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/VideoFrame.h:13:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/Rect.h:27:10: fatal error: 'math/HashCombine.h' file not found
-   27 | #include <math/HashCombine.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/VideoFramePool.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/VideoFramePool.h:20:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:10: fatal error: 'android/hardware/graphics/common/1.0/types.h' file not found
-   12 | #include <android/hardware/graphics/common/1.0/types.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/test_main.cpp:17:10: fatal error: gtest/gtest.h: No such file or directory
+   17 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/scopeguard_test.cpp:22:10: fatal error: gtest/gtest.h: No such file or directory
+   22 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/properties_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::StartsWith(std::string_view, std::string_view)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:95:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘starts_with’
+   95 |   return s.starts_with(prefix);
+      |            ^~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::StartsWith(std::string_view, char)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:99:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘starts_with’
+   99 |   return s.starts_with(prefix);
+      |            ^~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::EndsWith(std::string_view, std::string_view)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:107:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘ends_with’
+  107 |   return s.ends_with(suffix);
+      |            ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::EndsWith(std::string_view, char)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:111:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘ends_with’
+  111 |   return s.ends_with(suffix);
+      |            ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/endian_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/chrono_utils_test.cpp:26:10: fatal error: gtest/gtest.h: No such file or directory
+   26 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging_splitters_test.cpp:22:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/silent_death_test.h:20:10: fatal error: gtest/gtest.h: No such file or directory
+   20 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsedouble_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging_test.cpp:35:10: fatal error: gtest/gtest.h: No such file or directory
+   35 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/function_ref_benchmark.cpp:19:10: fatal error: benchmark/benchmark.h: No such file or directory
+   19 | #include <benchmark/benchmark.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/utf8_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/test_utils_test.cpp:21:10: fatal error: gtest/gtest-spi.h: No such file or directory
+   21 | #include <gtest/gtest-spi.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/errors_windows.cpp:19:10: fatal error: windows.h: No such file or directory
+   19 | #include <windows.h>
+      |          ^~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/cmsg_test.cpp:22:10: fatal error: gtest/gtest.h: No such file or directory
+   22 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/no_destructor_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp: In function ‘void android::base::SetDefaultTag(const std::string&)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:218:35: error: expected primary-expression before numeric constant
+  218 |   if (__builtin_available(android 30, *)) {
+      |                                   ^~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:218:40: error: expected primary-expression before ‘)’ token
+  218 |   if (__builtin_available(android 30, *)) {
+      |                                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:218:7: error: ‘__builtin_available’ was not declared in this scope; did you mean ‘__builtin_scalbln’?
+  218 |   if (__builtin_available(android 30, *)) {
+      |       ^~~~~~~~~~~~~~~~~~~
+      |       __builtin_scalbln
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp: In function ‘void android::base::LogdLogChunk(LogId, LogSeverity, const char*, const char*)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:326:35: error: expected primary-expression before numeric constant
+  326 |   if (__builtin_available(android 30, *)) {
+      |                                   ^~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:326:40: error: expected primary-expression before ‘)’ token
+  326 |   if (__builtin_available(android 30, *)) {
+      |                                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:326:7: error: ‘__builtin_available’ was not declared in this scope; did you mean ‘__builtin_scalbln’?
+  326 |   if (__builtin_available(android 30, *)) {
+      |       ^~~~~~~~~~~~~~~~~~~
+      |       __builtin_scalbln
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp: In function ‘android::base::LogFunction android::base::SetLogger(LogFunction&&)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:408:35: error: expected primary-expression before numeric constant
+  408 |   if (__builtin_available(android 30, *)) {
+      |                                   ^~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:408:40: error: expected primary-expression before ‘)’ token
+  408 |   if (__builtin_available(android 30, *)) {
+      |                                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:408:7: error: ‘__builtin_available’ was not declared in this scope; did you mean ‘__builtin_scalbln’?
+  408 |   if (__builtin_available(android 30, *)) {
+      |       ^~~~~~~~~~~~~~~~~~~
+      |       __builtin_scalbln
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp: In function ‘android::base::AbortFunction android::base::SetAborter(AbortFunction&&)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:424:35: error: expected primary-expression before numeric constant
+  424 |   if (__builtin_available(android 30, *)) {
+      |                                   ^~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:424:40: error: expected primary-expression before ‘)’ token
+  424 |   if (__builtin_available(android 30, *)) {
+      |                                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:424:7: error: ‘__builtin_available’ was not declared in this scope; did you mean ‘__builtin_scalbln’?
+  424 |   if (__builtin_available(android 30, *)) {
+      |       ^~~~~~~~~~~~~~~~~~~
+      |       __builtin_scalbln
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp: In destructor ‘android::base::LogMessage::~LogMessage()’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:512:37: error: expected primary-expression before numeric constant
+  512 |     if (__builtin_available(android 30, *)) {
+      |                                     ^~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:512:42: error: expected primary-expression before ‘)’ token
+  512 |     if (__builtin_available(android 30, *)) {
+      |                                          ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:512:9: error: ‘__builtin_available’ was not declared in this scope; did you mean ‘__builtin_scalbln’?
+  512 |     if (__builtin_available(android 30, *)) {
+      |         ^~~~~~~~~~~~~~~~~~~
+      |         __builtin_scalbln
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp: In static member function ‘static void android::base::LogMessage::LogLine(const char*, unsigned int, android::base::LogSeverity, const char*, const char*)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:527:35: error: expected primary-expression before numeric constant
+  527 |   if (__builtin_available(android 30, *)) {
+      |                                   ^~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:527:40: error: expected primary-expression before ‘)’ token
+  527 |   if (__builtin_available(android 30, *)) {
+      |                                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:527:7: error: ‘__builtin_available’ was not declared in this scope; did you mean ‘__builtin_scalbln’?
+  527 |   if (__builtin_available(android 30, *)) {
+      |       ^~~~~~~~~~~~~~~~~~~
+      |       __builtin_scalbln
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp: In function ‘android::base::LogSeverity android::base::GetMinimumLogSeverity()’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:546:35: error: expected primary-expression before numeric constant
+  546 |   if (__builtin_available(android 30, *)) {
+      |                                   ^~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:546:40: error: expected primary-expression before ‘)’ token
+  546 |   if (__builtin_available(android 30, *)) {
+      |                                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:546:7: error: ‘__builtin_available’ was not declared in this scope; did you mean ‘__builtin_scalbln’?
+  546 |   if (__builtin_available(android 30, *)) {
+      |       ^~~~~~~~~~~~~~~~~~~
+      |       __builtin_scalbln
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp: In function ‘bool android::base::ShouldLog(LogSeverity, const char*)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:557:35: error: expected primary-expression before numeric constant
+  557 |   if (__builtin_available(android 30, *)) {
+      |                                   ^~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:557:40: error: expected primary-expression before ‘)’ token
+  557 |   if (__builtin_available(android 30, *)) {
+      |                                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:557:7: error: ‘__builtin_available’ was not declared in this scope; did you mean ‘__builtin_scalbln’?
+  557 |   if (__builtin_available(android 30, *)) {
+      |       ^~~~~~~~~~~~~~~~~~~
+      |       __builtin_scalbln
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp: In function ‘android::base::LogSeverity android::base::SetMinimumLogSeverity(LogSeverity)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:566:35: error: expected primary-expression before numeric constant
+  566 |   if (__builtin_available(android 30, *)) {
+      |                                   ^~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:566:40: error: expected primary-expression before ‘)’ token
+  566 |   if (__builtin_available(android 30, *)) {
+      |                                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:566:7: error: ‘__builtin_available’ was not declared in this scope; did you mean ‘__builtin_scalbln’?
+  566 |   if (__builtin_available(android 30, *)) {
+      |       ^~~~~~~~~~~~~~~~~~~
+      |       __builtin_scalbln
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/stringprintf_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/expected_test.cpp:23:10: fatal error: gtest/gtest.h: No such file or directory
+   23 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/result.h:104,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/result.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/format.h:23:10: fatal error: fmt/chrono.h: No such file or directory
+   23 | #include <fmt/chrono.h>
+      |          ^~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsenetaddress_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/macros_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/utf8.cpp:17:10: fatal error: windows.h: No such file or directory
+   17 | #include <windows.h>
+      |          ^~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/result.h:104,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/result_test.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/format.h:23:10: fatal error: fmt/chrono.h: No such file or directory
+   23 | #include <fmt/chrono.h>
+      |          ^~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/posix_strerror_r.cpp: In function ‘int android::base::posix_strerror_r(int, char*, size_t)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/posix_strerror_r.cpp:29:10: error: ‘strerror_r’ was not declared in this scope; did you mean ‘strerror’?
+   29 |   return strerror_r(errnum, buf, buflen);
+      |          ^~~~~~~~~~
+      |          strerror
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/format_benchmark.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/format.h:23:10: fatal error: fmt/chrono.h: No such file or directory
+   23 | #include <fmt/chrono.h>
+      |          ^~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsebool_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/hex_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/mapped_file_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/file_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parseint_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/process_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/function_ref_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/tidy/unique_fd_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/errors_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsenetaddress_fuzzer.cpp:17:10: fatal error: fuzzer/FuzzedDataProvider.h: No such file or directory
+   17 | #include <fuzzer/FuzzedDataProvider.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/file_benchmark.cpp:21:10: fatal error: benchmark/benchmark.h: No such file or directory
+   21 | #include <benchmark/benchmark.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:19:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_l.ll:33:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
