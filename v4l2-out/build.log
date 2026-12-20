@@ -26,9 +26,3 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/l
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/android/log.h:385:9: note: previous declaration ‘int32_t __android_log_set_minimum_priority(int32_t)’
   385 | int32_t __android_log_set_minimum_priority(int32_t priority) __INTRODUCED_IN(30);
       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-obj/compat.cpp:25:2: error: expected ‘}’ at end of input
-   25 | }
-      |  ^
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-obj/compat.cpp:4:12: note: to match this ‘{’
-    4 | extern "C" {
-      |            ^
