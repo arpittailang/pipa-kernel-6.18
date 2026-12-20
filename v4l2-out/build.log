@@ -1,10 +1,5 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/patches/0001-fix-upstream-compile-errors.patch:45: new blank line at EOF.
-+
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/patches/0001-fix-upstream-compile-errors.patch:62: new blank line at EOF.
-+
-warning: 2 lines add whitespace errors.
 ERROR: /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/interfaces/graphics/common/aidl/android/hardware/graphics/common/HardwareBuffer.aidl: Couldn't find import for class android.hardware.common.NativeHandle. Searched here:
  - /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/interfaces/graphics/common/aidl/
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
@@ -332,6 +327,76 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4
    47 |     virtual uint8_t type() const = 0;
       |                     ^
 1 warning generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:240:17: error: no matching function for call to 'isValidPlane'
+  240 |     ALOG_ASSERT(isValidPlane(plane, format));
+      |                 ^~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
+  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
+      |                                               ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
+  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
+      |                                                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
+  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
+      |                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
+  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
+      |                                                   ^~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoPixelFormat.h:83:6: note: candidate function not viable: no known conversion from 'size_t' (aka 'unsigned long') to 'VideoPixelFormat' for 1st argument
+   83 | bool isValidPlane(VideoPixelFormat format, size_t plane);
+      |      ^            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:260:17: error: no matching function for call to 'isValidPlane'
+  260 |     ALOG_ASSERT(isValidPlane(plane, format));
+      |                 ^~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
+  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
+      |                                               ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
+  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
+      |                                                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
+  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
+      |                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
+  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
+      |                                                   ^~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoPixelFormat.h:83:6: note: candidate function not viable: no known conversion from 'size_t' (aka 'unsigned long') to 'VideoPixelFormat' for 1st argument
+   83 | bool isValidPlane(VideoPixelFormat format, size_t plane);
+      |      ^            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:268:17: error: no matching function for call to 'isValidPlane'
+  268 |     ALOG_ASSERT(isValidPlane(plane, format));
+      |                 ^~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
+  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
+      |                                               ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
+  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
+      |                                                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
+  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
+      |                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
+  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
+      |                                                   ^~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoPixelFormat.h:83:6: note: candidate function not viable: no known conversion from 'size_t' (aka 'unsigned long') to 'VideoPixelFormat' for 1st argument
+   83 | bool isValidPlane(VideoPixelFormat format, size_t plane);
+      |      ^            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:302:35: error: no member named 'size' in namespace 'base'
+  302 |         ALOG_ASSERT(plane < base::size(bytes_per_element));
+      |                             ~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
+  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
+      |                                               ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
+  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
+      |                                                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
+  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
+      |                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
+  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
+      |                                                   ^~~
+4 errors generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
@@ -682,6 +747,10 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/n
       |           ^
 fatal error: too many errors emitted, stopping now [-ferror-limit=]
 20 errors generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/ComponentStore.cpp:126:17: error: use of undeclared identifier 'V4L2ComponentName'
+  126 |     ALOG_ASSERT(V4L2ComponentName::isValid(name.c_str()));
+      |                 ^
+1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/DecodeComponent.cpp:31:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
    32 |     uint8_t type() const;
