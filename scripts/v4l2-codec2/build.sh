@@ -47,7 +47,7 @@ build_hidl_gen() {
         *) srcs+=("$f") ;;
         esac
     done
-    "$cxx" -std=c++20 -O1 -w \
+    "$cxx" -std=c++20 -O1 -w -include cstdint \
         "${inc[@]}" -I"$obj" -I"$AOSP/libbase/include" \
         -I"$AOSP/native/libs/utils/include" -I"$AOSP/core/libutils/include" \
         -I"$AOSP/fmtlib/include" \
