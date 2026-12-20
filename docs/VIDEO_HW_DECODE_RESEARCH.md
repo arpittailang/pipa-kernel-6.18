@@ -319,3 +319,34 @@ Current state: the host `hidl-gen` compiles and runs in CI; the remaining
 work is generating the header set and then compiling
 `libc2plugin_store.so` itself.
 
+### Offline include-closure check (2026-12-20, no CI round trips)
+
+Method: partial sparse clones of the same AOSP repos (`--depth 1
+--filter=blob:none`) locally, then a recursive resolver that mirrors the
+include roots of `build.sh` over every compiled `.cpp` and every header it
+transitively includes (script kept in the temp dir, `v4l2_closure.py`). It
+skips platform-conditional includes (`OS_WIN`/`OS_MAC`/`OS_IOS`/`OS_FUCHSIA`,
+`#if 0`) and filters standard C/C++ and NDK headers. Every missing header is
+reported in one pass instead of one CI run per header.
+
+Findings fixed in this round (each was a real missing root, not a guess):
+
+| missing header | real location on AOSP main | fix |
+| --- | --- | --- |
+| `android-base/*` | `system/libbase/include` (not `system/core/libbase`) | add `-I$AOSP/libbase/include` |
+| `fmq/MQDescriptorBase.h` | `system/libfmq/base/fmq` | add `-I$AOSP/libfmq/base` |
+| `media/stagefright/foundation/*` | moved to `frameworks/av/media/module/foundation/include` | add that root |
+| `bufferpool/BufferPoolTypes.h` | `frameworks/av/media/module/bufferpool/1.0/include` | add root + stage HIDL `media/bufferpool/1.0` |
+| `codec2/hidl/*/InputBufferManager.h` | moved under `av/media/codec2/hal/hidl/...` | fix both roots |
+| `C2BlockInternal.h`, `Codec2Mapper.h` | `codec2/vndk/internal`, `codec2/sfplugin/utils` | add roots |
+| `media/hardware/VideoAPI.h` | `frameworks/native/headers/media_plugin` | add root |
+| `aidl/android/hardware/graphics/common/*.h` | generated from `hardware/interfaces/.../graphics/common/aidl` | fetch SDK build-tools aidl in `fetch-aosp.sh`, generate headers in `build.sh` |
+| `binder/*`, `android/binder_*` | `frameworks/native/libs/binder` (+ ndk include_cpp/include_ndk/include_platform) | add roots |
+| `testing/gtest/include/gtest/gtest_prod.h` | shim | copy the `FRIEND_TEST` shim there |
+
+Remaining unresolved after the fixes are only platform false positives that
+the real compiler never takes: `intrin.h`/`sal.h` (MSVC), 
+`sanitizer/msan_interface.h` (MSan), plus the HIDL headers that CI generates
+with `hidl-gen` (`android.hardware.graphics.*`, `media.bufferpool`,
+`media.c2`). `android/fdsan.h` comes from the NDK sysroot.
+

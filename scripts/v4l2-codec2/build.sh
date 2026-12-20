@@ -111,7 +111,7 @@ generate_hidl_headers() {
     mkdir -p "$stage" "$HIDL_INC"
     for pkg in graphics/common/1.0 graphics/common/1.1 graphics/common/1.2 \
                graphics/bufferqueue/1.0 graphics/bufferqueue/2.0 \
-               media/1.0 media/bufferpool/2.0 media/c2/1.0 media/c2/1.1 media/c2/1.2 \
+               media/1.0 media/bufferpool/1.0 media/bufferpool/2.0 media/c2/1.0 media/c2/1.1 media/c2/1.2 \
                media/omx/1.0; do
         mkdir -p "$stage/$(dirname "$pkg")"
         ln -sfn "$AOSP/interfaces/$pkg" "$stage/$pkg"
@@ -127,6 +127,7 @@ generate_hidl_headers() {
                android.hardware.media@1.0 \
                android.hardware.graphics.bufferqueue@1.0 \
                android.hardware.graphics.bufferqueue@2.0 \
+               android.hardware.media.bufferpool@1.0 \
                android.hardware.media.bufferpool@2.0 \
                android.hardware.media.omx@1.0 \
                android.hardware.media.c2@1.0 android.hardware.media.c2@1.1 android.hardware.media.c2@1.2; do
@@ -140,15 +141,47 @@ if [ ! -x "$HIDL_GEN_BIN" ]; then
 fi
 generate_hidl_headers
 
+# ---------------------------------------------------------------------------
+# AIDL headers for the stable graphics.common types used by libui.
+# The aidl compiler comes from the Android SDK build-tools (fetched by
+# fetch-aosp.sh); AIDL_BIN can override it.
+# ---------------------------------------------------------------------------
+AIDL_BIN="${AIDL_BIN:-}"
+if [ -z "$AIDL_BIN" ]; then
+    for c in "$AOSP/../build-tools/android-15/aidl" \
+             "$AOSP/../build-tools/android-15/aidl.exe"; do
+        [ -x "$c" ] && AIDL_BIN="$c" && break
+    done
+fi
+AIDL_SRC="$AOSP/interfaces/graphics/common/aidl"
+AIDL_INC="$OUT/aidl-includes"
+
+generate_aidl_headers() {
+    [ -n "$AIDL_BIN" ] && [ -x "$AIDL_BIN" ] || {
+        echo "aidl compiler not found (AIDL_BIN)" >&2; return 1; }
+    mkdir -p "$AIDL_INC"
+    # Some files (BufferUsage, HardwareBuffer) need a newer aidl language
+    # version than build-tools r35 provides; they are not used by the build.
+    for f in "$AIDL_SRC"/android/hardware/graphics/common/*.aidl; do
+        "$AIDL_BIN" --lang=cpp --structured --stability=vintf \
+            -I"$AIDL_SRC" -h"$AIDL_INC" -o"$AIDL_INC" "$f" || true
+    done
+}
+
+generate_aidl_headers
+
 # libchrome's gtest_prod_util.h only needs the FRIEND_TEST macro.
 SHIM="$OUT/shim"
-mkdir -p "$SHIM/gtest"
+mkdir -p "$SHIM/gtest" "$SHIM/testing/gtest/include/gtest"
 printf '#pragma once\n#define FRIEND_TEST(tc, tn) friend class tc##_##tn##_Test\n' \
     > "$SHIM/gtest/gtest_prod.h"
+cp "$SHIM/gtest/gtest_prod.h" "$SHIM/testing/gtest/include/gtest/gtest_prod.h"
 
 INCLUDES=(
     -I"$SHIM"
     -I"$HIDL_INC"
+    -I"$AIDL_INC"
+    -I"$AIDL_INC/aidl"
     -I"$SRC/plugin_store/include"
     -I"$SRC/v4l2/include"
     -I"$SRC/components/include"
@@ -158,24 +191,35 @@ INCLUDES=(
     -I"$AOSP/av/media/codec2/sdl/include"
     -I"$AOSP/av/media/codec2/sfplugin/include"
     -I"$AOSP/av/media/codec2/components/base/include"
-    -I"$AOSP/av/media/codec2/hidl/1.0/utils/include"
-    -I"$AOSP/av/media/codec2/hidl/1.2/utils/include"
+    -I"$AOSP/av/media/codec2/hal/hidl/1.0/utils/include"
+    -I"$AOSP/av/media/codec2/hal/hidl/1.2/utils/include"
+    -I"$AOSP/av/media/codec2/vndk/internal"
+    -I"$AOSP/av/media/codec2/sfplugin/utils"
     -I"$AOSP/av/media/libstagefright"
     -I"$AOSP/av/media/libstagefright/include"
     -I"$AOSP/av/media/libstagefright/foundation/include"
+    -I"$AOSP/av/media/module/foundation/include"
+    -I"$AOSP/av/media/module/bufferpool/1.0/include"
     -I"$AOSP/core/libutils/include"
     -I"$AOSP/core/libcutils/include"
     -I"$AOSP/core/libsystem/include"
     -I"$AOSP/core/libbase/include"
+    -I"$AOSP/libbase/include"
     -I"$AOSP/logging/liblog/include"
     -I"$AOSP/native/libs/ui/include"
     -I"$AOSP/native/libs/nativewindow/include"
     -I"$AOSP/native/libs/nativebase/include"
     -I"$AOSP/native/libs/math/include"
     -I"$AOSP/native/libs/arect/include"
+    -I"$AOSP/native/headers/media_plugin"
+    -I"$AOSP/native/libs/binder/include"
+    -I"$AOSP/native/libs/binder/ndk/include_cpp"
+    -I"$AOSP/native/libs/binder/ndk/include_ndk"
+    -I"$AOSP/native/libs/binder/ndk/include_platform"
     -I"$AOSP/libhidl/transport/include"
     -I"$AOSP/libhidl/base/include"
     -I"$AOSP/libfmq/include"
+    -I"$AOSP/libfmq/base"
     -I"$AOSP/av/media/libstagefright/bufferpool/include"
     -I"$AOSP/av/media/libstagefright/bufferqueuehelper/include"
     -I"$AOSP/libhardware/include"
