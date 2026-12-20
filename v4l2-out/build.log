@@ -331,26 +331,6 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/l
    23 | #include <fmt/chrono.h>
       |          ^~~~~~~~~~~~~~
 compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::StartsWith(std::string_view, std::string_view)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:95:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘starts_with’
-   95 |   return s.starts_with(prefix);
-      |            ^~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::StartsWith(std::string_view, char)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:99:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘starts_with’
-   99 |   return s.starts_with(prefix);
-      |            ^~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::EndsWith(std::string_view, std::string_view)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:107:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘ends_with’
-  107 |   return s.ends_with(suffix);
-      |            ^~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::EndsWith(std::string_view, char)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:111:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘ends_with’
-  111 |   return s.ends_with(suffix);
-      |            ^~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/test_main.cpp:17:10: fatal error: gtest/gtest.h: No such file or directory
-   17 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
