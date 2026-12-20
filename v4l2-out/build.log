@@ -1,205 +1,416 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:30: error: ‘uint8_t’ was not declared in this scope
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                              ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:21:1: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+   20 | #include <vector>
+  +++ |+#include <cstdint>
+   21 | 
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 1 is invalid
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:23: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                       ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: error: ‘uint8_t’ was not declared in this scope
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 1 is invalid
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:16: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: error: ‘uint8_t’ was not declared in this scope
+   49 |     std::vector<uint8_t> mHash;
+      |                 ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 1 is invalid
+   49 |     std::vector<uint8_t> mHash;
+      |                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:10: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   49 |     std::vector<uint8_t> mHash;
+      |          ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.cpp: In member function ‘android::status_t android::Coordinator::getPackageInterfaceFiles(const android::FQName&, std::vector<std::__cxx11::basic_string<char> >*) const’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.cpp:480:38: error: ‘strlen’ is not a member of ‘std’; did you mean ‘mbrlen’?
+  480 |         const auto suffix_len = std::strlen(suffix);
+      |                                      ^~~~~~
+      |                                      mbrlen
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.cpp:481:32: error: ‘strlen’ was not declared in this scope
+  481 |         const auto d_namelen = strlen(ent->d_name);
+      |                                ^~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.cpp:34:1: note: ‘strlen’ is defined in header ‘<cstring>’; this is probably fixable by adding ‘#include <cstring>’
+   33 | #include "hidl-gen_l.h"
+  +++ |+#include <cstring>
+   34 | 
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.cpp:484:20: error: ‘strcmp’ was not declared in this scope
+  484 |                 || strcmp(ent->d_name + d_namelen - suffix_len, suffix)) {
+      |                    ^~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.cpp:484:20: note: ‘strcmp’ is defined in header ‘<cstring>’; this is probably fixable by adding ‘#include <cstring>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/EnumType.cpp: In lambda function:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/EnumType.cpp:365:14: error: ‘reverse’ is not a member of ‘std’
+  365 |         std::reverse(enumerators.begin(), enumerators.end());
+      |              ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Interface.cpp:39:10: fatal error: hwbinder/IBinder.h: No such file or directory
+   39 | #include <hwbinder/IBinder.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
 compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ArrayType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ArrayType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/CompoundType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/CompoundType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ScalarType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ConstantExpression.h:29,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ConstantExpression.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.h:24:10: fatal error: utils/Errors.h: No such file or directory
-   24 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DeathRecipientType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DeathRecipientType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ScalarType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ConstantExpression.h:29,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/EnumType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/EnumType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/FmqType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/FmqType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/HandleType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/HandleType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ScalarType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ConstantExpression.h:29,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Interface.h:26,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Interface.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/MemoryType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/MemoryType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Method.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Method.h:23:10: fatal error: utils/Errors.h: No such file or directory
-   23 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/PointerType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/PointerType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ScalarType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ScalarType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/StringType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/StringType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/TypeDef.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/TypeDef.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/VectorType.h:24,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/VectorType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateCpp.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:30: error: ‘uint8_t’ was not declared in this scope
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                              ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:21:1: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+   20 | #include <vector>
+  +++ |+#include <cstdint>
+   21 | 
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 1 is invalid
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:23: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                       ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: error: ‘uint8_t’ was not declared in this scope
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 1 is invalid
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:16: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: error: ‘uint8_t’ was not declared in this scope
+   49 |     std::vector<uint8_t> mHash;
+      |                 ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 1 is invalid
+   49 |     std::vector<uint8_t> mHash;
+      |                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:10: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   49 |     std::vector<uint8_t> mHash;
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateCppImpl.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:30: error: ‘uint8_t’ was not declared in this scope
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                              ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:21:1: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+   20 | #include <vector>
+  +++ |+#include <cstdint>
+   21 | 
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 1 is invalid
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:23: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                       ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: error: ‘uint8_t’ was not declared in this scope
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 1 is invalid
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:16: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: error: ‘uint8_t’ was not declared in this scope
+   49 |     std::vector<uint8_t> mHash;
+      |                 ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 1 is invalid
+   49 |     std::vector<uint8_t> mHash;
+      |                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:10: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   49 |     std::vector<uint8_t> mHash;
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateDependencies.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:30: error: ‘uint8_t’ was not declared in this scope
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                              ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:21:1: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+   20 | #include <vector>
+  +++ |+#include <cstdint>
+   21 | 
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 1 is invalid
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:23: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                       ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: error: ‘uint8_t’ was not declared in this scope
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 1 is invalid
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:16: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: error: ‘uint8_t’ was not declared in this scope
+   49 |     std::vector<uint8_t> mHash;
+      |                 ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 1 is invalid
+   49 |     std::vector<uint8_t> mHash;
+      |                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:10: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   49 |     std::vector<uint8_t> mHash;
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateFormattedHidl.cpp:20:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:30: error: ‘uint8_t’ was not declared in this scope
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                              ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:1:1: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+  +++ |+#include <cstdint>
+    1 | /*
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 1 is invalid
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:23: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                       ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: error: ‘uint8_t’ was not declared in this scope
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 1 is invalid
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:16: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: error: ‘uint8_t’ was not declared in this scope
+   49 |     std::vector<uint8_t> mHash;
+      |                 ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 1 is invalid
+   49 |     std::vector<uint8_t> mHash;
+      |                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:10: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   49 |     std::vector<uint8_t> mHash;
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateInheritanceHierarchy.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:30: error: ‘uint8_t’ was not declared in this scope
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                              ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:21:1: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+   20 | #include <vector>
+  +++ |+#include <cstdint>
+   21 | 
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 1 is invalid
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:23: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                       ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: error: ‘uint8_t’ was not declared in this scope
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 1 is invalid
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:16: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: error: ‘uint8_t’ was not declared in this scope
+   49 |     std::vector<uint8_t> mHash;
+      |                 ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 1 is invalid
+   49 |     std::vector<uint8_t> mHash;
+      |                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:10: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   49 |     std::vector<uint8_t> mHash;
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateJava.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:30: error: ‘uint8_t’ was not declared in this scope
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                              ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:21:1: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+   20 | #include <vector>
+  +++ |+#include <cstdint>
+   21 | 
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 1 is invalid
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:23: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                       ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: error: ‘uint8_t’ was not declared in this scope
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 1 is invalid
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:16: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: error: ‘uint8_t’ was not declared in this scope
+   49 |     std::vector<uint8_t> mHash;
+      |                 ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 1 is invalid
+   49 |     std::vector<uint8_t> mHash;
+      |                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:10: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   49 |     std::vector<uint8_t> mHash;
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateJavaImpl.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:30: error: ‘uint8_t’ was not declared in this scope
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                              ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:21:1: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+   20 | #include <vector>
+  +++ |+#include <cstdint>
+   21 | 
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 1 is invalid
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:23: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                       ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: error: ‘uint8_t’ was not declared in this scope
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 1 is invalid
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:16: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: error: ‘uint8_t’ was not declared in this scope
+   49 |     std::vector<uint8_t> mHash;
+      |                 ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 1 is invalid
+   49 |     std::vector<uint8_t> mHash;
+      |                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:10: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   49 |     std::vector<uint8_t> mHash;
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateVts.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:30: error: ‘uint8_t’ was not declared in this scope
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                              ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:21:1: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+   20 | #include <vector>
+  +++ |+#include <cstdint>
+   21 | 
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 1 is invalid
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:23: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                       ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: error: ‘uint8_t’ was not declared in this scope
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 1 is invalid
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:16: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: error: ‘uint8_t’ was not declared in this scope
+   49 |     std::vector<uint8_t> mHash;
+      |                 ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 1 is invalid
+   49 |     std::vector<uint8_t> mHash;
+      |                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:10: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   49 |     std::vector<uint8_t> mHash;
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/main.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:30: error: ‘uint8_t’ was not declared in this scope
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                              ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:21:1: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+   20 | #include <vector>
+  +++ |+#include <cstdint>
+   21 | 
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 1 is invalid
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:23: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                       ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: error: ‘uint8_t’ was not declared in this scope
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 1 is invalid
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:16: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: error: ‘uint8_t’ was not declared in this scope
+   49 |     std::vector<uint8_t> mHash;
+      |                 ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 1 is invalid
+   49 |     std::vector<uint8_t> mHash;
+      |                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:10: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   49 |     std::vector<uint8_t> mHash;
+      |          ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/main.cpp: In function ‘android::status_t generateJavaForPackage(const android::FQName&, const android::Coordinator*, const FileGenerator::GetFormatter&)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/main.cpp:306:44: error: ‘strlen’ was not declared in this scope
+  306 |         limitToType = fqName.name().substr(strlen("types."));
+      |                                            ^~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/main.cpp:33:1: note: ‘strlen’ is defined in header ‘<cstring>’; this is probably fixable by adding ‘#include <cstring>’
+   32 | #include <sstream>
+  +++ |+#include <cstring>
+   33 | #include <string>
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/errors_windows.cpp:19:10: fatal error: windows.h: No such file or directory
    19 | #include <windows.h>
       |          ^~~~~~~~~~~
@@ -208,10 +419,9 @@ compilation terminated.
    21 | #include <benchmark/benchmark.h>
       |          ^~~~~~~~~~~~~~~~~~~~~~~
 compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/format_benchmark.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/format.h:23:10: fatal error: fmt/chrono.h: No such file or directory
-   23 | #include <fmt/chrono.h>
-      |          ^~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/format_benchmark.cpp:21:10: fatal error: benchmark/benchmark.h: No such file or directory
+   21 | #include <benchmark/benchmark.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
 compilation terminated.
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/function_ref_benchmark.cpp:19:10: fatal error: benchmark/benchmark.h: No such file or directory
    19 | #include <benchmark/benchmark.h>
@@ -325,25 +535,156 @@ compilation terminated.
    29 |   return strerror_r(errnum, buf, buflen);
       |          ^~~~~~~~~~
       |          strerror
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/result.h:104,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/result.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/format.h:23:10: fatal error: fmt/chrono.h: No such file or directory
-   23 | #include <fmt/chrono.h>
-      |          ^~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:19:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:30: error: ‘uint8_t’ was not declared in this scope
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                              ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:21:1: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+   20 | #include <vector>
+  +++ |+#include <cstdint>
+   21 | 
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 1 is invalid
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:23: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                       ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: error: ‘uint8_t’ was not declared in this scope
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 1 is invalid
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:16: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: error: ‘uint8_t’ was not declared in this scope
+   49 |     std::vector<uint8_t> mHash;
+      |                 ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 1 is invalid
+   49 |     std::vector<uint8_t> mHash;
+      |                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:10: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   49 |     std::vector<uint8_t> mHash;
+      |          ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy: In function ‘bool isValidInterfaceField(const std::string&, std::string*)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:92:18: error: no matching function for call to ‘find(std::vector<std::__cxx11::basic_string<char> >::const_iterator, std::vector<std::__cxx11::basic_string<char> >::const_iterator, const std::string&)’
+   92 |     if (std::find(reserved.begin(), reserved.end(), identifier) != reserved.end()) {
+      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:92:18: note: there is 1 candidate
+In file included from /usr/include/c++/15/bits/locale_facets.h:50,
+                 from /usr/include/c++/15/bits/basic_ios.h:39,
+                 from /usr/include/c++/15/ios:48,
+                 from /usr/include/c++/15/bits/ostream.h:43,
+                 from /usr/include/c++/15/ostream:42,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Location.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:21,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30:
+/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: candidate 1: ‘template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT>::__value, std::istreambuf_iterator<_CharT> >::__type std::find(istreambuf_iterator<_CharT>, istreambuf_iterator<_CharT>, const _CharT2&)’
+  437 |     find(istreambuf_iterator<_CharT> __first,
+      |     ^~~~
+/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: template argument deduction/substitution failed:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:92:18: note:   ‘__gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >’ is not derived from ‘std::istreambuf_iterator<_CharT>’
+   92 |     if (std::find(reserved.begin(), reserved.end(), identifier) != reserved.end()) {
+      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy: In function ‘bool isValidStructField(const std::string&, std::string*)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:105:18: error: no matching function for call to ‘find(std::vector<std::__cxx11::basic_string<char> >::const_iterator, std::vector<std::__cxx11::basic_string<char> >::const_iterator, const std::string&)’
+  105 |     if (std::find(reserved.begin(), reserved.end(), identifier) != reserved.end()) {
+      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:105:18: note: there is 1 candidate
+/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: candidate 1: ‘template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT>::__value, std::istreambuf_iterator<_CharT> >::__type std::find(istreambuf_iterator<_CharT>, istreambuf_iterator<_CharT>, const _CharT2&)’
+  437 |     find(istreambuf_iterator<_CharT> __first,
+      |     ^~~~
+/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: template argument deduction/substitution failed:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:105:18: note:   ‘__gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >’ is not derived from ‘std::istreambuf_iterator<_CharT>’
+  105 |     if (std::find(reserved.begin(), reserved.end(), identifier) != reserved.end()) {
+      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy: In function ‘bool isValidIdentifier(const std::string&, std::string*)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:156:18: error: no matching function for call to ‘find(std::vector<std::__cxx11::basic_string<char> >::const_iterator, std::vector<std::__cxx11::basic_string<char> >::const_iterator, const std::string&)’
+  156 |     if (std::find(keywords.begin(), keywords.end(), identifier) != keywords.end()) {
+      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:156:18: note: there is 1 candidate
+/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: candidate 1: ‘template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT>::__value, std::istreambuf_iterator<_CharT> >::__type std::find(istreambuf_iterator<_CharT>, istreambuf_iterator<_CharT>, const _CharT2&)’
+  437 |     find(istreambuf_iterator<_CharT> __first,
+      |     ^~~~
+/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: template argument deduction/substitution failed:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:156:18: note:   ‘__gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >’ is not derived from ‘std::istreambuf_iterator<_CharT>’
+  156 |     if (std::find(keywords.begin(), keywords.end(), identifier) != keywords.end()) {
+      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:161:18: error: no matching function for call to ‘find(std::vector<std::__cxx11::basic_string<char> >::const_iterator, std::vector<std::__cxx11::basic_string<char> >::const_iterator, const std::string&)’
+  161 |     if (std::find(cppKeywords.begin(), cppKeywords.end(), identifier) != cppKeywords.end()) {
+      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:161:18: note: there is 1 candidate
+/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: candidate 1: ‘template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT>::__value, std::istreambuf_iterator<_CharT> >::__type std::find(istreambuf_iterator<_CharT>, istreambuf_iterator<_CharT>, const _CharT2&)’
+  437 |     find(istreambuf_iterator<_CharT> __first,
+      |     ^~~~
+/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: template argument deduction/substitution failed:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:161:18: note:   ‘__gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >’ is not derived from ‘std::istreambuf_iterator<_CharT>’
+  161 |     if (std::find(cppKeywords.begin(), cppKeywords.end(), identifier) != cppKeywords.end()) {
+      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:166:18: error: no matching function for call to ‘find(std::vector<std::__cxx11::basic_string<char> >::const_iterator, std::vector<std::__cxx11::basic_string<char> >::const_iterator, const std::string&)’
+  166 |     if (std::find(javaKeywords.begin(), javaKeywords.end(), identifier) != javaKeywords.end()) {
+      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:166:18: note: there is 1 candidate
+/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: candidate 1: ‘template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT>::__value, std::istreambuf_iterator<_CharT> >::__type std::find(istreambuf_iterator<_CharT>, istreambuf_iterator<_CharT>, const _CharT2&)’
+  437 |     find(istreambuf_iterator<_CharT> __first,
+      |     ^~~~
+/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: template argument deduction/substitution failed:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:166:18: note:   ‘__gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >’ is not derived from ‘std::istreambuf_iterator<_CharT>’
+  166 |     if (std::find(javaKeywords.begin(), javaKeywords.end(), identifier) != javaKeywords.end()) {
+      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:171:18: error: no matching function for call to ‘find(std::vector<std::__cxx11::basic_string<char> >::const_iterator, std::vector<std::__cxx11::basic_string<char> >::const_iterator, const std::string&)’
+  171 |     if (std::find(cppCollide.begin(), cppCollide.end(), identifier) != cppCollide.end()) {
+      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:171:18: note: there is 1 candidate
+/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: candidate 1: ‘template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT>::__value, std::istreambuf_iterator<_CharT> >::__type std::find(istreambuf_iterator<_CharT>, istreambuf_iterator<_CharT>, const _CharT2&)’
+  437 |     find(istreambuf_iterator<_CharT> __first,
+      |     ^~~~
+/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: template argument deduction/substitution failed:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:171:18: note:   ‘__gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >’ is not derived from ‘std::istreambuf_iterator<_CharT>’
+  171 |     if (std::find(cppCollide.begin(), cppCollide.end(), identifier) != cppCollide.end()) {
+      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_l.ll:33:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:30: error: ‘uint8_t’ was not declared in this scope
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                              ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:1:1: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+  +++ |+#include <cstdint>
+    1 | /*
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 1 is invalid
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:37: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:25:23: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   25 |     static const std::vector<uint8_t> kEmptyHash;
+      |                       ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: error: ‘uint8_t’ was not declared in this scope
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:23: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 1 is invalid
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:30: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:40:16: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   40 |     const std::vector<uint8_t>& raw() const;
+      |                ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: error: ‘uint8_t’ was not declared in this scope
+   49 |     std::vector<uint8_t> mHash;
+      |                 ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:17: note: ‘uint8_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 1 is invalid
+   49 |     std::vector<uint8_t> mHash;
+      |                        ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:24: error: template argument 2 is invalid
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/include/hidl-hash/Hash.h:49:10: error: ‘<expression error>’ in namespace ‘std’ does not name a type
+   49 |     std::vector<uint8_t> mHash;
+      |          ^~~~~~~~~~~~~~~
