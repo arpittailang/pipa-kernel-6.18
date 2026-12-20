@@ -157,18 +157,11 @@ generate_hidl_headers
 # ---------------------------------------------------------------------------
 # AIDL headers for the stable graphics.common types used by libui.  The aidl
 # compiler from the SDK still emits the legacy namespace and Parcelable
-# classes, while libui expects aidl::... aggregates, so the headers are
-# generated from the .aidl definitions by gen-aidl-stubs.py.
+# classes, while libui expects aidl::... aggregates. The headers come from
+# gen-aidl-stubs.py and are committed under aidl-stubs/ so CI is deterministic:
+#   python3 gen-aidl-stubs.py <aosp>/interfaces/graphics/common/aidl aidl-stubs/aidl
 # ---------------------------------------------------------------------------
-AIDL_SRC="$AOSP/interfaces/graphics/common/aidl"
-AIDL_INC="$OUT/aidl-includes"
-
-generate_aidl_headers() {
-    mkdir -p "$AIDL_INC"
-    python3 "$SCRIPT_DIR/gen-aidl-stubs.py" "$AIDL_SRC" "$AIDL_INC/aidl"
-}
-
-generate_aidl_headers
+AIDL_INC="$SCRIPT_DIR/aidl-stubs"
 
 # libchrome's gtest_prod_util.h only needs the FRIEND_TEST macro.
 SHIM="$OUT/shim"
