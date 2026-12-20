@@ -1121,7 +1121,7 @@ static int q6cal_debug_show(struct seq_file *s, void *unused)
 		mutex_lock(&type->block_lock);
 		list_for_each_entry(block, &type->blocks, list) {
 			const u8 *info = block->cal_info;
-			const u8 *data = iosys_map_vaddr(&block->map);
+			const u8 *data = block->map.vaddr;
 			size_t size = min_t(size_t, block->size, SZ_32K);
 			size_t j;
 
