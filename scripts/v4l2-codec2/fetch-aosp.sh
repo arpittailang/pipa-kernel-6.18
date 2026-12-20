@@ -16,9 +16,12 @@ clone_repo() {
     if [ -d "$dir/.git" ]; then
         return
     fi
-    # Fall back to the default branch when the requested one does not exist.
-    git clone --depth 1 -b "$BRANCH" "$GERRIT/$repo" "$dir" 2>/dev/null || \
-        git clone --depth 1 "$GERRIT/$repo" "$dir"
+    # The header and source revisions must match (device ABI): never fall
+    # back to another branch silently.
+    if ! git clone --depth 1 -b "$BRANCH" "$GERRIT/$repo" "$dir"; then
+        echo "ERROR: cannot clone $repo at '$BRANCH'" >&2
+        exit 1
+    fi
 }
 
 clone_repo frameworks/av

@@ -20,6 +20,10 @@ on:
         required: false
         default: "36"
 
+concurrency:
+  group: v4l2-codec2-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
