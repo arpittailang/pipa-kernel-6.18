@@ -3,7 +3,9 @@
 // Copyright (c) 2018, Linaro Limited
 
 #include <linux/device.h>
+#include <linux/debugfs.h>
 #include <linux/dma-mapping.h>
+#include <linux/fs.h>
 #include <linux/jiffies.h>
 #include <linux/kernel.h>
 #include <linux/kref.h>
@@ -16,6 +18,7 @@
 #include <linux/slab.h>
 #include <linux/soc/qcom/apr.h>
 #include <linux/spinlock.h>
+#include <linux/uaccess.h>
 #include <linux/wait.h>
 #include <sound/asound.h>
 #include "q6adm.h"
@@ -614,6 +617,122 @@ static void adm_send_cal(struct q6adm *adm, int port_id, int copp_idx,
 			  adm_match_audproc_cal, &ctx);
 	adm_send_cal_type(adm, ADM_AUDVOL_CAL_TYPE, adm_match_audvol_cal, &ctx);
 }
+
+/*
+ * Debugfs helper that sends a stored cal block in band in record-aligned
+ * chunks, for bisecting which record wedges the ADM.
+ * Input: "<port> <copp_idx> <block_size> <chunk_size> [start_rec] [max_recs]"
+ */
+struct adm_inband_ctx {
+	struct q6adm *adm;
+	int port_id;
+	int copp_idx;
+	size_t block_size;
+	size_t chunk_size;
+	int start;
+	int max;
+	int packets;
+	int records;
+	int ret;
+};
+
+static bool adm_match_block_size(struct q6cal_block *cal_block, void *data)
+{
+	struct adm_inband_ctx *ctx = data;
+
+	return q6cal_block_size(cal_block) == ctx->block_size;
+}
+
+static int adm_flush_chunk(struct adm_inband_ctx *ctx, const u8 *data,
+			   size_t len)
+{
+	if (!len)
+		return 0;
+	ctx->ret = q6adm_send_pp_params(ctx->adm, ctx->port_id, ctx->copp_idx,
+					(u8 *)data, len);
+	ctx->packets++;
+	return ctx->ret;
+}
+
+static int adm_send_block_chunks(struct q6cal_block *cal_block, void *data)
+{
+	struct adm_inband_ctx *ctx = data;
+	const u8 *d = q6cal_block_data(cal_block);
+	size_t size = q6cal_block_size(cal_block);
+	size_t pos = 0, pkt_start = 0, pkt_len = 0;
+	int rec = 0;
+
+	while (pos + 16 <= size) {
+		u32 psz;
+		size_t rec_len;
+
+		memcpy(&psz, d + pos + 12, sizeof(psz));
+		rec_len = ALIGN(16 + psz, 4);
+		if (pos + rec_len > size)
+			return -EINVAL;
+		rec++;
+		if (rec <= ctx->start) {
+			pos += rec_len;
+			continue;
+		}
+		if (ctx->max && ctx->records >= ctx->max)
+			break;
+		if (pkt_len && pkt_len + rec_len > ctx->chunk_size) {
+			if (adm_flush_chunk(ctx, d + pkt_start, pkt_len))
+				return ctx->ret;
+			pkt_len = 0;
+		}
+		if (!pkt_len)
+			pkt_start = pos;
+		pkt_len += rec_len;
+		pos += rec_len;
+		ctx->records++;
+	}
+	return adm_flush_chunk(ctx, d + pkt_start, pkt_len);
+}
+
+static ssize_t adm_pp_send_write(struct file *file,
+				 const char __user *ubuf, size_t count,
+				 loff_t *ppos)
+{
+	struct q6adm *adm = file->private_data;
+	struct adm_inband_ctx ctx = { .adm = adm, .chunk_size = 3584 };
+	char buf[80];
+	int port, copp, block, chunk, start = 0, max = 0;
+
+	if (count >= sizeof(buf))
+		return -EINVAL;
+	if (copy_from_user(buf, ubuf, count))
+		return -EFAULT;
+	buf[count] = 0;
+	if (sscanf(buf, "%d %d %d %d %d %d", &port, &copp, &block, &chunk,
+		   &start, &max) < 4)
+		return -EINVAL;
+
+	ctx.port_id = port;
+	ctx.copp_idx = copp;
+	ctx.block_size = block;
+	ctx.chunk_size = chunk ?: 3584;
+	ctx.start = start;
+	ctx.max = max;
+
+	dev_info(adm->dev,
+		 "pp_send: port %d copp %d block %d chunk %zu start %d max %d\n",
+		 port, copp, block, ctx.chunk_size, start, max);
+	q6cal_process_block(ADM_AUDPROC_CAL_TYPE, adm_match_block_size,
+			    adm_send_block_chunks, &ctx, false);
+	dev_info(adm->dev, "pp_send done: packets %d records %d ret %d\n",
+		 ctx.packets, ctx.records, ctx.ret);
+
+	return count;
+}
+
+static const struct file_operations adm_pp_send_fops = {
+	.owner = THIS_MODULE,
+	.open = simple_open,
+	.write = adm_pp_send_write,
+	.llseek = noop_llseek,
+};
 
 static int adm_wait_for_topo(struct q6adm *adm, const char *what)
 {
@@ -1368,6 +1487,9 @@ static int q6adm_probe(struct apr_device *adev)
 	INIT_LIST_HEAD(&adm->copps_list);
 	spin_lock_init(&adm->copps_list_lock);
 	spin_lock_init(&adm->ev_lock);
+
+	debugfs_create_file("adm_pp_send", 0200, NULL, adm,
+			    &adm_pp_send_fops);
 
 	ret = q6cal_register(ARRAY_SIZE(adm_cal_registrations),
 			     adm_cal_registrations);

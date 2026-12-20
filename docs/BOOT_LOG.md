@@ -2333,3 +2333,25 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   buffer 1 block in-band first and then the buffer 0 records one at a time,
   to isolate which module/param makes the ADM firmware stop responding,
   without the shared-memory path.
+
+
+## P618-101 (debugfs in-band bisection trigger for the ADM PP cal)
+
+- Motivation: P618-100 proved the ADM firmware never answers the 4632-byte
+  DAP block, and each attempt costs a reboot. The standard 10-record block
+  (1132 B) fits the in-band rpmsg limit and is sent with the same V5 opcode
+  by stock; the DAP block does not fit and must be split.
+- Change (single): new write-only debugfs file
+  /sys/kernel/debug/adm_pp_send. Input:
+  "<port> <copp_idx> <block_size> <chunk_size> [start_rec] [max_recs]".
+  It finds the stored ADM_AUDPROC cal block of that size and sends it in
+  band in record-aligned chunks (default 3584 B) via SET_PP_PARAMS_V5,
+  honouring start/max for bisection. The automatic send stays off
+  (send_pp_cal=0), so boot is unchanged.
+- Hypothesis: a specific DAP record (one module/param) makes the ADM
+  firmware stop responding; the standard modules are fine.
+- Prediction: sending block 1132 (buf 1) is accepted; bisecting block 4632
+  (buf 0) finds a first record index after which the ADM goes silent.
+- Falsification: no wedge at all, or the ADM wedges even on the first
+  standard chunk.
+- Result: PENDING (build via CI).
