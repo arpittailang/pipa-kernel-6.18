@@ -1,16 +1,5 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-obj/compat.cpp:5:6: error: conflicting declaration of C function ‘void __android_log_set_logger(logger*)’
-    5 | void __android_log_set_logger(struct logger *) {}
-      |      ^~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log.h:28,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-obj/compat.cpp:3:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/android/log.h:269:6: note: previous declaration ‘void __android_log_set_logger(__android_logger_function)’
-  269 | void __android_log_set_logger(__android_logger_function logger) __INTRODUCED_IN(30);
-      |      ^~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-obj/compat.cpp:6:6: error: variable or field ‘__android_log_set_aborter’ declared void
-    6 | void __android_log_set_aborter(android_log_aborter_t) {}
-      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-obj/compat.cpp:6:32: error: ‘android_log_aborter_t’ was not declared in this scope
-    6 | void __android_log_set_aborter(android_log_aborter_t) {}
-      |                                ^~~~~~~~~~~~~~~~~~~~~
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccLYoSrQ.o: in function `android::base::LogdLogChunk(android::base::LogId, android::base::LogSeverity, char const*, char const*)':
+logging.cpp:(.text+0x48f): undefined reference to `__android_log_logd_logger'
+collect2: error: ld returned 1 exit status
