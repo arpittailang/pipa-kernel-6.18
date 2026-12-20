@@ -10,11 +10,18 @@ OUT="${2:?out dir}"
 NDK="${3:?ndk dir}"
 API="${4:-36}"
 SRC="$OUT/v4l2_codec2"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$OUT"
 
 if [ ! -d "$SRC/.git" ]; then
     git clone --depth 1 https://android.googlesource.com/platform/external/v4l2_codec2 "$SRC"
 fi
+
+# Local fixes for compile errors in upstream main (see patches/).
+for p in "$SCRIPT_DIR"/patches/*.patch; do
+    [ -e "$p" ] || continue
+    git -C "$SRC" apply "$p"
+done
 
 TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64"
 CXX="$TOOLCHAIN/bin/clang++"
@@ -120,7 +127,13 @@ generate_hidl_headers() {
         d=$(find "$AOSP/libhidl" -path "*/$pkg/1.0/types.hal" | head -1)
         [ -n "$d" ] && ln -sfn "$(dirname "$(dirname "$d")")" "$stage/$pkg"
     done
+    # android.hidl.manager has no types.hal; stage the package root directly.
+    for pkg in manager/1.0; do
+        d=$(find "$AOSP/libhidl" -type d -path "*/$pkg" | head -1)
+        [ -n "$d" ] && mkdir -p "$stage/$(dirname "$pkg")" && ln -sfn "$d" "$stage/$pkg"
+    done
     for pkg in android.hidl.base@1.0 android.hidl.safe_union@1.0 \
+               android.hidl.manager@1.0 \
                android.hardware.graphics.common@1.0 \
                android.hardware.graphics.common@1.1 \
                android.hardware.graphics.common@1.2 \
@@ -160,11 +173,15 @@ generate_aidl_headers() {
     [ -n "$AIDL_BIN" ] && [ -x "$AIDL_BIN" ] || {
         echo "aidl compiler not found (AIDL_BIN)" >&2; return 1; }
     mkdir -p "$AIDL_INC"
+    # aidl writes <out>/<package path>; generating under an "aidl/" prefix
+    # matches both include styles used by the sources (aidl/... and ...).
+    local aidl_out="$AIDL_INC/aidl"
+    mkdir -p "$aidl_out"
     # Some files (BufferUsage, HardwareBuffer) need a newer aidl language
     # version than build-tools r35 provides; they are not used by the build.
     for f in "$AIDL_SRC"/android/hardware/graphics/common/*.aidl; do
         "$AIDL_BIN" --lang=cpp --structured --stability=vintf \
-            -I"$AIDL_SRC" -h"$AIDL_INC" -o"$AIDL_INC" "$f" || true
+            -I"$AIDL_SRC" -h"$aidl_out" -o"$aidl_out" "$f" || true
     done
 }
 
