@@ -1,0 +1,531 @@
+AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
+Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/patches/0001-v4l2-codec2-build-fixes.patch:18: new blank line at EOF.
++
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/patches/0001-v4l2-codec2-build-fixes.patch:74: new blank line at EOF.
++
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/patches/0001-v4l2-codec2-build-fixes.patch:92: new blank line at EOF.
++
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/patches/0001-v4l2-codec2-build-fixes.patch:333: new blank line at EOF.
++
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/patches/0001-v4l2-codec2-build-fixes.patch:376: new blank line at EOF.
++
+warning: squelched 1 whitespace error
+warning: 6 lines add whitespace errors.
+API 36 not shipped by this NDK, using 35
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   32 |     uint8_t type() const;
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:47:21: note: overridden virtual function is here
+   47 |     virtual uint8_t type() const = 0;
+      |                     ^
+1 warning generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/H264NalParser.cpp:8:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   32 |     uint8_t type() const;
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:47:21: note: overridden virtual function is here
+   47 |     virtual uint8_t type() const = 0;
+      |                     ^
+1 warning generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:24:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   32 |     uint8_t type() const;
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:47:21: note: overridden virtual function is here
+   47 |     virtual uint8_t type() const = 0;
+      |                     ^
+1 warning generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/DecodeComponent.cpp:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   32 |     uint8_t type() const;
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:47:21: note: overridden virtual function is here
+   47 |     virtual uint8_t type() const = 0;
+      |                     ^
+1 warning generated.
+built /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/libc2plugin_store.so
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/service/service.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentStore.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/Component.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentInterface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/service/service.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentStore.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/Component.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentInterface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+2 errors generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/plugin/DefaultFilterPlugin.cpp:29:10: fatal error: 'codec2/hidl/plugin/FilterPlugin.h' file not found
+   29 | #include <codec2/hidl/plugin/FilterPlugin.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/plugin/FilterWrapper.cpp:29:10: fatal error: 'codec2/hidl/plugin/FilterPlugin.h' file not found
+   29 | #include <codec2/hidl/plugin/FilterPlugin.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/Component.cpp:22:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/Component.cpp:22:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/Component.cpp:27:10: fatal error: 'FilterWrapper.h' file not found
+   27 | #include <FilterWrapper.h>
+      |          ^~~~~~~~~~~~~~~~~
+3 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/ComponentInterface.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/ComponentInterface.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/ComponentStore.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentStore.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/ComponentStore.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentStore.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/ComponentStore.cpp:22:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurface.h:26:10: fatal error: 'media/stagefright/bqhelper/GraphicBufferSource.h' file not found
+   26 | #include <media/stagefright/bqhelper/GraphicBufferSource.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/Configurable.cpp:22:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentStore.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/Configurable.cpp:22:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentStore.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/InputBufferManager.cpp:22:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/InputBufferManager.cpp:22:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/InputSurface.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentStore.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/InputSurface.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentStore.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/InputSurface.cpp:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurface.h:26:10: fatal error: 'media/stagefright/bqhelper/GraphicBufferSource.h' file not found
+   26 | #include <media/stagefright/bqhelper/GraphicBufferSource.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/InputSurfaceConnection.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurfaceConnection.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/InputSurfaceConnection.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurfaceConnection.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/InputSurfaceConnection.cpp:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurfaceConnection.h:27:10: fatal error: 'media/stagefright/bqhelper/GraphicBufferSource.h' file not found
+   27 | #include <media/stagefright/bqhelper/GraphicBufferSource.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/types.cpp:24:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/types.cpp:24:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/types.cpp:37:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'hardware::media::bufferpool::V1_0::implementation'?
+   37 | using hardware::media::bufferpool::V2_0::implementation::ClientManager;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       hardware::media::bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'hardware::media::bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/types.cpp:162:47: error: cannot initialize a variable of type 'BufferPoolTypes::BufferPoolStatus' (aka 'android::hardware::media::bufferpool::V2_0::ResultStatus') with an rvalue of type 'ResultStatus'
+  162 |             BufferPoolTypes::BufferPoolStatus bpStatus = bp->receive(
+      |                                               ^          ~~~~~~~~~~~~
+  163 |                     bpMessage.connectionId,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~
+  164 |                     bpMessage.transactionId,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~
+  165 |                     bpMessage.bufferId,
+      |                     ~~~~~~~~~~~~~~~~~~~
+  166 |                     bpMessage.timestampUs,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~
+  167 |                     &cHandle,
+      |                     ~~~~~~~~~
+  168 |                     &bpData);
+      |                     ~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/types.cpp:241:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  241 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/types.cpp:371:22: error: cannot initialize a variable of type 'ResultStatus' (aka 'android::hardware::media::bufferpool::V2_0::ResultStatus') with an rvalue of type 'ResultStatus' (aka 'android::hardware::media::bufferpool::V1_0::ResultStatus')
+  371 |         ResultStatus rs =
+      |                      ^
+  372 |                 mSenderManager->registerSender(mReceiverManager,
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  373 |                                                connectionId,
+      |                                                ~~~~~~~~~~~~~
+  374 |                                                &receiverConnectionId);
+      |                                                ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/types.cpp:398:18: error: cannot initialize a variable of type 'ResultStatus' (aka 'android::hardware::media::bufferpool::V2_0::ResultStatus') with an rvalue of type 'ResultStatus' (aka 'android::hardware::media::bufferpool::V1_0::ResultStatus')
+  398 |     ResultStatus rs = mSenderManager->postSend(
+      |                  ^    ~~~~~~~~~~~~~~~~~~~~~~~~~
+  399 |             receiverConnectionId, bpData, &transactionId, &timestampUs);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/types.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/media/bufferpool/1.0/IClientManager.h:4:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/media/bufferpool/1.0/IAccessor.h:4:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/media/bufferpool/1.0/IConnection.h:4:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/media/bufferpool/1.0/types.h:4:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/HidlSupport.h:36:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/Status.h:25:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/core/libutils/include/utils/StrongPointer.h:267:11: error: cannot initialize a member subobject of type 'android::hardware::media::bufferpool::V1_0::IClientManager *' with an lvalue of type 'android::hardware::media::bufferpool::V2_0::IClientManager *const'
+  267 |         : m_ptr(other.m_ptr) {
+      |           ^     ~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/types.cpp:372:48: note: in instantiation of function template specialization 'android::sp<android::hardware::media::bufferpool::V1_0::IClientManager>::sp<android::hardware::media::bufferpool::V2_0::IClientManager>' requested here
+  372 |                 mSenderManager->registerSender(mReceiverManager,
+      |                                                ^
+8 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/Component.cpp:22:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/Component.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentInterface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/Component.cpp:22:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/Component.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentInterface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/Component.cpp:27:10: fatal error: 'FilterWrapper.h' file not found
+   27 | #include <FilterWrapper.h>
+      |          ^~~~~~~~~~~~~~~~~
+3 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/ComponentInterface.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentInterface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/ComponentInterface.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentInterface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/ComponentStore.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentStore.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/Component.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentInterface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/ComponentStore.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentStore.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/Component.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentInterface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/ComponentStore.cpp:22:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/InputSurface.h:20:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurface.h:26:10: fatal error: 'media/stagefright/bqhelper/GraphicBufferSource.h' file not found
+   26 | #include <media/stagefright/bqhelper/GraphicBufferSource.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/Configurable.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/Configurable.h:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/types.h:29:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/Configurable.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/Configurable.h:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/types.h:29:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/InputBufferManager.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/InputBufferManager.h:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/types.h:29:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/InputBufferManager.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/InputBufferManager.h:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/types.h:29:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/InputSurface.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/InputSurface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentStore.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/InputSurface.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/InputSurface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurface.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentStore.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/InputSurface.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/InputSurface.h:20:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurface.h:26:10: fatal error: 'media/stagefright/bqhelper/GraphicBufferSource.h' file not found
+   26 | #include <media/stagefright/bqhelper/GraphicBufferSource.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/InputSurfaceConnection.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/InputSurfaceConnection.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurfaceConnection.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/InputSurfaceConnection.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/InputSurfaceConnection.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurfaceConnection.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/InputSurfaceConnection.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/InputSurfaceConnection.h:20:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputSurfaceConnection.h:27:10: fatal error: 'media/stagefright/bqhelper/GraphicBufferSource.h' file not found
+   27 | #include <media/stagefright/bqhelper/GraphicBufferSource.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/types.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/types.h:29:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:49:7: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+   49 | using ::android::hardware::media::bufferpool::V2_0::implementation::
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |       bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/types.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/types.h:29:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/types.h:153:13: error: no member named 'implementation' in namespace 'android::hardware::media::bufferpool::V2_0'; did you mean 'bufferpool::V1_0::implementation'?
+  153 |     typedef ::android::hardware::media::bufferpool::V2_0::implementation::
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |             bufferpool::V1_0::implementation
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/module/bufferpool/1.0/include/bufferpool/ClientManager.h:31:11: note: 'bufferpool::V1_0::implementation' declared here
+   31 | namespace implementation {
+      |           ^
+2 errors generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/HalSelection.cpp:24:10: fatal error: 'android_media_codec.h' file not found
+   24 | #include <android_media_codec.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/MultiAccessUnitHelper.cpp:21:10: fatal error: 'com_android_media_codec_flags.h' file not found
+   21 | #include <com_android_media_codec_flags.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
