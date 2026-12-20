@@ -196,11 +196,14 @@ index 27905c7..5d00286 100644
  
      ::base::WeakPtrFactory<DecodeComponent> mWeakThisFactory{this};
 diff --git a/components/include/v4l2_codec2/components/EncodeComponent.h b/components/include/v4l2_codec2/components/EncodeComponent.h
-index 2d40dff..0a7748f 100644
+index 2d40dff..f5a07ef 100644
 --- a/components/include/v4l2_codec2/components/EncodeComponent.h
 +++ b/components/include/v4l2_codec2/components/EncodeComponent.h
-@@ -22,7 +22,7 @@
+@@ -20,9 +20,10 @@
+ #include <C2ParamDef.h>
+ #include <SimpleC2Interface.h>
  #include <base/memory/scoped_refptr.h>
++#include <base/memory/weak_ptr.h>
  #include <base/single_thread_task_runner.h>
  #include <base/synchronization/waitable_event.h>
 -#include <base/threading/thread.h>
@@ -208,7 +211,7 @@ index 2d40dff..0a7748f 100644
  #include <util/C2InterfaceHelper.h>
  #include <v4l2_codec2/common/Common.h>
  #include <v4l2_codec2/common/VideoPixelFormat.h>
-@@ -183,7 +183,7 @@ protected:
+@@ -183,7 +184,7 @@ protected:
      std::atomic<ComponentState> mComponentState;
  
      // The encoder thread on which all interaction with the V4L2 device is performed.
@@ -218,10 +221,16 @@ index 2d40dff..0a7748f 100644
      scoped_refptr<::base::SequencedTaskRunner> mEncoderTaskRunner;
  
 diff --git a/components/include/v4l2_codec2/components/VideoFramePool.h b/components/include/v4l2_codec2/components/VideoFramePool.h
-index 6bebc37..54c70a3 100644
+index 6bebc37..e3ce1b3 100644
 --- a/components/include/v4l2_codec2/components/VideoFramePool.h
 +++ b/components/include/v4l2_codec2/components/VideoFramePool.h
-@@ -14,7 +14,7 @@
+@@ -9,12 +9,13 @@
+ #include <memory>
+ #include <optional>
+ #include <queue>
++#include <set>
+ 
+ #include <C2Buffer.h>
  #include <base/callback.h>
  #include <base/memory/weak_ptr.h>
  #include <base/sequenced_task_runner.h>
@@ -230,7 +239,7 @@ index 6bebc37..54c70a3 100644
  #include <ui/Size.h>
  
  #include <v4l2_codec2/common/VideoTypes.h>
-@@ -81,7 +81,7 @@ private:
+@@ -81,7 +82,7 @@ private:
      GetVideoFrameCB mOutputCb;
  
      scoped_refptr<::base::SequencedTaskRunner> mClientTaskRunner;
@@ -239,6 +248,37 @@ index 6bebc37..54c70a3 100644
      scoped_refptr<::base::SequencedTaskRunner> mFetchTaskRunner;
  
      ::base::WeakPtr<VideoFramePool> mClientWeakThis;
+diff --git a/v4l2/V4L2Device.cpp b/v4l2/V4L2Device.cpp
+index 56681dd..f6fc850 100644
+--- a/v4l2/V4L2Device.cpp
++++ b/v4l2/V4L2Device.cpp
+@@ -31,6 +31,7 @@
+ #include <base/bind.h>
+ #include <base/numerics/safe_conversions.h>
+ #include <base/posix/eintr_wrapper.h>
++#include <base/stl_util.h>
+ #include <base/strings/stringprintf.h>
+ #include <base/thread_annotations.h>
+ #include <utils/Log.h>
+diff --git a/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h b/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h
+index bbfa1c4..413d87d 100644
+--- a/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h
++++ b/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h
+@@ -15,12 +15,14 @@
+ 
+ #include <cstdint>
+ #include <optional>
++#include <set>
+ #include <vector>
+ 
+ #include <C2Config.h>
+ #include <base/containers/flat_map.h>
+ #include <base/files/scoped_file.h>
+ #include <base/memory/ref_counted.h>
++#include <base/memory/weak_ptr.h>
+ 
+ #include <ui/Size.h>
+ #include <v4l2_codec2/common/Common.h>
 diff --git a/v4l2/include/v4l2_codec2/v4l2/V4L2DevicePoller.h b/v4l2/include/v4l2_codec2/v4l2/V4L2DevicePoller.h
 index 4842088..82d9549 100644
 --- a/v4l2/include/v4l2_codec2/v4l2/V4L2DevicePoller.h
