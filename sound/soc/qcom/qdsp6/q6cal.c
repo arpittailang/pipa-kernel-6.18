@@ -9,15 +9,18 @@
  */
 
 #include <linux/compat.h>
+#include <linux/debugfs.h>
 #include <linux/dma-buf.h>
 #include <linux/dma-mapping.h>
 #include <linux/fs.h>
+#include <linux/iosys-map.h>
 #include <linux/kernel.h>
 #include <linux/minmax.h>
 #include <linux/miscdevice.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
 #include <linux/scatterlist.h>
+#include <linux/seq_file.h>
 #include <linux/slab.h>
 #include <linux/types.h>
 #include <linux/uaccess.h>
@@ -1106,6 +1109,50 @@ static const struct file_operations q6cal_fops = {
 #endif
 };
 
+static int q6cal_debug_show(struct seq_file *s, void *unused)
+{
+	int i;
+
+	for (i = 0; i < MAX_CAL_TYPES; i++) {
+		struct q6cal_type_data *type = &q6cal_types[i];
+		struct q6cal_block *block;
+		size_t info_size = q6cal_info_size(i);
+
+		mutex_lock(&type->block_lock);
+		list_for_each_entry(block, &type->blocks, list) {
+			const u8 *info = block->cal_info;
+			const u8 *data = iosys_map_vaddr(&block->map);
+			size_t size = min_t(size_t, block->size, SZ_32K);
+			size_t j;
+
+			seq_printf(s, "type %d buffer %d size %zu map %zu paddr %pa stale %d\n",
+				   i, block->buffer_number, block->size,
+				   block->map_size, &block->paddr, block->stale);
+			if (info && info_size) {
+				seq_puts(s, " info:");
+				for (j = 0; j < info_size; j++)
+					seq_printf(s, " %02x", info[j]);
+				seq_putc(s, '\n');
+			}
+			if (!data)
+				continue;
+			for (j = 0; j < size; j += 16) {
+				size_t k, n = min_t(size_t, 16, size - j);
+
+				seq_printf(s, " %04zx:", j);
+				for (k = 0; k < n; k++)
+					seq_printf(s, " %02x", data[j + k]);
+				seq_putc(s, '\n');
+			}
+		}
+		mutex_unlock(&type->block_lock);
+	}
+	return 0;
+}
+DEFINE_SHOW_ATTRIBUTE(q6cal_debug);
+
+static struct dentry *q6cal_debugfs;
+
 static int __init q6cal_init(void)
 {
 	struct device *dev;
@@ -1118,6 +1165,11 @@ static int __init q6cal_init(void)
 	if (ret)
 		return ret;
 
+	q6cal_debugfs = debugfs_create_file("q6cal_blocks", 0400, NULL, NULL,
+					   &q6cal_debug_fops);
+	if (IS_ERR(q6cal_debugfs))
+		q6cal_debugfs = NULL;
+
 	/*
 	 * The dma-buf exporters map the calibration buffers for the device
 	 * that imports them, so the misc device needs a DMA mask.
@@ -1129,6 +1181,7 @@ static int __init q6cal_init(void)
 	if (ret) {
 		dev_err(dev, "failed to set DMA mask: %d\n", ret);
 		misc_deregister(&q6cal_misc);
+		debugfs_remove(q6cal_debugfs);
 		return ret;
 	}
 
@@ -1141,6 +1194,7 @@ static void __exit q6cal_exit(void)
 	int i;
 
 	misc_deregister(&q6cal_misc);
+	debugfs_remove(q6cal_debugfs);
 
 	for (i = 0; i < MAX_CAL_TYPES; i++) {
 		mutex_lock(&q6cal_types[i].block_lock);

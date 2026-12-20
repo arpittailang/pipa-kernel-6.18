@@ -2192,3 +2192,25 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   another DSP attempt we need the exact cal block bytes the HAL stores
   (they are assembled by libacdbloader and are not a single DATAPOOL blob),
   so a read-only q6cal debugfs dump is the next step.
+
+
+## P618-097 (read-only q6cal debugfs dump of stored calibration blocks)
+
+- Motivation: P618-096 showed the only remaining path is q6cal ->
+  q6adm SET_PP_PARAMS, and P618-093 proved a send can wedge the ADSP. To
+  compare what we send with what the DSP expects we need the exact bytes
+  the HAL stores: libacdbloader assembles them, so they are not a single
+  DATAPOOL blob.
+- Change (single): q6cal registers /sys/kernel/debug/q6cal_blocks (0400).
+  For every stored block it prints cal type, buffer number, size, map size,
+  paddr, stale flag, the cal_info bytes and a hex dump of up to 32 KiB of
+  the mapped payload. Read-only; no DSP interaction.
+- Hypothesis: the stored blocks are complete enough to identify the module
+  and parameter headers the ADM will parse, so the next SET_PP_PARAMS can be
+  validated offline instead of guessed.
+- Prediction: the dump shows type 11 blocks of 4624 and 1132 bytes, type 39
+  of 5556 bytes, and type 16 (19508) - the sizes q6cal logged - and the
+  payload of the ADM blocks parses as a sequence of {module_id, param_id,
+  param_size, data} records.
+- Falsification: file missing, or blocks with size 0.
+- Result: PENDING (build via CI).
