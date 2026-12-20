@@ -270,8 +270,10 @@ LIBCXX_FLAGS=(
     -nostdinc++
     -isystem "$AOSP/libcxx/include"
     -isystem "$AOSP/libcxxabi/include"
-    # ui/Rect.h uses std::round without including <cmath>.
+    # ui/Rect.h uses std::round without including <cmath>; libbase's
+    # no_destructor.h uses std::construct_at without <memory>.
     -include cmath
+    -include memory
     # The platform codec2 libraries do not export C++ typeinfo
     # (_ZTI17C2InterfaceHelper is absent from every device .so), and no
     # compiled source uses dynamic_cast/typeid.
