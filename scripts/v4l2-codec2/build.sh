@@ -47,12 +47,16 @@ build_hidl_gen() {
              threads; do
         [ -f "$AOSP/libbase/$f.cpp" ] && srcs+=("$AOSP/libbase/$f.cpp")
     done
+    # hidl-gen's own sources live in the root and in utils/host_utils/hashing.
+    while IFS= read -r f; do
+        srcs+=("$f")
+    done < <(find "$HIDL_SRC" -name '*.cpp' -not -path '*/test/*' | sort)
     "$cxx" -std=c++20 -O1 -w -D'__builtin_available(...)=1' -include algorithm -include cstdint -include cstring -include memory -include string -include vector \
         "${inc[@]}" -I"$obj" -I"$AOSP/libbase/include" \
         -I"$AOSP/native/libs/utils/include" -I"$AOSP/core/libutils/include" -I"$AOSP/libhwbinder/include" \
         -I"$AOSP/fmtlib/include" \
         -I"$AOSP/jsoncpp/include" -I"$AOSP/logging/liblog/include" \
-        "$HIDL_SRC"/*.cpp "${srcs[@]}" \
+        "${srcs[@]}" \
         "$AOSP"/jsoncpp/src/lib_json/*.cpp \
         "$obj/hidl-gen_y.cpp" "$obj/hidl-gen_l.cpp" \
         -lcrypto -lpthread -o "$HIDL_GEN_BIN"
