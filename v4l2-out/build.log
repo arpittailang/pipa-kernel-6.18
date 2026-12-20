@@ -1,51 +1,36 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
+ERROR: /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/interfaces/graphics/common/aidl/android/hardware/graphics/common/HardwareBuffer.aidl: Couldn't find import for class android.hardware.common.NativeHandle. Searched here:
+ - /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/interfaces/graphics/common/aidl/
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/plugin_store/V4L2PluginStore.cpp:15:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2BqBufferPriv.h:20:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/bufferqueue/2.0/IGraphicBufferProducer.h:4:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/bufferqueue/2.0/IProducerListener.h:4:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hidl/base/1.0/IBase.h:4:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hidl/base/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/Common.cpp:5:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/bufferqueue/2.0/IProducerListener.h:6:10: fatal error: 'android/hidl/manager/1.0/IServiceNotification.h' file not found
+    6 | #include <android/hidl/manager/1.0/IServiceNotification.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:25:10: fatal error: 'android-base/unique_fd.h' file not found
-   25 | #include <android-base/unique_fd.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:19:10: fatal error: 'aidl/android/hardware/graphics/common/BlendMode.h' file not found
+   19 | #include <aidl/android/hardware/graphics/common/BlendMode.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2PlatformSupport.h:25:10: fatal error: 'android-base/unique_fd.h' file not found
-   25 | #include <android-base/unique_fd.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:19:10: fatal error: 'aidl/android/hardware/graphics/common/BlendMode.h' file not found
+   19 | #include <aidl/android/hardware/graphics/common/BlendMode.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/H264NalParser.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:10:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:10:10: fatal error: 'media/stagefright/foundation/ABitReader.h' file not found
-   10 | #include <media/stagefright/foundation/ABitReader.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/HEVCNalParser.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/HEVCNalParser.h:10:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:10:10: fatal error: 'media/stagefright/foundation/ABitReader.h' file not found
-   10 | #include <media/stagefright/foundation/ABitReader.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/NalParser.cpp:10:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:10:10: fatal error: 'media/stagefright/foundation/ABitReader.h' file not found
-   10 | #include <media/stagefright/foundation/ABitReader.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   32 |     uint8_t type() const;
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:47:21: note: overridden virtual function is here
+   47 |     virtual uint8_t type() const = 0;
+      |                     ^
+1 warning generated.
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:240:17: error: no matching function for call to 'isValidPlane'
   240 |     ALOG_ASSERT(isValidPlane(plane, format));
       |                 ^~~~~~~~~~~~
@@ -116,153 +101,44 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4
   141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
       |                                                   ^~~
 4 errors generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoTypes.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentFactory.cpp:10:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/InputBufferManager.h:20:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/media/c2/1.0/IComponentListener.h:7:10: fatal error: 'android/hidl/manager/1.0/IServiceNotification.h' file not found
+    7 | #include <android/hidl/manager/1.0/IServiceNotification.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentCommon.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2ComponentCommon.h:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentFactory.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2ComponentFactory.h:13:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentStore.cpp:18:10: fatal error: 'media/stagefright/foundation/MediaDefs.h' file not found
-   18 | #include <media/stagefright/foundation/MediaDefs.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2DecodeComponent.h:5:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeComponent.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h:15:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:19:10: fatal error: 'aidl/android/hardware/graphics/common/BlendMode.h' file not found
+   19 | #include <aidl/android/hardware/graphics/common/BlendMode.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:25:10: fatal error: 'android-base/unique_fd.h' file not found
-   25 | #include <android-base/unique_fd.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:19:10: fatal error: 'aidl/android/hardware/graphics/common/BlendMode.h' file not found
+   19 | #include <aidl/android/hardware/graphics/common/BlendMode.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Device.cpp:13:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/ComponentStore.cpp:126:17: error: use of undeclared identifier 'V4L2ComponentName'
+  126 |     ALOG_ASSERT(V4L2ComponentName::isValid(name.c_str()));
+      |                 ^
 1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DevicePoller.cpp:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2EncodeComponent.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2EncodeComponent.h:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/EncodeComponent.h:27:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Encoder.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Encoder.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/ComponentStore.cpp:8:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/ComponentStore.h:13:10: fatal error: 'android-base/thread_annotations.h' file not found
-   13 | #include <android-base/thread_annotations.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/DecodeComponent.cpp:9:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeComponent.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h:15:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/DecodeInterface.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h:15:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:9:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/EncodeComponent.h:27:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeInterface.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/EncodeInterface.h:17:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/VideoDecoder.cpp:5:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/VideoDecoder.h:13:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/VideoEncoder.cpp:5:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/VideoEncoder.h:15:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/VideoFramePool.cpp:8:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/VideoFramePool.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
-   23 | #include <fmq/MQDescriptorBase.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/DecodeComponent.cpp:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   32 |     uint8_t type() const;
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:47:21: note: overridden virtual function is here
+   47 |     virtual uint8_t type() const = 0;
+      |                     ^
+1 warning generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:26:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicTypes.h:19:10: fatal error: 'aidl/android/hardware/graphics/common/BlendMode.h' file not found
+   19 | #include <aidl/android/hardware/graphics/common/BlendMode.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
