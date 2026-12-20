@@ -45,7 +45,7 @@ build_hidl_gen() {
              memory misc no_destructor parsenetaddress pipe process \
              properties quick_exit result sorted_vector stringprintf strings \
              threads; do
-        srcs+=("$AOSP/libbase/$f.cpp")
+        [ -f "$AOSP/libbase/$f.cpp" ] && srcs+=("$AOSP/libbase/$f.cpp")
     done
     "$cxx" -std=c++20 -O1 -w -D'__builtin_available(...)=1' -include algorithm -include cstdint -include memory -include string -include vector \
         "${inc[@]}" -I"$obj" -I"$AOSP/libbase/include" \
