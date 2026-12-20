@@ -1,14 +1,5 @@
-== run 50664140942 for c63f13959b4d48f809a56f6859b45f9f75b7d981 ==
-   enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1049:63: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1049 | typedef C2PortParam<C2Tuning, C2Uint32Value, kParamIndexDelay | C2Param::CoreIndex::IS_REQUEST_FLAG>
-      |                                              ~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1055:34: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
+== run 50664927582 for 84d9eb950b4ebd76ba6e26b8ec167556ed4859b5 ==
+itwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
  1055 |                 kParamIndexDelay | C2Param::CoreIndex::IS_REQUEST_FLAG>
       |                 ~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1594:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
@@ -756,15 +747,6 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/a
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:313:39: note: in instantiation of template class 'C2GlobalParam<C2Tuning, C2SimpleValueStruct<C2EasyEnum<c2_bool_t>>, 16393>' requested here
   313 |                 params[0]->index() == C2InputSurfaceStartTuning::PARAM_TYPE) {
       |                                       ^
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:428:48: error: no member named 'getInterfaceVersion' in 'aidl::android::hardware::media::c2::utils::InputSurfaceConnection'
-  428 |     ::ndk::ScopedAStatus status = mConnection->getInterfaceVersion(&connectionVer);
-      |                                   ~~~~~~~~~~~~~^
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:431:16: error: call to implicitly-deleted copy constructor of '::ndk::ScopedAStatus'
-  431 |         return status;
-      |                ^~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:259:5: note: copy constructor is implicitly deleted because 'ScopedAStatus' has a user-declared move constructor
-  259 |     ScopedAStatus(ScopedAStatus&&) = default;
-      |     ^
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:628:9: warning: bitwise operation between different enumeration types ('_C2StructCheck<C2PictureSizeStruct, 6156, 3523215360>::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:96:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
@@ -1088,7 +1070,7 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/a
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:187:18: note: in instantiation of member function 'C2InterfaceHelper::ParamBuilder<C2StreamParam<C2Info, C2SimpleValueStruct<unsigned int>, 8201>::output>::withDefault' requested here
   187 |                 .withDefault(new C2StreamLayerCountInfo::output(0u, 0))
       |                  ^
-67 warnings and 2 errors generated.
+67 warnings generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceConnection.cpp:23:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/inputsurface/FrameQueueThread.h:27:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:21:
@@ -1317,12 +1299,37 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/a
   201 |                 &dynamicInfo);
       |                 ^
 15 warnings generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceSource.cpp:34:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/headers/media_plugin/media/hardware/HardwareAPI.h:21:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/headers/media_plugin/media/hardware/OMXPluginBase.h:23:10: fatal error: 'OMX_Component.h' file not found
-   23 | #include <OMX_Component.h>
-      |          ^~~~~~~~~~~~~~~~~
-1 error generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceSource.cpp:1264:30: error: 'AImageReader_setMaxImages' is unavailable: introduced in Android 37
+ 1264 |         media_status_t err = AImageReader_setMaxImages(mImageReader, bufferCount);
+      |                              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/ndk/include/media-vndk/VndkImageReader.h:65:16: note: 'AImageReader_setMaxImages' has been explicitly marked unavailable here
+   65 | media_status_t AImageReader_setMaxImages(
+      |                ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceSource.cpp:1280:19: error: 'AImageReader_setDefaultBufferSize' is unavailable: introduced in Android 37
+ 1280 |             err = AImageReader_setDefaultBufferSize(mImageReader, frameWidth, frameHeight);
+      |                   ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/ndk/include/media/NdkImageReader.h:584:16: note: 'AImageReader_setDefaultBufferSize' has been explicitly marked unavailable here
+  584 | media_status_t AImageReader_setDefaultBufferSize(
+      |                ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceSource.cpp:1287:13: error: 'AImageReader_setUsage' is unavailable: introduced in Android 36
+ 1287 |             AImageReader_setUsage(mImageReader, consumerUsage);
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/ndk/include/media-vndk/VndkImageReader.h:47:16: note: 'AImageReader_setUsage' has been explicitly marked unavailable here
+   47 | media_status_t AImageReader_setUsage(
+      |                ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceSource.cpp:1291:19: error: 'AImageReader_setDefaultAHardwareBufferFormat' is unavailable: introduced in Android 37
+ 1291 |             err = AImageReader_setDefaultAHardwareBufferFormat(
+      |                   ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/ndk/include/media/NdkImageReader.h:622:16: note: 'AImageReader_setDefaultAHardwareBufferFormat' has been explicitly marked unavailable here
+  622 | media_status_t AImageReader_setDefaultAHardwareBufferFormat(
+      |                ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceSource.cpp:1300:13: error: 'AImageReader_setDefaultBufferDataSpace' is unavailable: introduced in Android 37
+ 1300 |             AImageReader_setDefaultBufferDataSpace(
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/ndk/include/media/NdkImageReader.h:602:16: note: 'AImageReader_setDefaultBufferDataSpace' has been explicitly marked unavailable here
+  602 | media_status_t AImageReader_setDefaultBufferDataSpace(
+      |                ^
+5 errors generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/BufferTypes.cpp:21:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:26:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/ParamTypes.h:28:
