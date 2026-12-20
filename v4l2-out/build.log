@@ -1,340 +1,49 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.cpp:28:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:56:10: error: ‘optional’ in namespace ‘std’ does not name a template type
-   56 |     std::optional<std::string> aidlReplacedFQName;
-      |          ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:24:1: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   23 | #include "Reference.h"
-  +++ |+#include <optional>
-   24 | 
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:58:10: error: ‘optional’ in namespace ‘std’ does not name a template type
-   58 |     std::optional<std::function<void(Formatter&)>> translateField;
-      |          ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:58:5: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   58 |     std::optional<std::function<void(Formatter&)>> translateField;
-      |     ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:84:17: error: ‘optional’ in namespace ‘std’ does not name a template type
-   84 |     static std::optional<std::string> getAidlFQName(const FQName& fqName);
-      |                 ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:84:12: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   84 |     static std::optional<std::string> getAidlFQName(const FQName& fqName);
-      |            ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:87:17: error: ‘optional’ in namespace ‘std’ does not name a template type
-   87 |     static std::optional<const ReplacedTypeInfo> getAidlReplacedType(const FQName& fqName);
-      |                 ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:87:12: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   87 |     static std::optional<const ReplacedTypeInfo> getAidlReplacedType(const FQName& fqName);
-      |            ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.cpp:86:6: error: ‘optional’ in namespace ‘std’ does not name a template type
-   86 | std::optional<std::string> AidlHelper::getAidlFQName(const FQName& fqName) {
-      |      ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.cpp:37:1: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   36 | #include "Scope.h"
-  +++ |+#include <optional>
-   37 | 
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.cpp: In static member function ‘static void android::AidlHelper::emitFileHeader(android::Formatter&, const android::NamedType&, const std::map<const android::NamedType*, const android::ProcessedCompoundType>&)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.cpp:183:14: error: ‘optional’ is not a member of ‘std’
-  183 |         std::optional<std::string> import = AidlHelper::getAidlFQName(fqName);
-      |              ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.cpp:183:14: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.cpp:183:34: error: expected primary-expression before ‘>’ token
-  183 |         std::optional<std::string> import = AidlHelper::getAidlFQName(fqName);
-      |                                  ^
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.cpp:183:36: error: ‘import’ was not declared in this scope; did you mean ‘imports’?
-  183 |         std::optional<std::string> import = AidlHelper::getAidlFQName(fqName);
-      |                                    ^~~~~~
-      |                                    imports
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.cpp:183:57: error: ‘getAidlFQName’ is not a member of ‘android::AidlHelper’
-  183 |         std::optional<std::string> import = AidlHelper::getAidlFQName(fqName);
-      |                                                         ^~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlInterface.cpp:26:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:56:10: error: ‘optional’ in namespace ‘std’ does not name a template type
-   56 |     std::optional<std::string> aidlReplacedFQName;
-      |          ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:24:1: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   23 | #include "Reference.h"
-  +++ |+#include <optional>
-   24 | 
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:58:10: error: ‘optional’ in namespace ‘std’ does not name a template type
-   58 |     std::optional<std::function<void(Formatter&)>> translateField;
-      |          ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:58:5: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   58 |     std::optional<std::function<void(Formatter&)>> translateField;
-      |     ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:84:17: error: ‘optional’ in namespace ‘std’ does not name a template type
-   84 |     static std::optional<std::string> getAidlFQName(const FQName& fqName);
-      |                 ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:84:12: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   84 |     static std::optional<std::string> getAidlFQName(const FQName& fqName);
-      |            ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:87:17: error: ‘optional’ in namespace ‘std’ does not name a template type
-   87 |     static std::optional<const ReplacedTypeInfo> getAidlReplacedType(const FQName& fqName);
-      |                 ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:87:12: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   87 |     static std::optional<const ReplacedTypeInfo> getAidlReplacedType(const FQName& fqName);
-      |            ^~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlNamedType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:56:10: error: ‘optional’ in namespace ‘std’ does not name a template type
-   56 |     std::optional<std::string> aidlReplacedFQName;
-      |          ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:24:1: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   23 | #include "Reference.h"
-  +++ |+#include <optional>
-   24 | 
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:58:10: error: ‘optional’ in namespace ‘std’ does not name a template type
-   58 |     std::optional<std::function<void(Formatter&)>> translateField;
-      |          ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:58:5: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   58 |     std::optional<std::function<void(Formatter&)>> translateField;
-      |     ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:84:17: error: ‘optional’ in namespace ‘std’ does not name a template type
-   84 |     static std::optional<std::string> getAidlFQName(const FQName& fqName);
-      |                 ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:84:12: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   84 |     static std::optional<std::string> getAidlFQName(const FQName& fqName);
-      |            ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:87:17: error: ‘optional’ in namespace ‘std’ does not name a template type
-   87 |     static std::optional<const ReplacedTypeInfo> getAidlReplacedType(const FQName& fqName);
-      |                 ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:87:12: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   87 |     static std::optional<const ReplacedTypeInfo> getAidlReplacedType(const FQName& fqName);
-      |            ^~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:27:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:56:10: error: ‘optional’ in namespace ‘std’ does not name a template type
-   56 |     std::optional<std::string> aidlReplacedFQName;
-      |          ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:24:1: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   23 | #include "Reference.h"
-  +++ |+#include <optional>
-   24 | 
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:58:10: error: ‘optional’ in namespace ‘std’ does not name a template type
-   58 |     std::optional<std::function<void(Formatter&)>> translateField;
-      |          ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:58:5: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   58 |     std::optional<std::function<void(Formatter&)>> translateField;
-      |     ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:84:17: error: ‘optional’ in namespace ‘std’ does not name a template type
-   84 |     static std::optional<std::string> getAidlFQName(const FQName& fqName);
-      |                 ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:84:12: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   84 |     static std::optional<std::string> getAidlFQName(const FQName& fqName);
-      |            ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:87:17: error: ‘optional’ in namespace ‘std’ does not name a template type
-   87 |     static std::optional<const ReplacedTypeInfo> getAidlReplacedType(const FQName& fqName);
-      |                 ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:87:12: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   87 |     static std::optional<const ReplacedTypeInfo> getAidlReplacedType(const FQName& fqName);
-      |            ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp: In function ‘void android::namedTypeTranslation(Formatter&, const std::set<const NamedType*>&, const FieldWithVersion&, const CompoundType*, AidlBackend)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:111:14: error: ‘optional’ is not a member of ‘std’
-  111 |         std::optional<const ReplacedTypeInfo> replacedType =
-      |              ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:38:1: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   37 | #include "VectorType.h"
-  +++ |+#include <optional>
-   38 | 
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:111:23: error: expected primary-expression before ‘const’
-  111 |         std::optional<const ReplacedTypeInfo> replacedType =
-      |                       ^~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:113:13: error: ‘replacedType’ was not declared in this scope; did you mean ‘TemplatedType’?
-  113 |         if (replacedType) {
-      |             ^~~~~~~~~~~~
-      |             TemplatedType
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:114:18: error: ‘optional’ is not a member of ‘std’
-  114 |             std::optional<std::function<void(Formatter&)>> translateField =
-      |                  ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:114:18: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:114:57: error: expected primary-expression before ‘>’ token
-  114 |             std::optional<std::function<void(Formatter&)>> translateField =
-      |                                                         ^~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:114:60: error: ‘translateField’ was not declared in this scope
-  114 |             std::optional<std::function<void(Formatter&)>> translateField =
-      |                                                            ^~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp: At global scope:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:410:13: error: ‘optional’ in namespace ‘std’ does not name a template type
-  410 | static std::optional<const Interface*> getParentInterface(const NamedType* type) {
-      |             ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:410:8: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-  410 | static std::optional<const Interface*> getParentInterface(const NamedType* type) {
-      |        ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp: In function ‘const std::string android::hidlIncludeFile(const NamedType*)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:422:10: error: ‘optional’ is not a member of ‘std’
-  422 |     std::optional<const Interface*> parent = getParentInterface(type);
-      |          ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:422:10: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:422:19: error: expected primary-expression before ‘const’
-  422 |     std::optional<const Interface*> parent = getParentInterface(type);
-      |                   ^~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:423:9: error: ‘parent’ was not declared in this scope
-  423 |     if (parent) {
-      |         ^~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:20:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:56:10: error: ‘optional’ in namespace ‘std’ does not name a template type
-   56 |     std::optional<std::string> aidlReplacedFQName;
-      |          ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:24:1: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   23 | #include "Reference.h"
-  +++ |+#include <optional>
-   24 | 
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:58:10: error: ‘optional’ in namespace ‘std’ does not name a template type
-   58 |     std::optional<std::function<void(Formatter&)>> translateField;
-      |          ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:58:5: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   58 |     std::optional<std::function<void(Formatter&)>> translateField;
-      |     ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:84:17: error: ‘optional’ in namespace ‘std’ does not name a template type
-   84 |     static std::optional<std::string> getAidlFQName(const FQName& fqName);
-      |                 ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:84:12: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   84 |     static std::optional<std::string> getAidlFQName(const FQName& fqName);
-      |            ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:87:17: error: ‘optional’ in namespace ‘std’ does not name a template type
-   87 |     static std::optional<const ReplacedTypeInfo> getAidlReplacedType(const FQName& fqName);
-      |                 ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:87:12: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   87 |     static std::optional<const ReplacedTypeInfo> getAidlReplacedType(const FQName& fqName);
-      |            ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:37:34: error: ‘nullopt’ is not a member of ‘std’
-   37 |                  "boolean", std::nullopt,
-      |                                  ^~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:27:1: note: ‘std::nullopt’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   26 | #include "VectorType.h"
-  +++ |+#include <optional>
-   27 | 
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:38:91: error: too many initializers for ‘android::ReplacedTypeInfo’
-   38 |                  [](Formatter& out) { out << "// Nothing to translate for Monostate.\n"; }}},
-      |                                                                                           ^
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:39:1: error: no matching function for call to ‘std::map<std::__cxx11::basic_string<char>, android::ReplacedTypeInfo>::map(<brace-enclosed initializer list>)’
-   39 | };
-      | ^
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:39:1: note: there are 12 candidates
-In file included from /usr/include/c++/15/map:65,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:19:
-/usr/include/c++/15/bits/stl_map.h:305:9: note: candidate 1: ‘template<class _InputIterator> std::map<_Key, _Tp, _Compare, _Alloc>::map(_InputIterator, _InputIterator, const _Compare&, const allocator_type&) [with _Key = std::__cxx11::basic_string<char>; _Tp = android::ReplacedTypeInfo; _Compare = std::less<std::__cxx11::basic_string<char> >; _Alloc = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >]’
-  305 |         map(_InputIterator __first, _InputIterator __last,
-      |         ^~~
-/usr/include/c++/15/bits/stl_map.h:305:9: note: candidate expects 3 arguments, 1 provided
-/usr/include/c++/15/bits/stl_map.h:288:9: note: candidate 2: ‘template<class _InputIterator> std::map<_Key, _Tp, _Compare, _Alloc>::map(_InputIterator, _InputIterator) [with _Key = std::__cxx11::basic_string<char>; _Tp = android::ReplacedTypeInfo; _Compare = std::less<std::__cxx11::basic_string<char> >; _Alloc = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >]’
-  288 |         map(_InputIterator __first, _InputIterator __last)
-      |         ^~~
-/usr/include/c++/15/bits/stl_map.h:288:9: note: candidate expects 2 arguments, 1 provided
-/usr/include/c++/15/bits/stl_map.h:271:9: note: candidate 3: ‘template<class _InputIterator> std::map<_Key, _Tp, _Compare, _Alloc>::map(_InputIterator, _InputIterator, const allocator_type&) [with _Key = std::__cxx11::basic_string<char>; _Tp = android::ReplacedTypeInfo; _Compare = std::less<std::__cxx11::basic_string<char> >; _Alloc = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >]’
-  271 |         map(_InputIterator __first, _InputIterator __last,
-      |         ^~~
-/usr/include/c++/15/bits/stl_map.h:271:9: note: candidate expects 3 arguments, 1 provided
-/usr/include/c++/15/bits/stl_map.h:265:7: note: candidate 4: ‘std::map<_Key, _Tp, _Compare, _Alloc>::map(std::initializer_list<std::pair<const _Key, _Tp> >, const allocator_type&) [with _Key = std::__cxx11::basic_string<char>; _Tp = android::ReplacedTypeInfo; _Compare = std::less<std::__cxx11::basic_string<char> >; _Alloc = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >; allocator_type = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >]’
-  265 |       map(initializer_list<value_type> __l, const allocator_type& __a)
-      |       ^~~
-/usr/include/c++/15/bits/stl_map.h:265:7: note: candidate expects 2 arguments, 1 provided
-/usr/include/c++/15/bits/stl_map.h:259:7: note: candidate 5: ‘std::map<_Key, _Tp, _Compare, _Alloc>::map(std::map<_Key, _Tp, _Compare, _Alloc>&&, std::__type_identity_t<_Alloc>&) [with _Key = std::__cxx11::basic_string<char>; _Tp = android::ReplacedTypeInfo; _Compare = std::less<std::__cxx11::basic_string<char> >; _Alloc = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >; std::__type_identity_t<_Alloc> = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >]’
-  259 |       map(map&& __m, const __type_identity_t<allocator_type>& __a)
-      |       ^~~
-/usr/include/c++/15/bits/stl_map.h:259:7: note: candidate expects 2 arguments, 1 provided
-/usr/include/c++/15/bits/stl_map.h:255:7: note: candidate 6: ‘std::map<_Key, _Tp, _Compare, _Alloc>::map(const std::map<_Key, _Tp, _Compare, _Alloc>&, std::__type_identity_t<_Alloc>&) [with _Key = std::__cxx11::basic_string<char>; _Tp = android::ReplacedTypeInfo; _Compare = std::less<std::__cxx11::basic_string<char> >; _Alloc = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >; std::__type_identity_t<_Alloc> = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >]’
-  255 |       map(const map& __m, const __type_identity_t<allocator_type>& __a)
-      |       ^~~
-/usr/include/c++/15/bits/stl_map.h:255:7: note: candidate expects 2 arguments, 1 provided
-/usr/include/c++/15/bits/stl_map.h:251:7: note: candidate 7: ‘std::map<_Key, _Tp, _Compare, _Alloc>::map(const allocator_type&) [with _Key = std::__cxx11::basic_string<char>; _Tp = android::ReplacedTypeInfo; _Compare = std::less<std::__cxx11::basic_string<char> >; _Alloc = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >; allocator_type = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >]’
-  251 |       map(const allocator_type& __a)
-      |       ^~~
-/usr/include/c++/15/bits/stl_map.h:251:33: note: no known conversion for argument 1 from ‘<brace-enclosed initializer list>’ to ‘const std::map<std::__cxx11::basic_string<char>, android::ReplacedTypeInfo>::allocator_type&’ {aka ‘const std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >&’}
-  251 |       map(const allocator_type& __a)
-      |           ~~~~~~~~~~~~~~~~~~~~~~^~~
-/usr/include/c++/15/bits/stl_map.h:243:7: note: candidate 8: ‘std::map<_Key, _Tp, _Compare, _Alloc>::map(std::initializer_list<std::pair<const _Key, _Tp> >, const _Compare&, const allocator_type&) [with _Key = std::__cxx11::basic_string<char>; _Tp = android::ReplacedTypeInfo; _Compare = std::less<std::__cxx11::basic_string<char> >; _Alloc = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >; allocator_type = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >]’
-  243 |       map(initializer_list<value_type> __l,
-      |       ^~~
-/usr/include/c++/15/bits/stl_map.h:243:40: note: no known conversion for argument 1 from ‘<brace-enclosed initializer list>’ to ‘std::initializer_list<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >’
-  243 |       map(initializer_list<value_type> __l,
-      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
-/usr/include/c++/15/bits/stl_map.h:230:7: note: candidate 9: ‘std::map<_Key, _Tp, _Compare, _Alloc>::map(std::map<_Key, _Tp, _Compare, _Alloc>&&) [with _Key = std::__cxx11::basic_string<char>; _Tp = android::ReplacedTypeInfo; _Compare = std::less<std::__cxx11::basic_string<char> >; _Alloc = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >]’
-  230 |       map(map&&) = default;
-      |       ^~~
-/usr/include/c++/15/bits/stl_map.h:230:11: note: no known conversion for argument 1 from ‘<brace-enclosed initializer list>’ to ‘std::map<std::__cxx11::basic_string<char>, android::ReplacedTypeInfo>&&’
-  230 |       map(map&&) = default;
-      |           ^~~~~
-/usr/include/c++/15/bits/stl_map.h:222:7: note: candidate 10: ‘std::map<_Key, _Tp, _Compare, _Alloc>::map(const std::map<_Key, _Tp, _Compare, _Alloc>&) [with _Key = std::__cxx11::basic_string<char>; _Tp = android::ReplacedTypeInfo; _Compare = std::less<std::__cxx11::basic_string<char> >; _Alloc = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >]’
-  222 |       map(const map&) = default;
-      |       ^~~
-/usr/include/c++/15/bits/stl_map.h:222:11: note: no known conversion for argument 1 from ‘<brace-enclosed initializer list>’ to ‘const std::map<std::__cxx11::basic_string<char>, android::ReplacedTypeInfo>&’
-  222 |       map(const map&) = default;
-      |           ^~~~~~~~~~
-/usr/include/c++/15/bits/stl_map.h:209:7: note: candidate 11: ‘std::map<_Key, _Tp, _Compare, _Alloc>::map(const _Compare&, const allocator_type&) [with _Key = std::__cxx11::basic_string<char>; _Tp = android::ReplacedTypeInfo; _Compare = std::less<std::__cxx11::basic_string<char> >; _Alloc = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >; allocator_type = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >]’
-  209 |       map(const _Compare& __comp,
-      |       ^~~
-/usr/include/c++/15/bits/stl_map.h:209:27: note: no known conversion for argument 1 from ‘<brace-enclosed initializer list>’ to ‘const std::less<std::__cxx11::basic_string<char> >&’
-  209 |       map(const _Compare& __comp,
-      |           ~~~~~~~~~~~~~~~~^~~~~~
-/usr/include/c++/15/bits/stl_map.h:200:7: note: candidate 12: ‘std::map<_Key, _Tp, _Compare, _Alloc>::map() [with _Key = std::__cxx11::basic_string<char>; _Tp = android::ReplacedTypeInfo; _Compare = std::less<std::__cxx11::basic_string<char> >; _Alloc = std::allocator<std::pair<const std::__cxx11::basic_string<char>, android::ReplacedTypeInfo> >]’
-  200 |       map() = default;
-      |       ^~~
-/usr/include/c++/15/bits/stl_map.h:200:7: note: candidate expects 0 arguments, 1 provided
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:41:6: error: ‘optional’ in namespace ‘std’ does not name a template type
-   41 | std::optional<const ReplacedTypeInfo> AidlHelper::getAidlReplacedType(const FQName& fqName) {
-      |      ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:41:1: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   41 | std::optional<const ReplacedTypeInfo> AidlHelper::getAidlReplacedType(const FQName& fqName) {
-      | ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp: In static member function ‘static std::string android::AidlHelper::getAidlType(const android::Type&, const android::FQName&, android::AidlBackend)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:68:18: error: ‘optional’ is not a member of ‘std’
-   68 |             std::optional<const ReplacedTypeInfo> type = getAidlReplacedType(namedType.fqName());
-      |                  ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:68:18: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:68:27: error: expected primary-expression before ‘const’
-   68 |             std::optional<const ReplacedTypeInfo> type = getAidlReplacedType(namedType.fqName());
-      |                           ^~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:69:17: error: could not convert ‘type’ from ‘const android::Type’ to ‘bool’
-   69 |             if (type) {
-      |                 ^~~~
-      |                 |
-      |                 const android::Type
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:71:33: error: ‘const struct android::Type’ has no member named ‘value’
-   71 |                         << type.value().aidlReplacedType << ".\n";
-      |                                 ^~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:72:29: error: ‘const struct android::Type’ has no member named ‘value’
-   72 |                 return type.value().aidlReplacedType;
-      |                             ^~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:74:18: error: ‘optional’ is not a member of ‘std’
-   74 |             std::optional<std::string> name = getAidlFQName(namedType.fqName()).value();
-      |                  ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:74:18: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:74:38: error: expected primary-expression before ‘>’ token
-   74 |             std::optional<std::string> name = getAidlFQName(namedType.fqName()).value();
-      |                                      ^
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:74:40: error: ‘name’ was not declared in this scope
-   74 |             std::optional<std::string> name = getAidlFQName(namedType.fqName()).value();
-      |                                        ^~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:74:47: error: ‘getAidlFQName’ was not declared in this scope; did you mean ‘getAidlName’?
-   74 |             std::optional<std::string> name = getAidlFQName(namedType.fqName()).value();
-      |                                               ^~~~~~~~~~~~~
-      |                                               getAidlName
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/main.cpp:27:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:56:10: error: ‘optional’ in namespace ‘std’ does not name a template type
-   56 |     std::optional<std::string> aidlReplacedFQName;
-      |          ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:24:1: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   23 | #include "Reference.h"
-  +++ |+#include <optional>
-   24 | 
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:58:10: error: ‘optional’ in namespace ‘std’ does not name a template type
-   58 |     std::optional<std::function<void(Formatter&)>> translateField;
-      |          ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:58:5: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   58 |     std::optional<std::function<void(Formatter&)>> translateField;
-      |     ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:84:17: error: ‘optional’ in namespace ‘std’ does not name a template type
-   84 |     static std::optional<std::string> getAidlFQName(const FQName& fqName);
-      |                 ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:84:12: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   84 |     static std::optional<std::string> getAidlFQName(const FQName& fqName);
-      |            ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:87:17: error: ‘optional’ in namespace ‘std’ does not name a template type
-   87 |     static std::optional<const ReplacedTypeInfo> getAidlReplacedType(const FQName& fqName);
-      |                 ^~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:87:12: note: ‘std::optional’ is defined in header ‘<optional>’; this is probably fixable by adding ‘#include <optional>’
-   87 |     static std::optional<const ReplacedTypeInfo> getAidlReplacedType(const FQName& fqName);
-      |            ^~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/metadata/test.cpp:17:10: fatal error: gmock/gmock.h: No such file or directory
-   17 | #include <gmock/gmock.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccbCPq9h.o: in function `android::AST::getFilename[abi:cxx11]() const':
+AST.cpp:(.text+0x1a): multiple definition of `android::AST::getFilename[abi:cxx11]() const'; /tmp/ccAlZ33N.o:AST.cpp:(.text+0xab6): first defined here
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccbW714x.o: in function `android::Type::~Type()':
+Type.cpp:(.text+0x10): multiple definition of `android::Type::~Type()'; /tmp/ccQD1oQK.o:Type.cpp:(.text+0x28e): first defined here
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccbW714x.o: in function `android::Type::~Type()':
+Type.cpp:(.text+0x10): multiple definition of `android::Type::~Type()'; /tmp/ccQD1oQK.o:Type.cpp:(.text+0x28e): first defined here
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccR5z74j.o: in function `__asan_default_options':
+main.cpp:(.text+0x2ad): multiple definition of `__asan_default_options'; /tmp/ccxm9xjt.o:main.cpp:(.text+0xf4): first defined here
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccR5z74j.o: in function `main':
+main.cpp:(.text+0x28fe): multiple definition of `main'; /tmp/ccxm9xjt.o:main.cpp:(.text+0x100): first defined here
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccnW0K3k.o: in function `main':
+main.cpp:(.text+0xc6e): multiple definition of `main'; /tmp/ccxm9xjt.o:main.cpp:(.text+0x100): first defined here
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXdYM9C.o: in function `__asan_default_options':
+main.cpp:(.text+0x757): multiple definition of `__asan_default_options'; /tmp/ccxm9xjt.o:main.cpp:(.text+0xf4): first defined here
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXdYM9C.o: in function `main':
+main.cpp:(.text+0x8f00): multiple definition of `main'; /tmp/ccxm9xjt.o:main.cpp:(.text+0x100): first defined here
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccmmUmdA.o: in function `main':
+parser.cpp:(.text+0x0): multiple definition of `main'; /tmp/ccxm9xjt.o:main.cpp:(.text+0x100): first defined here
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::LogdLogChunk(android::base::LogId, android::base::LogSeverity, char const*, char const*)':
+logging.cpp:(.text+0x48f): undefined reference to `__android_log_logd_logger'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::SetDefaultTag(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)':
+logging.cpp:(.text+0x895): undefined reference to `__android_log_set_default_tag'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::SetLogger(std::function<void (android::base::LogId, android::base::LogSeverity, char const*, char const*, unsigned int, char const*)>&&)':
+logging.cpp:(.text+0xc8d): undefined reference to `__android_log_set_logger'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::SetAborter(std::function<void (char const*)>&&)':
+logging.cpp:(.text+0xdda): undefined reference to `__android_log_set_aborter'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::LogMessage::LogLine(char const*, unsigned int, android::base::LogSeverity, char const*, char const*)':
+logging.cpp:(.text+0x10c9): undefined reference to `__android_log_write_log_message'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::GetMinimumLogSeverity()':
+logging.cpp:(.text+0x10f6): undefined reference to `__android_log_get_minimum_priority'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::ShouldLog(android::base::LogSeverity, char const*)':
+logging.cpp:(.text+0x111e): undefined reference to `__android_log_is_loggable'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::SetMinimumLogSeverity(android::base::LogSeverity)':
+logging.cpp:(.text+0x1139): undefined reference to `__android_log_set_minimum_priority'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::LogMessage::~LogMessage()':
+logging.cpp:(.text+0x1be3): undefined reference to `__android_log_call_aborter'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::InitLogging(char**, std::function<void (android::base::LogId, android::base::LogSeverity, char const*, char const*, unsigned int, char const*)>&&, std::function<void (char const*)>&&)':
+logging.cpp:(.text+0x1d3b): undefined reference to `__android_log_set_default_tag'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccda6gzE.o: in function `android::base::GetBoolProperty(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)':
+properties.cpp:(.text+0x4b0): undefined reference to `android::base::ParseBool(std::basic_string_view<char, std::char_traits<char> >)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/cc1G7lpH.o: in function `android::base::ErrnoNumberAsString[abi:cxx11](int)':
+strings.cpp:(.text+0x149): undefined reference to `posix_strerror_r'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccYNJ6vL.o: in function `android::Define::processContents(android::AST&)':
+Define.cpp:(.text+0x306): undefined reference to `parseExpression(android::AST*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccxm9xjt.o: in function `main':
+main.cpp:(.text+0x1545): undefined reference to `parseFile(android::AST*)'
+collect2: error: ld returned 1 exit status
