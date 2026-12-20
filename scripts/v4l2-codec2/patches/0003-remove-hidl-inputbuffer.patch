@@ -1,0 +1,36 @@
+diff --git a/v4l2/V4L2ComponentFactory.cpp b/v4l2/V4L2ComponentFactory.cpp
+index 4493a22..f407271 100644
+--- a/v4l2/V4L2ComponentFactory.cpp
++++ b/v4l2/V4L2ComponentFactory.cpp
+@@ -7,7 +7,6 @@
+ 
+ #include <v4l2_codec2/v4l2/V4L2ComponentFactory.h>
+ 
+-#include <codec2/hidl/1.0/InputBufferManager.h>
+ #include <log/log.h>
+ 
+ #include <v4l2_codec2/common/Common.h>
+@@ -41,22 +40,7 @@ std::unique_ptr<V4L2ComponentFactory> V4L2ComponentFactory::create(
+ V4L2ComponentFactory::V4L2ComponentFactory(const std::string& componentName, bool isEncoder,
+                                            std::shared_ptr<C2ReflectorHelper> reflector)
+       : mComponentName(componentName), mIsEncoder(isEncoder), mReflector(std::move(reflector)) {
+-    using namespace ::android::hardware::media::c2::V1_0;
+-    // To minimize IPC, we generally want the codec2 framework to release and
+-    // recycle input buffers when the corresponding work item is done. However,
+-    // sometimes it is necessary to provide more input to unblock a decoder.
+-    //
+-    // Optimally we would configure this on a per-context basis. However, the
+-    // InputBufferManager is a process-wide singleton, so we need to configure it
+-    // pessimistically. Basing the interval on frame timing can be suboptimal if
+-    // the decoded output isn't being displayed, but that's not a primary use case
+-    // and few videos will actually rely on this behavior.
+-    constexpr nsecs_t kMinFrameIntervalNs = 1000000000ull / 60;
+-    uint32_t delayCount = 0;
+-    for (auto c : kAllCodecs) {
+-        delayCount = std::max(delayCount, DecodeInterface::getOutputDelay(c));
+-    }
+-    utils::InputBufferManager::setNotificationInterval(delayCount * kMinFrameIntervalNs / 2);
++
+ }
+ 
+ c2_status_t V4L2ComponentFactory::createComponent(c2_node_id_t id,
