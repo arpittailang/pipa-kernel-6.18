@@ -1,4 +1,4 @@
-eb9fe7c312f684f8869565a548b3e711d03cab289d2d4fa136f68035828015af  android.hardware.media.c2-service-v4l2
+12c5232f46c10429a0589a5c81b2bca120c0d04a7c07375405054eaa90640e72  android.hardware.media.c2-service-v4l2
 21a3a9d4b7079969bd65ebc31e91f1c87cf6dd29adcec992fe4cc95cdb52a10a  android.hardware.media.c2@1.2-service-v4l2
 dc2c58ae3993dcfcb161a9e675e992f32e0eb262a3d2b3f00b6bc749aa31c60b  hidl-gen
 4c6402428c87871ac6244201ec07b2a41f1abed2127c498a727889003b420629  libc2plugin_store.so
