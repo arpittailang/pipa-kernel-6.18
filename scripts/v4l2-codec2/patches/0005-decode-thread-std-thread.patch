@@ -1,9 +1,9 @@
 diff --git a/common/CodecMessageThread.cpp b/common/CodecMessageThread.cpp
 new file mode 100644
-index 0000000..b10f4c9
+index 0000000..50d1ac6
 --- /dev/null
 +++ b/common/CodecMessageThread.cpp
-@@ -0,0 +1,94 @@
+@@ -0,0 +1,156 @@
 +// Copyright 2026 The Android Open Source Project
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,24 +22,82 @@ index 0000000..b10f4c9
 +
 +#include <utility>
 +
-+#include <base/bind.h>
-+#include <base/location.h>
-+#include <base/message_loop/message_loop.h>
-+#include <base/run_loop.h>
-+#include <base/threading/thread_task_runner_handle.h>
 +#include <log/log.h>
 +
 +namespace android {
-+namespace {
 +
-+// MessageLoop::BindToCurrentThread() is protected, so bind through a subclass.
-+class CodecMessageLoop : public ::base::MessageLoop {
-+public:
-+    CodecMessageLoop() : MessageLoop(TYPE_DEFAULT) {}
-+    void Bind() { BindToCurrentThread(); }
-+};
++bool CodecTaskRunner::PostDelayedTask(const ::base::Location& from_here,
++                                      ::base::OnceClosure task, ::base::TimeDelta delay) {
++    if (!task) {
++        ALOGE("%s: null task from %s", __func__, from_here.function_name());
++        return false;
++    }
++    const auto when = Clock::now() + std::chrono::milliseconds(delay.InMilliseconds());
++    {
++        std::lock_guard<std::mutex> lock(mMutex);
++        if (mQuit) {
++            return false;
++        }
++        mTasks.emplace(when, std::move(task));
++    }
++    mCv.notify_all();
++    return true;
++}
 +
-+}  // namespace
++bool CodecTaskRunner::PostNonNestableDelayedTask(const ::base::Location& from_here,
++                                                ::base::OnceClosure task,
++                                                ::base::TimeDelta delay) {
++    // The loop never nests tasks, so non-nestable is the same as normal.
++    return PostDelayedTask(from_here, std::move(task), delay);
++}
++
++bool CodecTaskRunner::RunsTasksInCurrentSequence() const {
++    std::lock_guard<std::mutex> lock(mMutex);
++    return mThreadId != std::thread::id() && mThreadId == std::this_thread::get_id();
++}
++
++void CodecTaskRunner::Run() {
++    {
++        std::lock_guard<std::mutex> lock(mMutex);
++        mThreadId = std::this_thread::get_id();
++    }
++    while (true) {
++        ::base::OnceClosure task;
++        {
++            std::unique_lock<std::mutex> lock(mMutex);
++            while (!mQuit) {
++                if (mTasks.empty()) {
++                    mCv.wait(lock);
++                    continue;
++                }
++                auto next = mTasks.begin();
++                if (next->first <= Clock::now()) {
++                    task = std::move(next->second);
++                    mTasks.erase(next);
++                    break;
++                }
++                mCv.wait_until(lock, next->first);
++            }
++            if (!task) {
++                // Quit requested and nothing was popped.
++                if (mQuit) {
++                    return;
++                }
++            }
++        }
++        if (task) {
++            std::move(task).Run();
++        }
++    }
++}
++
++void CodecTaskRunner::Quit() {
++    {
++        std::lock_guard<std::mutex> lock(mMutex);
++        mQuit = true;
++    }
++    mCv.notify_all();
++}
 +
 +CodecMessageThread::CodecMessageThread(std::string name) : mName(std::move(name)) {}
 +
@@ -48,27 +106,24 @@ index 0000000..b10f4c9
 +}
 +
 +bool CodecMessageThread::Start() {
-+    std::unique_lock<std::mutex> lock(mMutex);
++    std::lock_guard<std::mutex> lock(mMutex);
 +    if (mThread.joinable()) {
 +        ALOGE("%s: thread already started", __func__);
 +        return false;
 +    }
++    mRunner = new CodecTaskRunner();
 +    mThread = std::thread([this] { threadLoop(); });
-+    mCv.wait(lock, [this] { return mTaskRunner != nullptr; });
 +    return true;
 +}
 +
 +void CodecMessageThread::Stop() {
-+    ::base::RunLoop* runLoop = nullptr;
-+    scoped_refptr<::base::SequencedTaskRunner> taskRunner;
++    scoped_refptr<CodecTaskRunner> runner;
 +    {
 +        std::lock_guard<std::mutex> lock(mMutex);
-+        runLoop = mRunLoop;
-+        taskRunner = mTaskRunner;
++        runner = mRunner;
 +    }
-+    if (taskRunner && runLoop) {
-+        taskRunner->PostTask(
-+                FROM_HERE, ::base::BindOnce(&::base::RunLoop::Quit, ::base::Unretained(runLoop)));
++    if (runner) {
++        runner->Quit();
 +    }
 +    if (mThread.joinable()) {
 +        if (mThread.get_id() == std::this_thread::get_id()) {
@@ -79,31 +134,38 @@ index 0000000..b10f4c9
 +        }
 +    }
 +    std::lock_guard<std::mutex> lock(mMutex);
-+    mRunLoop = nullptr;
-+    mTaskRunner = nullptr;
++    mRunner = nullptr;
++}
++
++bool CodecMessageThread::IsRunning() const {
++    std::lock_guard<std::mutex> lock(mMutex);
++    return mRunner != nullptr;
++}
++
++scoped_refptr<::base::SequencedTaskRunner> CodecMessageThread::task_runner() const {
++    std::lock_guard<std::mutex> lock(mMutex);
++    return mRunner;
 +}
 +
 +void CodecMessageThread::threadLoop() {
 +    ALOGV("%s: thread started", mName.c_str());
-+    CodecMessageLoop loop;
-+    loop.Bind();
-+    ::base::RunLoop runLoop;
++    scoped_refptr<CodecTaskRunner> runner;
 +    {
 +        std::lock_guard<std::mutex> lock(mMutex);
-+        mRunLoop = &runLoop;
-+        mTaskRunner = ::base::ThreadTaskRunnerHandle::Get();
++        runner = mRunner;
 +    }
-+    mCv.notify_all();
-+    runLoop.Run();
++    if (runner) {
++        runner->Run();
++    }
 +}
 +
 +}  // namespace android
 diff --git a/common/include/v4l2_codec2/common/CodecMessageThread.h b/common/include/v4l2_codec2/common/CodecMessageThread.h
 new file mode 100644
-index 0000000..371af5a
+index 0000000..21b6549
 --- /dev/null
 +++ b/common/include/v4l2_codec2/common/CodecMessageThread.h
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,98 @@
 +// Copyright 2026 The Android Open Source Project
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -121,42 +183,74 @@ index 0000000..371af5a
 +#ifndef ANDROID_V4L2_CODEC2_COMMON_CODEC_MESSAGE_THREAD_H
 +#define ANDROID_V4L2_CODEC2_COMMON_CODEC_MESSAGE_THREAD_H
 +
++#include <chrono>
 +#include <condition_variable>
++#include <map>
 +#include <mutex>
 +#include <string>
 +#include <thread>
 +
++#include <base/location.h>
 +#include <base/memory/scoped_refptr.h>
 +#include <base/sequenced_task_runner.h>
-+
-+namespace base {
-+class RunLoop;
-+}  // namespace base
++#include <base/time/time.h>
 +
 +namespace android {
 +
-+// A thread running a base::MessageLoop, exposing its task runner.
++// A single-thread task runner owned entirely by this binary.
 +//
-+// This replaces base::Thread in this deployment: the device's libchrome.so and
-+// the libchrome headers used to build the codec plugin disagree on the
-+// base::Thread / base::MessageLoop member layout, so the inline
-+// base::Thread::task_runner() accessor returned null on the device even though
-+// the thread was running. Only out-of-line libchrome entry points are used
-+// here: MessageLoop(Type), MessageLoop::BindToCurrentThread() (through a
-+// subclass, it is protected), ThreadTaskRunnerHandle::Get() and
-+// RunLoop::Run()/Quit().
++// The device's libchrome.so and the libchrome headers used to build this plugin
++// disagree on the layout of base::Thread / base::MessageLoop, so any threading
++// object from libchrome that is constructed here crashes on the device
++// (BOOT_LOG P618-118: null task_runner; P618-121: SIGSEGV in
++// MessageLoop::BindToCurrentThread). This class derives from the abstract
++// base::SequencedTaskRunner interface (our vtable, our fields) and implements
++// the loop itself, so no libchrome object state is ever touched.
++class CodecTaskRunner : public ::base::SequencedTaskRunner {
++public:
++    // base::TaskRunner:
++    bool PostDelayedTask(const ::base::Location& from_here, ::base::OnceClosure task,
++                         ::base::TimeDelta delay) override;
++    bool RunsTasksInCurrentSequence() const override;
++
++    // base::SequencedTaskRunner:
++    bool PostNonNestableDelayedTask(const ::base::Location& from_here, ::base::OnceClosure task,
++                                   ::base::TimeDelta delay) override;
++
++    // Runs the task loop on the calling thread until Quit().
++    void Run();
++    void Quit();
++
++protected:
++    ~CodecTaskRunner() override = default;
++
++private:
++    using Clock = std::chrono::steady_clock;
++
++    mutable std::mutex mMutex;
++    std::condition_variable mCv;
++    std::multimap<Clock::time_point, ::base::OnceClosure> mTasks;
++    std::thread::id mThreadId;
++    bool mQuit = false;
++};
++
++// A thread running CodecTaskRunner, exposing its task runner.
++//
++// This replaces base::Thread in this deployment: only out-of-line libchrome
++// entry points that do not touch object layout would be safe there, and the
++// runner interface itself is the only libchrome type needed.
 +class CodecMessageThread {
 +public:
 +    explicit CodecMessageThread(std::string name);
 +    ~CodecMessageThread();
 +
-+    // Starts the thread and blocks until its task runner is available.
++    // Starts the thread. The task runner is usable as soon as this returns.
 +    bool Start();
-+    // Quits the message loop and joins the thread.
++    // Quits the task loop and joins the thread.
 +    void Stop();
 +
-+    bool IsRunning() const { return mTaskRunner != nullptr; }
-+    scoped_refptr<::base::SequencedTaskRunner> task_runner() const { return mTaskRunner; }
++    bool IsRunning() const;
++    scoped_refptr<::base::SequencedTaskRunner> task_runner() const;
 +
 +private:
 +    void threadLoop();
@@ -164,9 +258,7 @@ index 0000000..371af5a
 +    const std::string mName;
 +    std::thread mThread;
 +    mutable std::mutex mMutex;
-+    std::condition_variable mCv;
-+    ::base::RunLoop* mRunLoop = nullptr;
-+    scoped_refptr<::base::SequencedTaskRunner> mTaskRunner;
++    scoped_refptr<CodecTaskRunner> mRunner;
 +};
 +
 +}  // namespace android
