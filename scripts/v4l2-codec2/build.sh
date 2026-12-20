@@ -79,9 +79,9 @@ extern "C" int posix_strerror_r(int errnum, char *buf, size_t buflen) {
 }
 EOF
     srcs+=("$obj/compat.cpp")
-    "$cxx" -std=c++20 -O1 -w -D'__builtin_available(...)=1' -include algorithm -include cstdint -include optional -include cstring -include memory -include string -include vector \
+    "$cxx" -std=c++20 -O1 -w -D'__builtin_available(...)=1' -include algorithm -include atomic -include cstdint -include optional -include cstring -include memory -include string -include vector \
         "${inc[@]}" -I"$obj" -I"$AOSP/libbase/include" \
-        -I"$AOSP/native/libs/utils/include" -I"$AOSP/core/libutils/include" -I"$AOSP/libhwbinder/include" \
+        -I"$AOSP/native/libs/utils/include" -I"$AOSP/core/libutils/include" -I"$AOSP/core/libcutils/include" -I"$AOSP/libhwbinder/include" \
         -I"$AOSP/fmtlib/include" \
         -I"$AOSP/jsoncpp/include" -I"$AOSP/logging/liblog/include" \
         "${srcs[@]}" \
