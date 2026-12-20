@@ -31,48 +31,87 @@ Turn off this advice by setting config variable advice.detachedHead to false
 warning: squelched 1 whitespace error
 warning: 6 lines add whitespace errors.
 API 36 not shipped by this NDK, using 35
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/file.cpp: In function ‘bool android::base::ReadFdToString(borrowed_fd, std::string*)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/file.cpp:225:14: error: ‘std::string’ {aka ‘class std::__cxx11::basic_string<char>’} has no member named ‘resize_and_overwrite’; did you mean ‘__resize_and_overwrite’?
-  225 |     content->resize_and_overwrite(sb.st_size, [&n, &fd](char* buf, size_t size) noexcept {
-      |              ^~~~~~~~~~~~~~~~~~~~
-      |              __resize_and_overwrite
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:59:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging_splitters.h: In function ‘void android::base::SplitByLogdChunks(LogId, LogSeverity, const char*, const char*, unsigned int, const char*, const F&)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging_splitters.h:80:19: error: there are no arguments to ‘StrCat’ that depend on a template parameter, so a declaration of ‘StrCat’ must be available [-Wtemplate-body]
-   80 |     file_header = StrCat(file, ":", std::to_string(line), "] ");
-      |                   ^~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging_splitters.h:80:19: note: (if you use ‘-fpermissive’, G++ will accept your code, but allowing the use of an undeclared name is deprecated)
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging_splitters.h: In instantiation of ‘void android::base::SplitByLogdChunks(LogId, LogSeverity, const char*, const char*, unsigned int, const char*, const F&) [with F = void(LogId, LogSeverity, const char*, const char*)]’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging.cpp:317:20:   required from here
-  317 |   SplitByLogdChunks(id, severity, tag, file, line, message, LogdLogChunk);
-      |   ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging_splitters.h:80:25: error: ‘StrCat’ was not declared in this scope; did you mean ‘strcat’?
-   80 |     file_header = StrCat(file, ":", std::to_string(line), "] ");
-      |                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      |                   strcat
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsenetaddress.cpp: In function ‘bool android::base::ParseNetAddress(const std::string&, std::string*, int*, std::string*, std::string*)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsenetaddress.cpp:38:16: error: ‘StrCat’ was not declared in this scope; did you mean ‘strcat’?
-   38 |       *error = StrCat("bad IPv6 address '", address, "'");
-      |                ^~~~~~
-      |                strcat
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsenetaddress.cpp:59:14: error: ‘StrCat’ was not declared in this scope; did you mean ‘strcat’?
-   59 |     *error = StrCat("no host in '", address, "'");
-      |              ^~~~~~
-      |              strcat
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsenetaddress.cpp:66:16: error: ‘StrCat’ was not declared in this scope; did you mean ‘strcat’?
-   66 |       *error = StrCat("bad port number '", port_str, "' in '", address, "'");
-      |                ^~~~~~
-      |                strcat
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsenetaddress.cpp:72:33: error: ‘StrCat’ was not declared in this scope; did you mean ‘strcat’?
-   72 |     *canonical_address = ipv6 ? StrCat("[", *host, "]:", std::to_string(*port))
-      |                                 ^~~~~~
-      |                                 strcat
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘std::string android::base::ErrnoNumberAsString(int)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:146:14: error: ‘StrCat’ was not declared in this scope; did you mean ‘strcat’?
-  146 |       return StrCat("Failed to convert errno ", std::to_string(errnum),
-      |              ^~~~~~
-      |              strcat
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:149:12: error: ‘StrCat’ was not declared in this scope; did you mean ‘strcat’?
-  149 |     return StrCat("Failed to convert errno ", std::to_string(errnum),
-      |            ^~~~~~
-      |            strcat
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   32 |     uint8_t type() const;
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:47:21: note: overridden virtual function is here
+   47 |     virtual uint8_t type() const = 0;
+      |                     ^
+1 warning generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/H264NalParser.cpp:8:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   32 |     uint8_t type() const;
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:47:21: note: overridden virtual function is here
+   47 |     virtual uint8_t type() const = 0;
+      |                     ^
+1 warning generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:24:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   32 |     uint8_t type() const;
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:47:21: note: overridden virtual function is here
+   47 |     virtual uint8_t type() const = 0;
+      |                     ^
+1 warning generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/DecodeComponent.cpp:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:32:13: warning: 'type' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   32 |     uint8_t type() const;
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:47:21: note: overridden virtual function is here
+   47 |     virtual uint8_t type() const = 0;
+      |                     ^
+1 warning generated.
+built /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/libc2plugin_store.so
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/plugin/FilterWrapper.cpp:733:14: warning: 'onError_nb' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  733 |         void onError_nb(std::weak_ptr<C2Component>, uint32_t errorCode) {
+      |              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Component.h:343:22: note: overridden virtual function is here
+  343 |         virtual void onError_nb(std::weak_ptr<C2Component> component,
+      |                      ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/plugin/FilterWrapper.cpp:775:14: warning: 'onError_nb' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  775 |         void onError_nb(std::weak_ptr<C2Component>, uint32_t errorCode) {
+      |              ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Component.h:343:22: note: overridden virtual function is here
+  343 |         virtual void onError_nb(std::weak_ptr<C2Component> component,
+      |                      ^
+2 warnings generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/Component.cpp:34:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2BqPoolInvalidator.h:19:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/no_destructor.h:77:3: error: destructor cannot be declared constexpr
+   77 |   constexpr ~NoDestructor() noexcept = default;
+      |   ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/no_destructor.h:109:5: error: destructor cannot be declared constexpr
+  109 |     constexpr ~Storage() noexcept {}
+      |     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/no_destructor.h:102:21: error: use of undeclared identifier 'requires'
+  102 |       if constexpr (requires { std::construct_at(&t, std::forward<Args>(args)...); }) {
+      |                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/no_destructor.h:103:9: error: no member named 'construct_at' in namespace 'std'; did you mean 'construct_type'?
+  103 |         std::construct_at(&t, std::forward<Args>(args)...);
+      |         ^~~~~~~~~~~~~~~~~
+      |         construct_type
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/core/libutils/include/utils/TypeHelpers.h:139:6: note: 'construct_type' declared here
+  139 | void construct_type(TYPE* p, size_t n) {
+      |      ^
+4 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/Component.cpp:34:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2BqPoolInvalidator.h:19:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/no_destructor.h:77:3: error: destructor cannot be declared constexpr
+   77 |   constexpr ~NoDestructor() noexcept = default;
+      |   ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/no_destructor.h:109:5: error: destructor cannot be declared constexpr
+  109 |     constexpr ~Storage() noexcept {}
+      |     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/no_destructor.h:102:21: error: use of undeclared identifier 'requires'
+  102 |       if constexpr (requires { std::construct_at(&t, std::forward<Args>(args)...); }) {
+      |                     ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/no_destructor.h:103:9: error: no member named 'construct_at' in namespace 'std'; did you mean 'construct_type'?
+  103 |         std::construct_at(&t, std::forward<Args>(args)...);
+      |         ^~~~~~~~~~~~~~~~~
+      |         construct_type
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/core/libutils/include/utils/TypeHelpers.h:139:6: note: 'construct_type' declared here
+  139 | void construct_type(TYPE* p, size_t n) {
+      |      ^
+4 errors generated.
