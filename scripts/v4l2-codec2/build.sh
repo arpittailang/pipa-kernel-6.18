@@ -116,7 +116,7 @@ generate_hidl_headers() {
     done
     base_root=$(dirname "$(dirname "$(find "$AOSP/libhidl" \
         -path '*base/1.0/types.hal' | head -1)")")
-    ln -sfn "$base_root/base" "$stage/base"
+    ln -sfn "$base_root" "$stage/base"
     for pkg in android.hidl.base@1.0 android.hardware.graphics.common@1.0 \
                android.hardware.graphics.bufferqueue@2.0 \
                android.hardware.media.c2@1.0 android.hardware.media.c2@1.2; do
