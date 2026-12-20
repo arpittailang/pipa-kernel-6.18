@@ -1,55 +1,5 @@
-== run 50660569404 for 68d77aafb654e3430c21017a4e2bd4f57fef1317 ==
-:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1002 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(SupplementalData, data)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/Component.cpp:22:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/Component.h:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentInterface.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.0/utils/include/codec2/hidl/1.0/ComponentInterface.h:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/MultiAccessUnitHelper.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1049:63: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1049 | typedef C2PortParam<C2Tuning, C2Uint32Value, kParamIndexDelay | C2Param::CoreIndex::IS_REQUEST_FLAG>
-      |                                              ~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1055:34: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1055 |                 kParamIndexDelay | C2Param::CoreIndex::IS_REQUEST_FLAG>
-      |                 ~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1594:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1594 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(EncryptionInfo, subsamples)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+== run 50661388307 for d56d487d252efbe0ab41ac1e6d29df7a32858d83 ==
+                          ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/Component.cpp:22:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/Component.h:26:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/hidl/1.2/utils/include/codec2/hidl/1.2/ComponentInterface.h:20:
@@ -831,53 +781,101 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/a
       |                               ~~~~~~~~ ^ ~~~~~~~~~
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl/service.cpp:16:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ComponentStore.h:21:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ComponentInterface.h:20:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/Configurable.h:20:10: fatal error: 'aidl/android/hardware/media/c2/BnConfigurable.h' file not found
-   20 | #include <aidl/android/hardware/media/c2/BnConfigurable.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ComponentInterface.h:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ParamTypes.h:22:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentStore.h:17:10: fatal error: 'aidl/android/hardware/media/bufferpool2/IClientManager.h' file not found
+   17 | #include <aidl/android/hardware/media/bufferpool2/IClientManager.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 warning and 1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/BufferTypes.cpp:21:10: fatal error: 'aidlcommonsupport/NativeHandle.h' file not found
-   21 | #include <aidlcommonsupport/NativeHandle.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/BufferTypes.cpp:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/interfaces/common/support/include/aidlcommonsupport/NativeHandle.h:19:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   19 | #include <aidl/android/hardware/common/NativeHandle.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/Component.cpp:21:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/Component.h:20:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ComponentInterface.h:20:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/Configurable.h:20:10: fatal error: 'aidl/android/hardware/media/c2/BnConfigurable.h' file not found
-   20 | #include <aidl/android/hardware/media/c2/BnConfigurable.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/Configurable.h:22:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Component.h:31:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Work.h:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Buffer.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2BufferBase.h:78:40: warning: bitwise operation between different enumeration types ('C2MemoryUsage::read_t' and 'C2MemoryUsage::write_t') is deprecated [-Wdeprecated-enum-enum-conversion]
+   78 |         PLATFORM_MASK     = ~(CPU_READ | CPU_WRITE | READ_PROTECTED | WRITE_PROTECTED),
+      |                               ~~~~~~~~ ^ ~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/Component.cpp:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ComponentInterface.h:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ParamTypes.h:22:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentStore.h:17:10: fatal error: 'aidl/android/hardware/media/bufferpool2/IClientManager.h' file not found
+   17 | #include <aidl/android/hardware/media/bufferpool2/IClientManager.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning and 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/ComponentInterface.cpp:22:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ComponentInterface.h:20:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/Configurable.h:20:10: fatal error: 'aidl/android/hardware/media/c2/BnConfigurable.h' file not found
-   20 | #include <aidl/android/hardware/media/c2/BnConfigurable.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/ComponentStore.cpp:21:10: fatal error: 'bufferpool2/ClientManager.h' file not found
-   21 | #include <bufferpool2/ClientManager.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/Configurable.h:22:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Component.h:31:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Work.h:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Buffer.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2BufferBase.h:78:40: warning: bitwise operation between different enumeration types ('C2MemoryUsage::read_t' and 'C2MemoryUsage::write_t') is deprecated [-Wdeprecated-enum-enum-conversion]
+   78 |         PLATFORM_MASK     = ~(CPU_READ | CPU_WRITE | READ_PROTECTED | WRITE_PROTECTED),
+      |                               ~~~~~~~~ ^ ~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/ComponentInterface.cpp:22:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ComponentInterface.h:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ParamTypes.h:22:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentStore.h:17:10: fatal error: 'aidl/android/hardware/media/bufferpool2/IClientManager.h' file not found
+   17 | #include <aidl/android/hardware/media/bufferpool2/IClientManager.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning and 1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/ComponentStore.cpp:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/interfaces/media/bufferpool/aidl/default/include/bufferpool2/ClientManager.h:19:10: fatal error: 'aidl/android/hardware/media/bufferpool2/IAccessor.h' file not found
+   19 | #include <aidl/android/hardware/media/bufferpool2/IAccessor.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/Configurable.cpp:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/Configurable.h:20:10: fatal error: 'aidl/android/hardware/media/c2/BnConfigurable.h' file not found
-   20 | #include <aidl/android/hardware/media/c2/BnConfigurable.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/Configurable.h:22:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Component.h:31:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Work.h:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Buffer.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2BufferBase.h:78:40: warning: bitwise operation between different enumeration types ('C2MemoryUsage::read_t' and 'C2MemoryUsage::write_t') is deprecated [-Wdeprecated-enum-enum-conversion]
+   78 |         PLATFORM_MASK     = ~(CPU_READ | CPU_WRITE | READ_PROTECTED | WRITE_PROTECTED),
+      |                               ~~~~~~~~ ^ ~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/Configurable.cpp:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ParamTypes.h:22:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentStore.h:17:10: fatal error: 'aidl/android/hardware/media/bufferpool2/IClientManager.h' file not found
+   17 | #include <aidl/android/hardware/media/bufferpool2/IClientManager.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning and 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/InputBufferManager.cpp:21:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/InputBufferManager.h:20:10: fatal error: 'aidl/android/hardware/media/c2/IComponentListener.h' file not found
-   20 | #include <aidl/android/hardware/media/c2/IComponentListener.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/InputBufferManager.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentListener.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/WorkBundle.h:15:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BaseBlock.h:22:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   22 | #include <aidl/android/hardware/common/NativeHandle.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/InputSink.cpp:23:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/Component.h:20:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ComponentInterface.h:20:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/Configurable.h:20:10: fatal error: 'aidl/android/hardware/media/c2/BnConfigurable.h' file not found
-   20 | #include <aidl/android/hardware/media/c2/BnConfigurable.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/Configurable.h:22:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Component.h:31:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Work.h:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Buffer.h:21:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2BufferBase.h:78:40: warning: bitwise operation between different enumeration types ('C2MemoryUsage::read_t' and 'C2MemoryUsage::write_t') is deprecated [-Wdeprecated-enum-enum-conversion]
+   78 |         PLATFORM_MASK     = ~(CPU_READ | CPU_WRITE | READ_PROTECTED | WRITE_PROTECTED),
+      |                               ~~~~~~~~ ^ ~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/InputSink.cpp:23:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/Component.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ComponentInterface.h:21:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ParamTypes.h:22:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentStore.h:17:10: fatal error: 'aidl/android/hardware/media/bufferpool2/IClientManager.h' file not found
+   17 | #include <aidl/android/hardware/media/bufferpool2/IClientManager.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning and 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/ParamTypes.cpp:25:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ParamTypes.h:20:10: fatal error: 'aidl/android/hardware/media/c2/FieldSupportedValuesQuery.h' file not found
-   20 | #include <aidl/android/hardware/media/c2/FieldSupportedValuesQuery.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/ParamTypes.h:22:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentStore.h:17:10: fatal error: 'aidl/android/hardware/media/bufferpool2/IClientManager.h' file not found
+   17 | #include <aidl/android/hardware/media/bufferpool2/IClientManager.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
@@ -1319,14 +1317,23 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/a
  1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
       |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:27:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/inputsurface/InputSurface.h:19:10: fatal error: 'aidl/android/hardware/media/c2/BnInputSurface.h' file not found
-   19 | #include <aidl/android/hardware/media/c2/BnInputSurface.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/inputsurface/InputSurface.h:19:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BnInputSurface.h:7:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSurface.h:15:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSink.h:13:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/WorkBundle.h:15:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BaseBlock.h:22:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   22 | #include <aidl/android/hardware/common/NativeHandle.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 11 warnings and 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceConnection.cpp:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/inputsurface/FrameQueueThread.h:24:10: fatal error: 'aidl/android/hardware/media/c2/BnInputSink.h' file not found
-   24 | #include <aidl/android/hardware/media/c2/BnInputSink.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/inputsurface/FrameQueueThread.h:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BnInputSink.h:7:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSink.h:13:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/WorkBundle.h:15:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BaseBlock.h:22:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   22 | #include <aidl/android/hardware/common/NativeHandle.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceSource.cpp:26:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/inputsurface/InputSurfaceSource.h:25:10: fatal error: 'media-vndk/VndkImageReader.h' file not found
@@ -2276,131 +2283,87 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/a
   650 |     virtual bool simpleMap(int32_t from, C2Config::profile_t *to) = 0;
       |                  ^
 43 warnings generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/ParamDescriptor.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/ParamDescriptor.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/ParamDescriptor.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldSupportedValues.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/FieldSupportedValues.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/FieldSupportedValues.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/ValueRange.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/ValueRange.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/ValueRange.h"
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/WorkBundle.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/WorkBundle.h:15:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BaseBlock.h:22:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   22 | #include <aidl/android/hardware/common/NativeHandle.h>
       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/WorkBundle.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/WorkBundle.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/WorkBundle.h"
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponentListener.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentListener.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/WorkBundle.h:15:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BaseBlock.h:22:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   22 | #include <aidl/android/hardware/common/NativeHandle.h>
       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponentListener.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/IComponentListener.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/IComponentListener.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/StructDescriptor.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/StructDescriptor.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/StructDescriptor.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Block.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/Block.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/Block.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldSupportedValuesQueryResult.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/FieldSupportedValuesQueryResult.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/FieldSupportedValuesQueryResult.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FrameData.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/FrameData.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/FrameData.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponent.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/IComponent.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/IComponent.h"
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Block.cpp:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Block.h:15:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   15 | #include <aidl/android/hardware/common/NativeHandle.h>
       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IInputSurfaceConnection.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/IInputSurfaceConnection.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/IInputSurfaceConnection.h"
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FrameData.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FrameData.h:15:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Buffer.h:15:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Block.h:15:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   15 | #include <aidl/android/hardware/common/NativeHandle.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponent.cpp:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponent.h:15:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   15 | #include <aidl/android/hardware/common/NativeHandle.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Work.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Work.h:15:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FrameData.h:15:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Buffer.h:15:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Block.h:15:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   15 | #include <aidl/android/hardware/common/NativeHandle.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IInputSink.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSink.h:13:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/WorkBundle.h:15:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BaseBlock.h:22:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   22 | #include <aidl/android/hardware/common/NativeHandle.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/BaseBlock.cpp:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BaseBlock.h:22:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   22 | #include <aidl/android/hardware/common/NativeHandle.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Buffer.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Buffer.h:15:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Block.h:15:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   15 | #include <aidl/android/hardware/common/NativeHandle.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IInputSurface.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSurface.h:15:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSink.h:13:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/WorkBundle.h:15:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BaseBlock.h:22:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   22 | #include <aidl/android/hardware/common/NativeHandle.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponentStore.cpp:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentStore.h:17:10: fatal error: 'aidl/android/hardware/media/bufferpool2/IClientManager.h' file not found
+   17 | #include <aidl/android/hardware/media/bufferpool2/IClientManager.h>
       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Work.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/Work.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/Work.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Status.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/Status.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/Status.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Params.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/Params.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/Params.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IInputSink.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/IInputSink.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/IInputSink.h"
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/InfoBuffer.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/InfoBuffer.h:15:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Buffer.h:15:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Block.h:15:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   15 | #include <aidl/android/hardware/common/NativeHandle.h>
       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldDescriptor.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/FieldDescriptor.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/FieldDescriptor.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IConfigurable.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/IConfigurable.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/IConfigurable.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/BaseBlock.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/BaseBlock.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/BaseBlock.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldId.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/FieldId.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/FieldId.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IPooledGraphicBufferAllocator.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/IPooledGraphicBufferAllocator.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/IPooledGraphicBufferAllocator.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/WorkOrdinal.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/WorkOrdinal.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/WorkOrdinal.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/ParamFieldValues.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/ParamFieldValues.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/ParamFieldValues.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/ParamField.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/ParamField.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/ParamField.h"
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Worklet.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Worklet.h:15:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FrameData.h:15:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Buffer.h:15:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Block.h:15:10: fatal error: 'aidl/android/hardware/common/NativeHandle.h' file not found
+   15 | #include <aidl/android/hardware/common/NativeHandle.h>
       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldSupportedValuesQuery.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/FieldSupportedValuesQuery.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/FieldSupportedValuesQuery.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Buffer.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/Buffer.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/Buffer.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IInputSurface.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/IInputSurface.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/IInputSurface.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponentInterface.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/IComponentInterface.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/IComponentInterface.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/SettingResult.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/SettingResult.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/SettingResult.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponentStore.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/IComponentStore.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/IComponentStore.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IGraphicBufferAllocator.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/IGraphicBufferAllocator.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/IGraphicBufferAllocator.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/InfoBuffer.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/InfoBuffer.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/InfoBuffer.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Worklet.cpp:5:10: fatal error: 'aidl/android/hardware/media/c2/Worklet.h' file not found
-    5 | #include "aidl/android/hardware/media/c2/Worklet.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
