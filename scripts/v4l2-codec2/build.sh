@@ -487,7 +487,7 @@ AIDL_SVC_OUT="$OUT/android.hardware.media.c2-service-v4l2"
     -L"$OUT" -l:libc2plugin_store.so \
     -L"$STUB" -l:libbinder_ndk.so -l:libbase.so -l:liblog.so \
     -l:libavservices_minijail.so -l:libcodec2_vndk.so -l:libdmabufheap.so \
-    -l:libutils.so -l:libcutils.so -l:libchrome.so -l:libui.so -l:libion.so -l:libandroid.so
+    -l:libutils.so -l:libcutils.so -l:libchrome.so -l:libui.so -l:libion.so -l:libandroid.so -l:libstagefright_foundation.so
 
 echo "built $AIDL_SVC_OUT"
 
