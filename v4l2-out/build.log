@@ -28,21 +28,3 @@ compilation terminated.
    32 | #include <sstream>
   +++ |+#include <cstring>
    33 | #include <string>
-cc1plus: fatal error: /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/errors.cpp: No such file or directory
-compilation terminated.
-cc1plus: fatal error: /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/format.cpp: No such file or directory
-compilation terminated.
-cc1plus: fatal error: /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/map_utils.cpp: No such file or directory
-compilation terminated.
-cc1plus: fatal error: /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/memory.cpp: No such file or directory
-compilation terminated.
-cc1plus: fatal error: /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/misc.cpp: No such file or directory
-compilation terminated.
-cc1plus: fatal error: /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/no_destructor.cpp: No such file or directory
-compilation terminated.
-cc1plus: fatal error: /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/pipe.cpp: No such file or directory
-compilation terminated.
-cc1plus: fatal error: /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/quick_exit.cpp: No such file or directory
-compilation terminated.
-cc1plus: fatal error: /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/sorted_vector.cpp: No such file or directory
-compilation terminated.
