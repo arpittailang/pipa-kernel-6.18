@@ -70,6 +70,7 @@ struct q6copp {
 	int acdb_id;
 
 	struct aprv2_ibasic_rsp_result_t result;
+	bool result_ready;
 	struct kref refcount;
 	wait_queue_head_t wait;
 	struct list_head node;
@@ -275,6 +276,7 @@ static int q6adm_apr_send_copp_pkt(struct q6adm *adm, struct q6copp *copp,
 	}
 	copp->result.opcode = 0;
 	copp->result.status = 0;
+	copp->result_ready = false;
 	ret = apr_send_pkt(adm->apr, pkt);
 	if (ret < 0) {
 		dev_err(dev, "Failed to send APR packet\n");
@@ -283,25 +285,24 @@ static int q6adm_apr_send_copp_pkt(struct q6adm *adm, struct q6copp *copp,
 		goto err;
 	}
 
-	/* Wait for the callback with copp id */
-	if (rsp_opcode)
-		ret = wait_event_timeout(copp->wait,
-					 (copp->result.opcode == opcode) ||
-					 (copp->result.opcode == rsp_opcode),
-					 msecs_to_jiffies(TIMEOUT_MS));
-	else
-		ret = wait_event_timeout(copp->wait,
-					 (copp->result.opcode == opcode),
-					 msecs_to_jiffies(TIMEOUT_MS));
+	/*
+	 * The response opcode is chosen by the DSP (basic responses echo the
+	 * command, open responses use the CMDRSP opcode), so complete on any
+	 * response the callback correlated to this copp by token instead of
+	 * matching opcodes here.
+	 */
+	ret = wait_event_timeout(copp->wait, copp->result_ready,
+				 msecs_to_jiffies(TIMEOUT_MS));
 
 	if (!ret) {
-		dev_err(dev, "ADM copp cmd timedout\n");
+		dev_err(dev, "ADM copp cmd timedout (opcode 0x%x rsp 0x%x)\n",
+			opcode, rsp_opcode);
 		adm_log_event(adm, opcode, pkt->hdr.token, -ETIMEDOUT);
 		adm_latch_dead(adm, "copp cmd", -ETIMEDOUT);
 		ret = -ETIMEDOUT;
 	} else if (copp->result.status > 0) {
-		dev_err(dev, "DSP returned error[%d]\n",
-			copp->result.status);
+		dev_err(dev, "DSP returned error[%d] for opcode 0x%x\n",
+			copp->result.status, copp->result.opcode);
 		adm_log_event(adm, opcode, pkt->hdr.token, copp->result.status);
 		ret = -EINVAL;
 	} else {
@@ -411,15 +412,6 @@ static int q6adm_send_pp_params_mem(struct q6adm *adm, int port_id,
 	copp = q6adm_find_copp(adm, port_id, copp_idx);
 	if (!copp)
 		return -EINVAL;
-
-	/*
-	 * A null-topology COPP does not answer SET_PP_PARAMS: the ADM hangs
-	 * (P618-093), so never send parameters to one.
-	 */
-	if (copp->topology == ADM_NULL_COPP_TOPOLOGY) {
-		ret = -EOPNOTSUPP;
-		goto put_copp;
-	}
 
 	pkt_size = sizeof(*params);
 	params = kzalloc(pkt_size, GFP_KERNEL);
@@ -889,28 +881,23 @@ static int q6adm_callback(struct apr_device *adev, struct apr_resp_pkt *data)
 			dev_err(&adev->dev, "cmd = 0x%x return error = 0x%x\n",
 				result->opcode, result->status);
 		}
-		switch (result->opcode) {
-		case ADM_CMD_DEVICE_OPEN_V5:
-		case ADM_CMD_DEVICE_OPEN_V8:
-		case ADM_CMD_DEVICE_CLOSE_V5:
-		case ADM_CMD_SET_PP_PARAMS_V5:
-			list_for_each_entry(copp, &adm->copps_list, node) {
-				if ((port_idx == copp->afe_port) && (copp_idx == copp->copp_idx)) {
-					copp->result = *result;
-					wake_up(&copp->wait);
-					break;
-				}
-			}
-			break;
-		case ADM_CMD_MATRIX_MAP_ROUTINGS_V5:
+
+		/*
+		 * The token already identifies the copp; do not gate the wakeup
+		 * on the opcode the DSP echoes back, or an unexpected echo turns
+		 * a delivered response into a timeout.
+		 */
+		copp = q6adm_find_copp(adm, port_idx, copp_idx);
+		if (copp) {
+			copp->result = *result;
+			copp->result_ready = true;
+			wake_up(&copp->wait);
+			kref_put(&copp->refcount, q6adm_free_copp);
+		}
+
+		if (result->opcode == ADM_CMD_MATRIX_MAP_ROUTINGS_V5) {
 			adm->result = *result;
 			wake_up(&adm->matrix_map_wait);
-			break;
-
-		default:
-			dev_err(&adev->dev, "Unknown Cmd: 0x%x\n",
-				result->opcode);
-			break;
 		}
 		return 0;
 	}
@@ -930,11 +917,13 @@ static int q6adm_callback(struct apr_device *adev, struct apr_resp_pkt *data)
 			dev_err(&adev->dev, "Invalid coppid rxed %d\n",
 				open->copp_id);
 			copp->result.status = ADSP_EBADPARAM;
+			copp->result_ready = true;
 			wake_up(&copp->wait);
 			kref_put(&copp->refcount, q6adm_free_copp);
 			break;
 		}
 		copp->result.opcode = hdr->opcode;
+		copp->result_ready = true;
 		copp->id = open->copp_id;
 		wake_up(&copp->wait);
 		kref_put(&copp->refcount, q6adm_free_copp);

@@ -2258,3 +2258,28 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
 - Conclusion: the UI/DB/DMS half works. Audibility depends entirely on the
   ADM SET_PP_PARAMS delivery, which wedges the ADSP today (P618-093). The
   remaining Dolby work is the PP send, not the toggle plumbing.
+
+
+## P618-099 (PATH 1: correlate ADM responses by token, then resend the PP cal)
+
+- Finding: q6adm_callback only woke a waiting copp for a whitelist of
+  echoed opcodes, and the waiter compared copp->result.opcode with the
+  command opcode. Any other echoed opcode or a CMDRSP opcode was dropped,
+  turning a delivered response into a 1 s timeout - and since P618-091 into
+  a false "ADM latched dead". P618-087's log shows unmatched responses
+  (rsp 0x10329 = ADM_CMDRSP_DEVICE_OPEN_V5, rsp 0x110e8) that never woke a
+  waiter.
+- Change: for basic responses wake the copp selected by the response
+  token (the token already identifies port/copp) and track completion with
+  a result_ready flag instead of opcode equality; log the response opcode
+  on errors. Re-enable the PP send to the null-topology COPP (guard
+  removed) because stock sends to the same COPP (P618-090/094/098).
+- Hypothesis: the ADM does answer SET_PP_PARAMS; the earlier "wedge" was a
+  missed response, not a DSP hang.
+- Prediction: "cal type 11 send: 0" or a plain DSP error, no latch, the
+  tablet stays up and Dolby toggles become audible.
+- Falsification: "ADM copp cmd timedout" + latch again.
+- Risk note: if the ADM really hangs, it boot-loops the tablet. Per the
+  owner directive there is no rollback: read pstore through adb, fix
+  forward in the next build.
+- Result: PENDING (build via CI).
