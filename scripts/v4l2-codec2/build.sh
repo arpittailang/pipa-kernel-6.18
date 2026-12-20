@@ -200,6 +200,9 @@ INCLUDES=(
     -I"$AOSP/av/media/codec2/components/base/include"
     -I"$AOSP/av/media/codec2/hal/hidl/1.0/utils/include"
     -I"$AOSP/av/media/codec2/hal/hidl/1.2/utils/include"
+    -I"$AOSP/av/media/codec2/hal/common/include"
+    -I"$AOSP/libhwbinder/include"
+    -I"$AOSP/av/media/module/minijail"
     -I"$AOSP/av/media/codec2/vndk/internal"
     -I"$AOSP/av/media/codec2/sfplugin/utils"
     -I"$AOSP/av/media/libstagefright"
@@ -252,6 +255,51 @@ SRCS=(
     -llog -o "$OUT/libc2plugin_store.so"
 
 echo "built $OUT/libc2plugin_store.so"
+
+# ---------------------------------------------------------------------------
+# Service executable: android.hardware.media.c2@1.2-service-v4l2
+# ---------------------------------------------------------------------------
+SERVICE_SRCS=(
+    "$SRC/service/service.cpp"
+    "$AOSP/av/media/codec2/hal/plugin/DefaultFilterPlugin.cpp"
+    "$AOSP/av/media/codec2/hal/plugin/FilterWrapper.cpp"
+)
+for d in "$AOSP/av/media/codec2/hal/hidl/1.0/utils" \
+         "$AOSP/av/media/codec2/hal/hidl/1.2/utils" \
+         "$AOSP/av/media/codec2/hal/common"; do
+    for f in "$d"/*.cpp; do
+        [ -e "$f" ] && SERVICE_SRCS+=("$f")
+    done
+done
+
+# The device provides the real libraries. Empty stubs only add DT_NEEDED
+# entries so the dynamic linker loads them and resolves our undefined
+# symbols at runtime; --unresolved-symbols=ignore-all keeps the link from
+# requiring the device .so files in CI.
+STUB="$OUT/stubs"
+mkdir -p "$STUB"
+STUB_FLAGS=()
+for lib in log utils cutils base hidlbase hidltransport hwbinder \
+           codec2 codec2_vndk avservices_minijail_vendor c++_shared; do
+    printf 'int __pipa_stub_%s;\n' "$(echo "$lib" | tr -c 'a-zA-Z0-9' '_')" | \
+        "$CXX" --target="aarch64-linux-android$API" -shared -fPIC -x c++ - \
+        -nostdlib++ -o "$STUB/lib$lib.so"
+    STUB_FLAGS+=("-l:lib$lib.so")
+done
+
+SERVICE_OUT="$OUT/android.hardware.media.c2@1.2-service-v4l2"
+"$CXX" --target="aarch64-linux-android$API" \
+    -std=c++17 -O2 -fPIE -pie -nostdlib++ \
+    -DV4L2_CODEC2_SERVICE_V4L2_STORE \
+    -Wno-unused-parameter -Wno-deprecated-declarations \
+    "${INCLUDES[@]}" \
+    -Wl,--unresolved-symbols=ignore-all -Wl,--allow-shlib-undefined \
+    -Wl,--no-as-needed \
+    -o "$SERVICE_OUT" "${SERVICE_SRCS[@]}" \
+    -L"$OUT" -l:libc2plugin_store.so \
+    -L"$STUB" "${STUB_FLAGS[@]}"
+
+echo "built $SERVICE_OUT"
 
 
 
