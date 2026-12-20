@@ -2235,3 +2235,26 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   remains nondeterministic and unexplained.
 - Debugfs is not mounted by default on this ROM; mount -t debugfs none
   /sys/kernel/debug is needed after each boot to read the dump.
+
+
+## P618-098 (where the Xiaomi Sound / Dolby toggle actually goes - uprobe evidence)
+
+- No boot change. Ran the toggle myself on Settings > Sound > Sound
+  effects (com.miui.misound page: "Dolby Atmos" / "Xiaomi Sound" spinner,
+  "Dolby effects", "Equalizer") and on the EQ presets, with music playing.
+- Method: ftrace uprobes (tracefs) on every exported function of
+  /vendor/lib/soundfx/libhwdap.so and libmisoundfx.so. Note audioserver is
+  32-bit and maps the 32-bit libs, so probing /vendor/lib64 first gave no
+  hits for the wrong reason; the 32-bit probes were registered (184 events)
+  and verified before the final run.
+- Result: zero hits in all functions, including EffectQdspDap::setParam,
+  commitChangedParams and QdspDriver::setParam, for both the Dolby/Xiaomi
+  Sound switch and EQ preset changes, with an active music track.
+- The toggle does write /data/vendor/dolby/dax_sqlite3.db (mtime changes
+  around the tap), i.e. it is stored in the Dolby parameter database and
+  applied later through the HAL calibration path (P618-096: libqtigef ->
+  /dev/msm_audio_cal -> q6cal type 11 -> q6adm SET_PP_PARAMS), not by
+  calling the effect library directly.
+- Conclusion: the UI/DB/DMS half works. Audibility depends entirely on the
+  ADM SET_PP_PARAMS delivery, which wedges the ADSP today (P618-093). The
+  remaining Dolby work is the PP send, not the toggle plumbing.
