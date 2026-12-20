@@ -448,6 +448,8 @@ for f in "$AOSP/av/media/codec2/hal/aidl"/*.cpp \
          "$AOSP/av/media/codec2/sfplugin/utils/Codec2Mapper.cpp"; do
     case "$f" in
         */fuzzer.cpp) continue ;;
+        # alternative stub implementation of FilterWrapper.cpp
+        */FilterWrapperStub.cpp) continue ;;
     esac
     [ -e "$f" ] && AIDL_SVC_SRCS+=("$f")
 done
