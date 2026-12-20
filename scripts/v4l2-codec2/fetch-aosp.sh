@@ -33,6 +33,7 @@ clone_repo hardware/libhardware
 clone_repo external/libchrome
 clone_repo external/libyuv
 clone_repo external/jsoncpp
+clone_repo external/fmtlib
 clone_repo external/minijail
 
 echo "AOSP sources in $DEST"

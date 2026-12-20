@@ -49,7 +49,8 @@ build_hidl_gen() {
     done
     "$cxx" -std=c++20 -O1 -w \
         "${inc[@]}" -I"$obj" -I"$AOSP/libbase/include" \
-        -I"$AOSP/native/libs/utils/include" \
+        -I"$AOSP/native/libs/utils/include" -I"$AOSP/core/libutils/include" \
+        -I"$AOSP/fmtlib/include" \
         -I"$AOSP/jsoncpp/include" -I"$AOSP/logging/liblog/include" \
         "$HIDL_SRC"/*.cpp "${srcs[@]}" \
         "$AOSP"/jsoncpp/src/lib_json/*.cpp \
