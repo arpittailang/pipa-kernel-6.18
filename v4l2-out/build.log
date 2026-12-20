@@ -1,11 +1,7 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-while importing @1.1::BufferUsage at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/common/1.2/types.hal:20.8-24.
-ERROR: Unable to import '@1.1::BufferUsage' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/common/1.2/types.hal:20.8-24
-while importing @1.1::ColorMode at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/common/1.2/types.hal:21.8-22.
-ERROR: Unable to import '@1.1::ColorMode' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/common/1.2/types.hal:21.8-22
-while importing @1.1::Dataspace at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/common/1.2/types.hal:22.8-22.
-ERROR: Unable to import '@1.1::Dataspace' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/common/1.2/types.hal:22.8-22
-while importing @1.1::PixelFormat at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/common/1.2/types.hal:23.8-24.
-ERROR: Unable to import '@1.1::PixelFormat' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/common/1.2/types.hal:23.8-24
-ERROR: Could not parse android.hardware.graphics.common@1.2::types. Aborting.
+while importing android.hardware.media.bufferpool@2.0::BufferStatusMessage at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/types.hal:19.8-65.
+ERROR: Unable to import 'android.hardware.media.bufferpool@2.0::BufferStatusMessage' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/types.hal:19.8-65
+while importing android.hidl.safe_union@1.0::Monostate at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/types.hal:20.8-45.
+ERROR: Unable to import 'android.hidl.safe_union@1.0::Monostate' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/types.hal:20.8-45
+ERROR: Could not parse android.hardware.media.c2@1.0::types. Aborting.
