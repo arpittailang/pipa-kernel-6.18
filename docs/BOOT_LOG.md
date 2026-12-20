@@ -2304,3 +2304,32 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
 - Falsification: a boot without any send still wedges, or the parameter is
   not writable.
 - Result: PENDING (build via CI).
+
+
+## P618-100 (gated PP cal send - result)
+
+- Boot on the gated kernel is stable (send_pp_cal defaults to 0, so no send).
+- With `echo 1 > /sys/module/q6adm/parameters/send_pp_cal` and music plus
+  MiSound toggles, the tablet hung ("beep frozen") and rebooted once; the
+  next boot is clean because the parameter resets to 0.
+- Pstore (console-ramoops, clean because printk was set to 1 before the
+  trigger) shows the ADM event ring:
+    0x1036a open st 0, 0x10327 close st 0 (x3 more pairs),
+    0x10328 SET_PP_PARAMS_V5 token 0x380000 st -110 (timeout)
+  then "watchdog: Watchdog detected hard LOCKUP on cpu 0" 11 s later.
+  The ADM firmware accepts the opens and then never answers SET_PP_PARAMS.
+- CORRECTION to P618-094: its claim that P618-093 timed out at the shared
+  memory map was wrong. The console text was "ADM copp cmd timedout" and
+  the ring now confirms 0x10328. P618-093 hung on the PP send.
+- Payload breakdown of the stored blocks (V3 16-byte headers):
+  * type 11 buffer 0 (4632 B, 97 records, all instance 0):
+    module 0x1000a100 x13, 0x1000a106 x4, 0x100108db x78, 0x10027053 x2
+    (the DAP/MiSound parameter set).
+  * type 11 buffer 1 (1132 B, 10 records): modules 0x1031f x3 (inst 0x8000),
+    0x10719 (inst 0x8000), 0x1091f x2, 0x10943 x3 (one 580 B), 0x10c35.
+    This block fits in-band (1132 + header < the ~4096 B rpmsg limit that
+    rejected the 4632 B send with -22).
+- Next experiment (needs a small build): a debugfs trigger that sends the
+  buffer 1 block in-band first and then the buffer 0 records one at a time,
+  to isolate which module/param makes the ADM firmware stop responding,
+  without the shared-memory path.
