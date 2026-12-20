@@ -1,0 +1,402 @@
+diff --git a/common/Common.cpp b/common/Common.cpp
+index 24bb975..470404a 100644
+--- a/common/Common.cpp
++++ b/common/Common.cpp
+@@ -19,7 +19,7 @@ std::string toString(const Rect& rect) {
+ }
+ 
+ std::optional<int> getArea(const ui::Size& size) {
+-    base::CheckedNumeric<int> checked_area = size.width;
++    ::base::CheckedNumeric<int> checked_area = size.width;
+     checked_area *= size.height;
+     return checked_area.IsValid() ? std::optional<int>(checked_area.ValueOrDie()) : std::nullopt;
+ }
+@@ -51,3 +51,4 @@ bool isValidProfileForCodec(VideoCodec codec, C2Config::profile_t profile) {
+ }
+ 
+ }  // namespace android
++
+diff --git a/common/VideoPixelFormat.cpp b/common/VideoPixelFormat.cpp
+index 661a5d8..67a67c8 100644
+--- a/common/VideoPixelFormat.cpp
++++ b/common/VideoPixelFormat.cpp
+@@ -237,7 +237,7 @@ size_t allocationSize(VideoPixelFormat format, const android::ui::Size& coded_si
+ 
+ android::ui::Size planeSize(VideoPixelFormat format, size_t plane,
+                             const android::ui::Size& coded_size) {
+-    ALOG_ASSERT(isValidPlane(plane, format));
++    ALOG_ASSERT(isValidPlane(format, plane));
+ 
+     int width = coded_size.width;
+     int height = coded_size.height;
+@@ -245,8 +245,8 @@ android::ui::Size planeSize(VideoPixelFormat format, size_t plane,
+         // Align to multiple-of-two size overall. This ensures that non-subsampled
+         // planes can be addressed by pixel with the same scaling as the subsampled
+         // planes.
+-        width = base::bits::Align(width, 2);
+-        height = base::bits::Align(height, 2);
++        width = ::base::bits::Align(width, 2);
++        height = ::base::bits::Align(height, 2);
+     }
+ 
+     const android::ui::Size subsample = SampleSize(format, plane);
+@@ -257,7 +257,7 @@ android::ui::Size planeSize(VideoPixelFormat format, size_t plane,
+ }
+ 
+ int planeHorizontalBitsPerPixel(VideoPixelFormat format, size_t plane) {
+-    ALOG_ASSERT(isValidPlane(plane, format));
++    ALOG_ASSERT(isValidPlane(format, plane));
+     const int bitsPerElement = 8 * bytesPerElement(format, plane);
+     const int horizPixelsPerElement = SampleSize(format, plane).width;
+     ALOG_ASSERT(bitsPerElement % horizPixelsPerElement == 0);
+@@ -265,7 +265,7 @@ int planeHorizontalBitsPerPixel(VideoPixelFormat format, size_t plane) {
+ }
+ 
+ int planeBitsPerPixel(VideoPixelFormat format, size_t plane) {
+-    ALOG_ASSERT(isValidPlane(plane, format));
++    ALOG_ASSERT(isValidPlane(format, plane));
+     return planeHorizontalBitsPerPixel(format, plane) / SampleSize(format, plane).height;
+ }
+ 
+@@ -299,7 +299,7 @@ int bytesPerElement(VideoPixelFormat format, size_t plane) {
+     case VideoPixelFormat::NV12:
+     case VideoPixelFormat::NV21: {
+         static const int bytes_per_element[] = {1, 2};
+-        ALOG_ASSERT(plane < base::size(bytes_per_element));
++        ALOG_ASSERT(plane < sizeof(bytes_per_element) / sizeof(bytes_per_element[0]));
+         return bytes_per_element[plane];
+     }
+     case VideoPixelFormat::YV12:
+@@ -376,3 +376,5 @@ android::ui::Size SampleSize(VideoPixelFormat format, size_t plane) {
+ }
+ 
+ }  // namespace android
++
++
+diff --git a/components/ComponentStore.cpp b/components/ComponentStore.cpp
+index aa4eba8..0c3db63 100644
+--- a/components/ComponentStore.cpp
++++ b/components/ComponentStore.cpp
+@@ -18,6 +18,7 @@
+ #include <media/stagefright/foundation/MediaDefs.h>
+ 
+ #include <v4l2_codec2/common/VideoTypes.h>
++#include <v4l2_codec2/v4l2/V4L2ComponentCommon.h>
+ 
+ namespace android {
+ namespace {
+@@ -205,3 +206,4 @@ std::shared_ptr<ComponentStore> ComponentStore::Builder::build() && {
+     return std::shared_ptr<ComponentStore>(std::move(mStore));
+ }
+ }  // namespace android
++
+diff --git a/v4l2/V4L2Device.cpp b/v4l2/V4L2Device.cpp
+index 0190deb..56681dd 100644
+--- a/v4l2/V4L2Device.cpp
++++ b/v4l2/V4L2Device.cpp
+@@ -144,14 +144,14 @@ V4L2Buffer::V4L2Buffer(scoped_refptr<V4L2Device> device, enum v4l2_buf_type type
+                        enum v4l2_memory memory, const struct v4l2_format& format, size_t bufferId)
+       : mDevice(device), mFormat(format) {
+     ALOG_ASSERT(V4L2_TYPE_IS_MULTIPLANAR(type));
+-    ALOG_ASSERT(format.fmt.pix_mp.num_planes <= base::size(mV4l2Planes));
++    ALOG_ASSERT(format.fmt.pix_mp.num_planes <= ::base::size(mV4l2Planes));
+ 
+     memset(mV4l2Planes, 0, sizeof(mV4l2Planes));
+     memset(&mV4l2Buffer, 0, sizeof(mV4l2Buffer));
+     mV4l2Buffer.m.planes = mV4l2Planes;
+     // Just in case we got more planes than we want.
+     mV4l2Buffer.length =
+-            std::min(static_cast<size_t>(format.fmt.pix_mp.num_planes), base::size(mV4l2Planes));
++            std::min(static_cast<size_t>(format.fmt.pix_mp.num_planes), ::base::size(mV4l2Planes));
+     mV4l2Buffer.index = bufferId;
+     mV4l2Buffer.type = type;
+     mV4l2Buffer.memory = memory;
+@@ -221,7 +221,7 @@ size_t V4L2Buffer::getMemoryUsage() const {
+ // A thread-safe pool of buffer indexes, allowing buffers to be obtained and returned from different
+ // threads. All the methods of this class are thread-safe. Users should keep a scoped_refptr to
+ // instances of this class in order to ensure the list remains alive as long as they need it.
+-class V4L2BuffersList : public base::RefCountedThreadSafe<V4L2BuffersList> {
++class V4L2BuffersList : public ::base::RefCountedThreadSafe<V4L2BuffersList> {
+ public:
+     V4L2BuffersList() = default;
+ 
+@@ -239,7 +239,7 @@ public:
+     size_t size() const;
+ 
+ private:
+-    friend class base::RefCountedThreadSafe<V4L2BuffersList>;
++    friend class ::base::RefCountedThreadSafe<V4L2BuffersList>;
+     ~V4L2BuffersList() = default;
+ 
+     mutable std::mutex mLock;
+@@ -287,7 +287,7 @@ size_t V4L2BuffersList::size() const {
+ // private V4L2Queue methods available to this module only.
+ class V4L2BufferRefBase {
+ public:
+-    V4L2BufferRefBase(const struct v4l2_buffer& v4l2Buffer, base::WeakPtr<V4L2Queue> queue);
++    V4L2BufferRefBase(const struct v4l2_buffer& v4l2Buffer, ::base::WeakPtr<V4L2Queue> queue);
+     ~V4L2BufferRefBase();
+ 
+     V4L2BufferRefBase(const V4L2BufferRefBase&) = delete;
+@@ -314,7 +314,7 @@ private:
+     // A weak pointer to the queue this buffer belongs to. Will remain valid as long as the
+     // underlying V4L2 buffer is valid too. This can only be accessed from the sequence protected by
+     // sequence_checker_. Thread-safe methods (like ~V4L2BufferRefBase) must *never* access this.
+-    base::WeakPtr<V4L2Queue> mQueue;
++    ::base::WeakPtr<V4L2Queue> mQueue;
+     // Where to return this buffer if it goes out of scope without being queued.
+     scoped_refptr<V4L2BuffersList> mReturnTo;
+     bool queued = false;
+@@ -323,11 +323,11 @@ private:
+ };
+ 
+ V4L2BufferRefBase::V4L2BufferRefBase(const struct v4l2_buffer& v4l2Buffer,
+-                                     base::WeakPtr<V4L2Queue> queue)
++                                     ::base::WeakPtr<V4L2Queue> queue)
+       : mQueue(std::move(queue)), mReturnTo(mQueue->mFreeBuffers) {
+     DCHECK_CALLED_ON_VALID_SEQUENCE(mSequenceChecker);
+     ALOG_ASSERT(V4L2_TYPE_IS_MULTIPLANAR(v4l2Buffer.type));
+-    ALOG_ASSERT(v4l2Buffer.length <= base::size(mV4l2Planes));
++    ALOG_ASSERT(v4l2Buffer.length <= ::base::size(mV4l2Planes));
+     ALOG_ASSERT(mReturnTo);
+ 
+     memcpy(&mV4l2Buffer, &v4l2Buffer, sizeof(mV4l2Buffer));
+@@ -393,7 +393,7 @@ bool V4L2BufferRefBase::checkNumFDsForFormat(const size_t numFds) const {
+ }
+ 
+ V4L2WritableBufferRef::V4L2WritableBufferRef(const struct v4l2_buffer& v4l2Buffer,
+-                                             base::WeakPtr<V4L2Queue> queue)
++                                             ::base::WeakPtr<V4L2Queue> queue)
+       : mBufferData(std::make_unique<V4L2BufferRefBase>(v4l2Buffer, std::move(queue))) {
+     DCHECK_CALLED_ON_VALID_SEQUENCE(mSequenceChecker);
+ }
+@@ -610,7 +610,7 @@ size_t V4L2WritableBufferRef::bufferId() const {
+ }
+ 
+ V4L2ReadableBuffer::V4L2ReadableBuffer(const struct v4l2_buffer& v4l2Buffer,
+-                                       base::WeakPtr<V4L2Queue> queue)
++                                       ::base::WeakPtr<V4L2Queue> queue)
+       : mBufferData(std::make_unique<V4L2BufferRefBase>(v4l2Buffer, std::move(queue))) {
+     DCHECK_CALLED_ON_VALID_SEQUENCE(mSequenceChecker);
+ }
+@@ -693,12 +693,12 @@ size_t V4L2ReadableBuffer::bufferId() const {
+ class V4L2BufferRefFactory {
+ public:
+     static V4L2WritableBufferRef CreateWritableRef(const struct v4l2_buffer& v4l2Buffer,
+-                                                   base::WeakPtr<V4L2Queue> queue) {
++                                                   ::base::WeakPtr<V4L2Queue> queue) {
+         return V4L2WritableBufferRef(v4l2Buffer, std::move(queue));
+     }
+ 
+     static V4L2ReadableBufferRef CreateReadableRef(const struct v4l2_buffer& v4l2Buffer,
+-                                                   base::WeakPtr<V4L2Queue> queue) {
++                                                   ::base::WeakPtr<V4L2Queue> queue) {
+         return new V4L2ReadableBuffer(v4l2Buffer, std::move(queue));
+     }
+ };
+@@ -708,7 +708,7 @@ public:
+ #define ALOGVQ(fmt, ...) ALOGD("(%s)" fmt, V4L2Device::v4L2BufferTypeToString(mType), ##__VA_ARGS__)
+ 
+ V4L2Queue::V4L2Queue(scoped_refptr<V4L2Device> dev, enum v4l2_buf_type type,
+-                     base::OnceClosure destroyCb)
++                     ::base::OnceClosure destroyCb)
+       : mType(type), mDevice(dev), mDestroyCb(std::move(destroyCb)) {
+     DCHECK_CALLED_ON_VALID_SEQUENCE(mSequenceChecker);
+ }
+@@ -1101,7 +1101,7 @@ class V4L2QueueFactory {
+ public:
+     static scoped_refptr<V4L2Queue> createQueue(scoped_refptr<V4L2Device> dev,
+                                                 enum v4l2_buf_type type,
+-                                                base::OnceClosure destroyCb) {
++                                                ::base::OnceClosure destroyCb) {
+         return new V4L2Queue(std::move(dev), type, std::move(destroyCb));
+     }
+ };
+@@ -1133,7 +1133,7 @@ scoped_refptr<V4L2Queue> V4L2Device::getQueue(enum v4l2_buf_type type) {
+     if (it != mQueues.end()) return scoped_refptr<V4L2Queue>(it->second);
+ 
+     scoped_refptr<V4L2Queue> queue = V4L2QueueFactory::createQueue(
+-            this, type, base::BindOnce(&V4L2Device::onQueueDestroyed, this, type));
++            this, type, ::base::BindOnce(&V4L2Device::onQueueDestroyed, this, type));
+ 
+     mQueues[type] = queue.get();
+     return queue;
+@@ -1249,12 +1249,12 @@ bool V4L2Device::clearDevicePollInterrupt() {
+     return true;
+ }
+ 
+-std::vector<base::ScopedFD> V4L2Device::getDmabufsForV4L2Buffer(int index, size_t numPlanes,
++std::vector<::base::ScopedFD> V4L2Device::getDmabufsForV4L2Buffer(int index, size_t numPlanes,
+                                                                 enum v4l2_buf_type bufType) {
+     ALOGV("%s()", __func__);
+     ALOG_ASSERT(V4L2_TYPE_IS_MULTIPLANAR(bufType));
+ 
+-    std::vector<base::ScopedFD> dmabufFds;
++    std::vector<::base::ScopedFD> dmabufFds;
+     for (size_t i = 0; i < numPlanes; ++i) {
+         struct v4l2_exportbuffer expbuf;
+         memset(&expbuf, 0, sizeof(expbuf));
+@@ -1267,7 +1267,7 @@ std::vector<base::ScopedFD> V4L2Device::getDmabufsForV4L2Buffer(int index, size_
+             break;
+         }
+ 
+-        dmabufFds.push_back(base::ScopedFD(expbuf.fd));
++        dmabufFds.push_back(::base::ScopedFD(expbuf.fd));
+     }
+ 
+     return dmabufFds;
+@@ -1816,12 +1816,12 @@ ui::Size V4L2Device::allocatedSizeFromV4L2Format(const struct v4l2_format& forma
+ 
+     if (V4L2_TYPE_IS_MULTIPLANAR(format.type)) {
+         ALOG_ASSERT(format.fmt.pix_mp.num_planes > 0);
+-        bytesPerLine = base::checked_cast<int>(format.fmt.pix_mp.plane_fmt[0].bytesperline);
++        bytesPerLine = ::base::checked_cast<int>(format.fmt.pix_mp.plane_fmt[0].bytesperline);
+         for (size_t i = 0; i < format.fmt.pix_mp.num_planes; ++i) {
+-            sizeimage += base::checked_cast<int>(format.fmt.pix_mp.plane_fmt[i].sizeimage);
++            sizeimage += ::base::checked_cast<int>(format.fmt.pix_mp.plane_fmt[i].sizeimage);
+         }
+-        visibleSize.set(base::checked_cast<int>(format.fmt.pix_mp.width),
+-                        base::checked_cast<int>(format.fmt.pix_mp.height));
++        visibleSize.set(::base::checked_cast<int>(format.fmt.pix_mp.width),
++                        ::base::checked_cast<int>(format.fmt.pix_mp.height));
+         const uint32_t pixFmt = format.fmt.pix_mp.pixelformat;
+         const auto frameFourcc = Fourcc::fromV4L2PixFmt(pixFmt);
+         if (!frameFourcc) {
+@@ -1830,10 +1830,10 @@ ui::Size V4L2Device::allocatedSizeFromV4L2Format(const struct v4l2_format& forma
+         }
+         frameFormat = frameFourcc->toVideoPixelFormat();
+     } else {
+-        bytesPerLine = base::checked_cast<int>(format.fmt.pix.bytesperline);
+-        sizeimage = base::checked_cast<int>(format.fmt.pix.sizeimage);
+-        visibleSize.set(base::checked_cast<int>(format.fmt.pix.width),
+-                        base::checked_cast<int>(format.fmt.pix.height));
++        bytesPerLine = ::base::checked_cast<int>(format.fmt.pix.bytesperline);
++        sizeimage = ::base::checked_cast<int>(format.fmt.pix.sizeimage);
++        visibleSize.set(::base::checked_cast<int>(format.fmt.pix.width),
++                        ::base::checked_cast<int>(format.fmt.pix.height));
+         const uint32_t fourcc = format.fmt.pix.pixelformat;
+         const auto frameFourcc = Fourcc::fromV4L2PixFmt(fourcc);
+         if (!frameFourcc) {
+@@ -1935,7 +1935,7 @@ std::string V4L2Device::v4L2BufferTypeToATraceLabel(uint32_t debugStreamId,
+         break;
+     }
+ 
+-    return base::StringPrintf("#%u V4L2 %s %s", debugStreamId, queueName, label);
++    return ::base::StringPrintf("#%u V4L2 %s %s", debugStreamId, queueName, label);
+ }
+ 
+ // static
+@@ -2097,14 +2097,14 @@ void V4L2Device::getSupportedResolution(uint32_t pixelFormat, ui::Size* minResol
+     frameSize.pixel_format = pixelFormat;
+     for (; ioctl(VIDIOC_ENUM_FRAMESIZES, &frameSize) == 0; ++frameSize.index) {
+         if (frameSize.type == V4L2_FRMSIZE_TYPE_DISCRETE) {
+-            if (frameSize.discrete.width >= base::checked_cast<uint32_t>(maxResolution->width) &&
+-                frameSize.discrete.height >= base::checked_cast<uint32_t>(maxResolution->height)) {
++            if (frameSize.discrete.width >= ::base::checked_cast<uint32_t>(maxResolution->width) &&
++                frameSize.discrete.height >= ::base::checked_cast<uint32_t>(maxResolution->height)) {
+                 maxResolution->set(frameSize.discrete.width, frameSize.discrete.height);
+             }
+             if (isEmpty(*minResolution) ||
+-                (frameSize.discrete.width <= base::checked_cast<uint32_t>(minResolution->width) &&
++                (frameSize.discrete.width <= ::base::checked_cast<uint32_t>(minResolution->width) &&
+                  frameSize.discrete.height <=
+-                         base::checked_cast<uint32_t>(minResolution->height))) {
++                         ::base::checked_cast<uint32_t>(minResolution->height))) {
+                 minResolution->set(frameSize.discrete.width, frameSize.discrete.height);
+             }
+         } else if (frameSize.type == V4L2_FRMSIZE_TYPE_STEPWISE ||
+@@ -2364,9 +2364,9 @@ SupportedProfiles V4L2Device::enumerateSupportedProfiles(
+     return profiles;
+ }
+ 
+-bool V4L2Device::startPolling(scoped_refptr<base::SequencedTaskRunner> taskRunner,
++bool V4L2Device::startPolling(scoped_refptr<::base::SequencedTaskRunner> taskRunner,
+                               android::V4L2DevicePoller::EventCallback eventCallback,
+-                              base::RepeatingClosure errorCallback) {
++                              ::base::RepeatingClosure errorCallback) {
+     DCHECK_CALLED_ON_VALID_SEQUENCE(mClientSequenceChecker);
+ 
+     if (!mDevicePoller) {
+@@ -2484,7 +2484,7 @@ const V4L2Device::DeviceInfos& V4L2Device::getDeviceInfosForType(V4L2Device::Typ
+ 
+     DeviceInfos deviceInfos;
+     for (int i = 0; i < 10; ++i) {
+-        std::string path = base::StringPrintf("%s%d", kVideoDevicePattern, i);
++        std::string path = ::base::StringPrintf("%s%d", kVideoDevicePattern, i);
+ 
+         scoped_refptr<V4L2Device> device = V4L2Device::create();
+         if (!device->openDevicePath(path, type)) {
+@@ -2515,3 +2515,4 @@ std::string V4L2Device::getDevicePathFor(Type type, uint32_t pixFmt) {
+ }
+ 
+ }  // namespace android
++
+diff --git a/v4l2/V4L2DevicePoller.cpp b/v4l2/V4L2DevicePoller.cpp
+index b4add7d..f061e63 100644
+--- a/v4l2/V4L2DevicePoller.cpp
++++ b/v4l2/V4L2DevicePoller.cpp
+@@ -20,7 +20,7 @@
+ namespace android {
+ 
+ V4L2DevicePoller::V4L2DevicePoller(V4L2Device* const device, const std::string& threadName,
+-                                   scoped_refptr<base::SequencedTaskRunner> taskRunner)
++                                   scoped_refptr<::base::SequencedTaskRunner> taskRunner)
+       : mDevice(device),
+         mPollThread(std::move(threadName)),
+         mClientTaskTunner(std::move(taskRunner)),
+@@ -33,7 +33,7 @@ V4L2DevicePoller::~V4L2DevicePoller() {
+ }
+ 
+ bool V4L2DevicePoller::startPolling(EventCallback eventCallback,
+-                                    base::RepeatingClosure errorCallback) {
++                                    ::base::RepeatingClosure errorCallback) {
+     ALOG_ASSERT(mClientTaskTunner->RunsTasksInCurrentSequence());
+ 
+     if (isPolling()) return true;
+@@ -52,7 +52,7 @@ bool V4L2DevicePoller::startPolling(EventCallback eventCallback,
+     mPollBuffers.store(false);
+     mStopPolling.store(false);
+     mPollThread.task_runner()->PostTask(
+-            FROM_HERE, base::BindOnce(&V4L2DevicePoller::devicePollTask, base::Unretained(this)));
++            FROM_HERE, ::base::BindOnce(&V4L2DevicePoller::devicePollTask, ::base::Unretained(this)));
+ 
+     ALOGV("Polling thread started");
+ 
+@@ -145,9 +145,10 @@ void V4L2DevicePoller::devicePollTask() {
+         if (buffers_pending || event_pending) {
+             ALOGV("Poll returned, calling event callback. event_pending=%d buffers_pending=%d",
+                   event_pending, buffers_pending);
+-            mClientTaskTunner->PostTask(FROM_HERE, base::Bind(mEventCallback, event_pending));
++            mClientTaskTunner->PostTask(FROM_HERE, ::base::Bind(mEventCallback, event_pending));
+         }
+     }
+ }
+ 
+ }  // namespace android
++
+diff --git a/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h b/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h
+index 29d4a2e..bbfa1c4 100644
+--- a/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h
++++ b/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h
+@@ -26,6 +26,16 @@
+ #include <v4l2_codec2/common/Common.h>
+ #include <v4l2_codec2/common/VideoTypes.h>
+ #include <v4l2_codec2/v4l2/V4L2DevicePoller.h>
++#include <base/sequence_checker.h>
++
++// libchrome's SEQUENCE_CHECKER macro expands to base::SequenceChecker, which
++// resolves to android::base (libbase) inside namespace android. Alias the
++// libchrome type so the macro is unambiguous.
++namespace android {
++namespace base {
++using SequenceChecker = ::base::SequenceChecker;
++}  // namespace base
++}  // namespace android
+ 
+ // VP8 parsed frames
+ #ifndef V4L2_PIX_FMT_VP8_FRAME
+@@ -549,3 +559,4 @@ private:
+ }  // namespace android
+ 
+ #endif  // ANDROID_V4L2_CODEC2_V4L2_V4L2_DEVICE_H
++
