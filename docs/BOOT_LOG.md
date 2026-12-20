@@ -2648,3 +2648,27 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   yet (ExoPlayer keeps selecting c2.android.*); 4K VP9 through
   c2.v4l2.vp9.decoder is unverified.
 
+
+## P618-113 (v4l2 store: framework selection never reaches c2.v4l2)
+
+- Evidence (logcat, MediaCodec-created components on the tablet):
+  - VP9 sample: the player selects c2.qti.vp9.decoder first
+    (allocate -> "Failed Create component: c2.qti.vp9.decoder, error=2"),
+    then does not retry with the next decoder and falls back to a
+    non-codec2 engine. c2.v4l2.vp9.decoder is never instantiated.
+  - AVC: c2.android.avc.decoder is selected; c2.v4l2.avc.decoder never.
+  - The vendor codec XML does not hide the QTI entries, and the v4l2
+    entries do not appear to be selected even when mounted.
+  - After killing media.hwcodec it respawns (init, class hal) and
+    re-registers @1.0::IComponentStore/default, displacing the v4l2 store
+    (hwservicemanager accepts it although the fragment declares
+    @1.2/default - instance-name matching is version-insensitive for
+    registration).
+- The store itself serves 11 components (lshal debug) and Venus probes,
+  so the remaining gap is codec selection/ranking inside the framework,
+  not the store.
+- Next: AIDL v4l2_codec2 (LineageOS fork) as an AIDL IComponentStore
+  (vendor0_software instance is free in the matrix) is the structural fix
+  the earlier research already pointed at; HIDL "default" cannot be shared
+  with the QTI store.
+
