@@ -2588,3 +2588,44 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
     question for the next session: instrument the store itself (CI patch
     series) instead of the shim.
 
+
+## P618-111 (v4l2 store: ion usage mapper, dual-fragment VINTF)
+
+- Question: why do software decoders fail with NO_MEMORY only while the
+  v4l2 store holds the HIDL "default" instance?
+- Evidence (AOSP 17 sources, C2Store.cpp / C2AllocatorIon.cpp / CCodec.cpp):
+  fetchIonAllocator() never asks the component store for an allocator. It
+  creates C2AllocatorIon locally and installs a usage mapper whose
+  config_sm() target is the preferred ("default") component store. Our
+  store (ComponentStore in v4l2_codec2) answered C2_BAD_INDEX for
+  C2StoreIonUsageInfo, so the mapper failed and every linear allocation
+  failed. The vendor allocator shim is provably never called (shim.log
+  instrumentation stayed empty), so it cannot help.
+- Change 1: patch 0002-ion-usage-config.patch - config_sm answers
+  C2StoreIonUsageInfo with heapMask ~0, flags 0, align 0 (the values AOSP's
+  reference vendor service uses). CI green.
+- Result 1: FAIL - NO_MEMORY persists. Reason: HIDL config_sm takes the
+  params by value (const hidl_vec<C2Param>), so service-side field
+  modifications never reach the client mapper; the client reads back
+  heapMask=0 and ion_alloc fails. A HIDL store therefore cannot serve as
+  the ion usage-mapper source with a nonzero heap mask.
+- Change 2: keep the stock @1.0/default declaration and add @1.2/default in
+  a separate device-manifest fragment (software proves the same instance at
+  two versions across manifests is fine).
+- Result 2: FAIL (bootloop, safe mode). pstore: "Cannot add manifest
+  fragment /vendor/etc/vintf/manifest/c2_manifest_v4l2.xml: HAL
+  android.hardware.media.c2 has a conflict: Conflicting FqInstance:
+  @1.0::IComponentStore/default (from c2_manifest_vendor.xml) vs
+  @1.2::IComponentStore/default (from c2_manifest_v4l2.xml)" -> NULL
+  device manifest. The one-version rule is global across all device
+  manifest fragments, so the v4l2 store and the QTI store can never be
+  declared at the same time in HIDL.
+- Consequence: a HIDL v4l2 store that is "default" always displaces the
+  QTI allocator provider and always breaks linear allocation. Remaining
+  clean paths: (a) the LineageOS AIDL fork of v4l2_codec2 registered as an
+  AIDL IComponentStore (the AIDL matrix has a free vendor0_software
+  instance), or (b) find a client-side way to keep the QTI @1.0/default as
+  the allocator source while our components are still enumerated. The
+  restored single-fragment configuration boots and serves 11 components
+  again.
+
