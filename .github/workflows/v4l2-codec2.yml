@@ -71,8 +71,13 @@ jobs:
           cp -r out/* v4l2-out/ 2>/dev/null || true
           (cd v4l2-out && sha256sum * > SHA256SUMS 2>/dev/null || true)
           git add -f v4l2-out
-          git commit -qm "v4l2_codec2 output for ${GITHUB_SHA}"
-          git push -f origin v4l2-output
+          git commit -qm "v4l2_codec2 output for ${GITHUB_SHA}" || true
+          for i in 1 2 3; do
+            git push -f origin v4l2-output && break
+            sleep 5
+            git fetch origin v4l2-output || true
+            git rebase FETCH_HEAD || true
+          done
 
       - name: Publish failure log to v4l2-output
         if: failure()
@@ -85,7 +90,12 @@ jobs:
             git checkout -B v4l2-output
           fi
           mkdir -p v4l2-out
-          tail -c 300000 build.log > v4l2-out/build.log || true
+          { echo "== run ${GITHUB_RUN_ID} for ${GITHUB_SHA} =="; tail -c 300000 build.log; } > v4l2-out/build.log || true
           git add -f v4l2-out/build.log
-          git commit -qm "v4l2_codec2 build failure for ${GITHUB_SHA}"
-          git push -f origin v4l2-output
+          git commit -qm "v4l2_codec2 build failure for ${GITHUB_SHA}" || true
+          for i in 1 2 3; do
+            git push -f origin v4l2-output && break
+            sleep 5
+            git fetch origin v4l2-output || true
+            git rebase FETCH_HEAD || true
+          done
