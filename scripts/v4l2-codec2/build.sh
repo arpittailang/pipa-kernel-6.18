@@ -155,34 +155,17 @@ fi
 generate_hidl_headers
 
 # ---------------------------------------------------------------------------
-# AIDL headers for the stable graphics.common types used by libui.
-# The aidl compiler comes from the Android SDK build-tools (fetched by
-# fetch-aosp.sh); AIDL_BIN can override it.
+# AIDL headers for the stable graphics.common types used by libui.  The aidl
+# compiler from the SDK still emits the legacy namespace and Parcelable
+# classes, while libui expects aidl::... aggregates, so the headers are
+# generated from the .aidl definitions by gen-aidl-stubs.py.
 # ---------------------------------------------------------------------------
-AIDL_BIN="${AIDL_BIN:-}"
-if [ -z "$AIDL_BIN" ]; then
-    for c in "$AOSP/../build-tools/android-15/aidl" \
-             "$AOSP/../build-tools/android-15/aidl.exe"; do
-        [ -x "$c" ] && AIDL_BIN="$c" && break
-    done
-fi
 AIDL_SRC="$AOSP/interfaces/graphics/common/aidl"
 AIDL_INC="$OUT/aidl-includes"
 
 generate_aidl_headers() {
-    [ -n "$AIDL_BIN" ] && [ -x "$AIDL_BIN" ] || {
-        echo "aidl compiler not found (AIDL_BIN)" >&2; return 1; }
     mkdir -p "$AIDL_INC"
-    # aidl writes <out>/<package path>; generating under an "aidl/" prefix
-    # matches both include styles used by the sources (aidl/... and ...).
-    local aidl_out="$AIDL_INC/aidl"
-    mkdir -p "$aidl_out"
-    # Some files (BufferUsage, HardwareBuffer) need a newer aidl language
-    # version than build-tools r35 provides; they are not used by the build.
-    for f in "$AIDL_SRC"/android/hardware/graphics/common/*.aidl; do
-        "$AIDL_BIN" --lang=cpp --structured --stability=vintf \
-            -I"$AIDL_SRC" -h"$aidl_out" -o"$aidl_out" "$f" || true
-    done
+    python3 "$SCRIPT_DIR/gen-aidl-stubs.py" "$AIDL_SRC" "$AIDL_INC/aidl"
 }
 
 generate_aidl_headers

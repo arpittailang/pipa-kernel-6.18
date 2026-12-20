@@ -340,7 +340,7 @@ Findings fixed in this round (each was a real missing root, not a guess):
 | `codec2/hidl/*/InputBufferManager.h` | moved under `av/media/codec2/hal/hidl/...` | fix both roots |
 | `C2BlockInternal.h`, `Codec2Mapper.h` | `codec2/vndk/internal`, `codec2/sfplugin/utils` | add roots |
 | `media/hardware/VideoAPI.h` | `frameworks/native/headers/media_plugin` | add root |
-| `aidl/android/hardware/graphics/common/*.h` | generated from `hardware/interfaces/.../graphics/common/aidl` | fetch SDK build-tools aidl in `fetch-aosp.sh`, generate headers in `build.sh` |
+| `aidl/android/hardware/graphics/common/*.h` | defined in `hardware/interfaces/.../graphics/common/aidl`; the SDK `aidl` binary emits the legacy namespace and Parcelable classes, libui expects `aidl::` aggregates | `scripts/v4l2-codec2/gen-aidl-stubs.py` generates them from the .aidl definitions |
 | `binder/*`, `android/binder_*` | `frameworks/native/libs/binder` (+ ndk include_cpp/include_ndk/include_platform) | add roots |
 | `testing/gtest/include/gtest/gtest_prod.h` | shim | copy the `FRIEND_TEST` shim there |
 

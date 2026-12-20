@@ -38,15 +38,4 @@ clone_repo external/jsoncpp
 clone_repo external/fmtlib
 clone_repo external/minijail
 
-# aidl compiler for the stable AIDL headers (see build.sh). The SDK
-# build-tools package ships a prebuilt aidl; r35 extracts as android-15.
-SDK_BT="$DEST/../build-tools"
-if [ ! -x "$SDK_BT/android-15/aidl" ]; then
-    mkdir -p "$SDK_BT"
-    curl -fsSL -o "$SDK_BT/build-tools.zip" \
-        https://dl.google.com/android/repository/build-tools_r35_linux.zip
-    unzip -q -o "$SDK_BT/build-tools.zip" -d "$SDK_BT"
-    rm -f "$SDK_BT/build-tools.zip"
-fi
-
 echo "AOSP sources in $DEST"
