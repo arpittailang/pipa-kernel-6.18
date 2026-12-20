@@ -248,3 +248,32 @@ libhardware, libcutils, liblog + codec2 headers. A manual cross-build means
 sparse-cloning those AOSP header repos and linking against the device libs
 under /system/lib64 and /vendor/lib64; a full AOSP tree is not available
 here. That is the next session-sized task.
+
+### Dependency scope for libc2plugin_store (2026-12-20)
+
+Sources: plugin_store/{DmabufHelpers,V4L2PluginStore,VendorAllocatorLoader}.cpp
+plus the components/ and v4l2/ sources it instantiates.
+
+AOSP headers needed at build time (sparse clones):
+- frameworks/av/media/codec2/{core,vndk,sdl,hidl}/include
+- frameworks/av/media/libstagefright/foundation/include
+  (+ bufferpool: bufferpool/BufferPoolTypes.h)
+- system/core/{libutils,libcutils,libsystem}/include, system/logging/liblog/include
+- frameworks/native/libs/{ui,nativewindow,arect}/include
+- hardware/interfaces: graphics/common/1.0, graphics/bufferqueue/2.0, media/c2/1.{0,2}
+- hardware/libhardware/include
+- external/{libchrome,libyuv,minijail}
+
+Link targets that already exist on the tablet (verified):
+libchrome.so, libyuv.so, libcodec2_vndk.so, libstagefright_foundation.so,
+libstagefright_bufferqueue_helper.so, libui.so, libhidlbase.so,
+libnativewindow.so, libhardware.so, libcutils.so, libminijail.so, liblog.so,
+android.hardware.graphics.{bufferqueue@2.0,common@1.0}.so.
+Missing: libstagefright_bufferpool@1.0 (store), libcodec2_hidl_plugin
+(service only).
+
+Key simplification: the store is a shared library, so undefined framework
+symbols are allowed at link time and resolve against the device libraries at
+load time. The build only needs headers plus the NDK sysroot; no device .so
+files have to be shipped to CI. The service binary additionally needs
+libcodec2_hidl_plugin, which has to be built from source.
