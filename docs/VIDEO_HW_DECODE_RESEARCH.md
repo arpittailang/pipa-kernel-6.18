@@ -165,3 +165,68 @@ assumptions untested until Stage c.
 - Earlier notes: `docs/419_VS_618_KERNEL_COMPARISON.md`,
   `docs/COCO_ROM_419_COMPAT_MATRIX.md`, `docs/COCO_ROM_V6_FIX_PLAN.md`,
   `docs/KSU_MODULES_V6.md`, BOOT_LOG P618-012/016/020/026/053/054.
+
+## 7. Update 2026-12-20 - external research done, fastest path identified
+
+Web/GitHub research was done before any port work (per owner directive).
+Conclusion: do not port msm_vidc for the first fix. The fastest path to
+hardware decode is to replace the QTI Codec2 HAL with AOSP `v4l2_codec2`
+(`c2.v4l2.*`), which is a Codec2 front-end for the standard stateful V4L2
+decoder API that Venus implements.
+
+Ranked options (evidence in the links):
+
+| # | Path | Effort | Why |
+|---|---|---|---|
+| 1 | `v4l2_codec2` store + `media.c2@1.x-service-v4l2` | days | No kernel work; Venus provides `V4L2_CAP_VIDEO_M2M_MPLANE` + `V4L2_EVENT_SOURCE_CHANGE`; already deployed on LineageOS mainline Qualcomm (sm8550/sm8750) |
+| 2 | Check the `mengguizzz` pipa mainline-Android ACK repos | 1 day | Claim HW Venus codec + Widevine on 6.12, but no userspace diff published - unproven |
+| 3 | FFmpeg Codec2 HAL on `v4l2m2m` | 1-2 weeks | `android_external_ffmpeg_codec2` exists; v4l2m2m proven on Venus |
+| 4 | QTI HAL + V4L2 proxy shim on Venus | 3-6 weeks | No prior art; must fake msm_vidc controls/events/USERPTR semantics |
+| 5 | Forward-port msm_vidc | 2-4 months | `qualcomm-linux/video-driver` is 6.12-ported but has no kona/SM8250 platform |
+
+Key sources:
+- AOSP `external/v4l2_codec2` README (build targets
+  `android.hardware.media.c2@1.0-service-v4l2` + `libc2plugin_store`,
+  media_codecs_c2.xml, seccomp policy, props
+  `ro.vendor.v4l2_codec2.*`, `debug.stagefright.c2-poolmask`,
+  /dev/video* 0600 media media, service SELinux label mediacodec_exec).
+- LineageOS mainline common v4l2_codec2 config:
+  https://github.com/LineageOS/android_device_mainline_common/commit/57e1c519d7282e9cdb789b4ee02c8fd8e6b02fc7
+  and topic v4l2-codec2-mainline on review.lineageos.org.
+- LineageOS v4l2_codec2 fork (HEVC/AV1, capture-format preference):
+  https://github.com/LineageOS/android_external_v4l2_codec2
+- SM8250 Venus v4l2m2m results (1080p30 H.264/HEVC/VP9 bit-exact):
+  https://lkml.iu.edu/2612.1/10996.html
+- Venus VP9 IRIS2 EOS fix (6.18-era):
+  https://patchew.org/linux/20251125-venus-vp9-fix-v2-1-8bfcea128b95@oss.qualcomm.com/
+- Venus seek/drain fix (tested on SM8250, not in 6.18 yet):
+  https://lkml.iu.edu/2612.1/10996.html
+- msm_vidc private ABI documentation:
+  https://github.com/Re-s/droidspaces-media-decode
+- QTI Codec2 only seen working on downstream msm_vidc, e.g.
+  https://forum.sailfishos.org/t/xperia-10-v-zambezi-enabling-all-cameras-hardware-video-on-sailfish-os/35811
+- pipa mainline ACK experiments:
+  https://github.com/mengguizzz/xiaomi-pipa-mainline-android_ack6.12.x ,
+  https://github.com/mengguizzz/pipa-mainline-ack6.18 ,
+  https://github.com/mengguizzz/pipa-linux-6.12-bringup
+
+### Plan (v4l2_codec2 route)
+
+- Phase 1: build `libc2plugin_store` (+ the `-v4l2` service) for arm64
+  against the device's AOSP 17 codec2 framework libs; deploy with a KSU
+  module, XML with c2.v4l2.* only, and de-rank/remove c2.qti.*.
+- Phase 2: verify with `dumpsys media.player`/codec2 that c2.v4l2 components
+  list and that Venus decodes a 1080p H.264/VP9 file.
+- Phase 3: NewPipe 4K; tune alignment/dynamic resolution if needed.
+- The QTI HAL stays in place (unused) so nothing regresses; rollback is the
+  KSU module.
+
+### Owner directives recorded this session
+
+- Do not roll back kernel changes on failure; fix forward on 6.18.
+- On a bootloop, read pstore/ramoops through adb (recovery) instead of
+  restoring a backup boot image; restore only when the log cannot be read.
+- One change per test; log hypothesis/prediction/result in BOOT_LOG.md
+  before and after each build.
+- Before porting a 4.19 feature, do a web/GitHub search for an existing
+  solution and publish the research in docs/.
