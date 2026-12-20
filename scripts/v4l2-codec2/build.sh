@@ -467,10 +467,14 @@ AIDL_SVC_INCLUDES=(
 
 AIDL_SVC_OUT="$OUT/android.hardware.media.c2-service-v4l2"
 
+# The toolchain sysroot stops at API 36 while the device is API 37:
+# InputSurfaceSource.cpp uses AImageReader_* calls introduced in 36/37.
+# Raise the header gate; the symbols come from the device's libandroid.
 "$CXX" --target="aarch64-linux-android$API" \
     -std=c++23 -O2 -fPIE -pie -nostdlib++ \
     "${LIBCXX_FLAGS[@]}" \
     -DV4L2_CODEC2_SERVICE_V4L2_STORE \
+    -D__ANDROID_API__=37 -Wno-macro-redefined \
     -Wno-unused-parameter -Wno-deprecated-declarations \
     "${AIDL_SVC_INCLUDES[@]}" \
     "${INCLUDES[@]}" \
