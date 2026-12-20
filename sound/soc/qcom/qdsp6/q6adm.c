@@ -344,7 +344,12 @@ static int q6adm_apr_send_copp_pkt(struct q6adm *adm, struct q6copp *copp,
 		dev_err(dev, "DSP returned error[%d] for opcode 0x%x\n",
 			copp->result.status, copp->result.opcode);
 		adm_log_event(adm, opcode, pkt->hdr.token, copp->result.status);
-		ret = -EINVAL;
+		/*
+		 * ENEEDMORE means the ADM parsed the payload and expects the
+		 * rest of the parameter set in a following packet; report it
+		 * distinctly so a chunked caller can continue.
+		 */
+		ret = copp->result.status == ADSP_ENEEDMORE ? -EAGAIN : -EINVAL;
 	} else {
 		adm_log_event(adm, opcode, pkt->hdr.token, 0);
 	}
@@ -687,6 +692,12 @@ static int adm_flush_chunk(struct adm_inband_ctx *ctx, const u8 *data,
 	ctx->ret = q6adm_send_pp_params(ctx->adm, ctx->port_id, ctx->copp_idx,
 					(u8 *)data, len);
 	ctx->packets++;
+	/*
+	 * ENEEDMORE (-EAGAIN) means the ADM wants the next part of the
+	 * parameter set: keep sending the remaining chunks.
+	 */
+	if (ctx->ret == -EAGAIN)
+		return 0;
 	return ctx->ret;
 }
 
