@@ -59,7 +59,7 @@ build_hidl_gen() {
     while IFS= read -r f; do
         srcs+=("$f")
     done < <(find "$AOSP/logging/liblog" -maxdepth 1 -name '*.cpp' \
-             -not -name '*test*' | sort)
+             -not -name '*test*' -not -name 'pmsg_*' | sort)
     # Host-compatibility stub: bionic's strerror_r flavor.
     cat > "$obj/compat.cpp" <<'EOF'
 #include <cerrno>
