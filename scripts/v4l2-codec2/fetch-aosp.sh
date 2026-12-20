@@ -37,5 +37,7 @@ clone_repo external/libyuv
 clone_repo external/jsoncpp
 clone_repo external/fmtlib
 clone_repo external/minijail
+clone_repo external/libcxx
+clone_repo external/libcxxabi
 
 echo "AOSP sources in $DEST"

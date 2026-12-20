@@ -257,11 +257,22 @@ SRCS=(
     "$SRC"/components/*.cpp
 )
 
+# Use AOSP's libc++ headers instead of the NDK ones: the NDK renames the ABI
+# namespace to std::__ndk1, while every platform library on the device
+# (libcodec2, libui, ...) exports std::__1. Mixing the two makes the dynamic
+# linker fail on C2InterfaceHelper::config and friends.
+LIBCXX_FLAGS=(
+    -nostdinc++
+    -isystem "$AOSP/libcxx/include"
+    -isystem "$AOSP/libcxxabi/include"
+)
+
 # No libc++ in DT_NEEDED: the store is a plugin loaded by the codec2 service,
 # which already has the platform libc++.so. Undefined symbols are allowed in
 # a shared library and resolve from the host process at load time.
 "$CXX" --target="aarch64-linux-android$API" \
     -std=c++17 -O2 -fPIC -shared -nostdlib++ \
+    "${LIBCXX_FLAGS[@]}" \
     -Wno-unused-parameter -Wno-deprecated-declarations \
     "${INCLUDES[@]}" "${SRCS[@]}" \
     -llog -o "$OUT/libc2plugin_store.so"
@@ -309,7 +320,7 @@ STUB="$OUT/stubs"
 mkdir -p "$STUB"
 STUB_FLAGS=()
 for lib in log utils cutils base hidlbase hwbinder \
-           codec2 codec2_vndk ui gui avservices_minijail c++_shared; do
+           codec2 codec2_vndk ui gui avservices_minijail c++; do
     printf 'int __pipa_stub_%s;\n' "$(echo "$lib" | tr -c 'a-zA-Z0-9' '_')" | \
         "$CXX" --target="aarch64-linux-android$API" -shared -fPIC -x c++ - \
         -nostdlib++ -o "$STUB/lib$lib.so"
@@ -319,6 +330,7 @@ done
 SERVICE_OUT="$OUT/android.hardware.media.c2@1.2-service-v4l2"
 "$CXX" --target="aarch64-linux-android$API" \
     -std=c++17 -O2 -fPIE -pie -nostdlib++ \
+    "${LIBCXX_FLAGS[@]}" \
     -DV4L2_CODEC2_SERVICE_V4L2_STORE \
     -Wno-unused-parameter -Wno-deprecated-declarations \
     "${SERVICE_INCLUDES[@]}" \
