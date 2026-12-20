@@ -342,23 +342,16 @@ STUB="$OUT/stubs"
 mkdir -p "$STUB"
 STUB_FLAGS=()
 # Exact sonames as they exist on the device (HIDL libs have no "lib" prefix).
-for soname in liblog.so libutils.so libcutils.so libbase.so libhidlbase.so \
-               libhwbinder.so libcodec2.so libcodec2_vndk.so libui.so \
-               libgui.so libavservices_minijail.so libc++.so libchrome.so \
-               libbinder.so libdmabufheap.so libmediautils.so libyuv.so \
-               libcodec2_hal_common.so libcodec2_hidl@1.0.so \
-               libcodec2_soft_common.so libsfplugin_ccodec_utils.so \
-               libstagefright_bufferpool@2.0.1.so \
-               libstagefright_foundation.so \
+for soname in \
                android.hardware.media.c2@1.0.so \
                android.hardware.media.c2@1.1.so \
                android.hardware.media.c2@1.2.so \
-               android.hardware.media.bufferpool@2.0.so \
-               android.hidl.safe_union@1.0.so \
-               android.hardware.graphics.common@1.0.so \
-               android.hardware.graphics.common@1.1.so \
-               android.hardware.graphics.common@1.2.so \
-               android.hardware.graphics.bufferqueue@2.0.so; do
+               libavservices_minijail.so libbase.so libbinder.so libc++.so \
+               libchrome.so libcodec2_hal_common.so libcodec2_hidl@1.0.so \
+               libcodec2_soft_common.so libcodec2_vndk.so libcutils.so \
+               libdmabufheap.so libhidlbase.so liblog.so libmediautils.so \
+               libsfplugin_ccodec_utils.so libstagefright_bufferpool@2.0.1.so \
+               libstagefright_foundation.so libui.so libutils.so libyuv.so; do
     printf 'int __pipa_stub;\n' | \
         "$CXX" --target="aarch64-linux-android$API" -shared -fPIC -x c++ - \
         -nostdlib++ -o "$STUB/$soname"
