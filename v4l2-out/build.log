@@ -1,5 +1,5 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccLYoSrQ.o: in function `android::base::LogdLogChunk(android::base::LogId, android::base::LogSeverity, char const*, char const*)':
-logging.cpp:(.text+0x48f): undefined reference to `__android_log_logd_logger'
-collect2: error: ld returned 1 exit status
+ERROR: Could not open package path /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/base/1.0/ for package android.hidl.base@1.0:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/base/1.0/
+ERROR: Could not get sources for android.hidl.base@1.0.
