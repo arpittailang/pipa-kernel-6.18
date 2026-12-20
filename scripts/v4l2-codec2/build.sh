@@ -19,7 +19,24 @@ fi
 TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64"
 CXX="$TOOLCHAIN/bin/clang++"
 
+# AOSP includes HIDL headers as <android/hardware/...>. The source trees keep
+# them as hardware/.../interfaces, so build a small shim tree for the compiler.
+SHIM="$OUT/shim"
+mkdir -p "$SHIM/android/hardware/graphics/common" \
+         "$SHIM/android/hardware/graphics/bufferqueue" \
+         "$SHIM/android/hardware/media/c2" "$SHIM/gtest"
+ln -sfn "$AOSP/interfaces/graphics/common/1.0" \
+        "$SHIM/android/hardware/graphics/common/1.0"
+ln -sfn "$AOSP/interfaces/graphics/bufferqueue/2.0" \
+        "$SHIM/android/hardware/graphics/bufferqueue/2.0"
+ln -sfn "$AOSP/interfaces/media/c2/1.0" "$SHIM/android/hardware/media/c2/1.0"
+ln -sfn "$AOSP/interfaces/media/c2/1.2" "$SHIM/android/hardware/media/c2/1.2"
+# libchrome's gtest_prod_util.h only needs the FRIEND_TEST macro.
+printf '#pragma once\n#define FRIEND_TEST(tc, tn) friend class tc##_##tn##_Test\n' \
+    > "$SHIM/gtest/gtest_prod.h"
+
 INCLUDES=(
+    -I"$SHIM"
     -I"$SRC/plugin_store/include"
     -I"$SRC/v4l2/include"
     -I"$SRC/components/include"
@@ -27,6 +44,7 @@ INCLUDES=(
     -I"$AOSP/av/media/codec2/core/include"
     -I"$AOSP/av/media/codec2/vndk/include"
     -I"$AOSP/av/media/codec2/sdl/include"
+    -I"$AOSP/av/media/codec2/sfplugin/include"
     -I"$AOSP/av/media/codec2/hidl/1.0/utils/include"
     -I"$AOSP/av/media/codec2/hidl/1.2/utils/include"
     -I"$AOSP/av/media/libstagefright"
@@ -34,14 +52,10 @@ INCLUDES=(
     -I"$AOSP/core/libutils/include"
     -I"$AOSP/core/libcutils/include"
     -I"$AOSP/core/libsystem/include"
-    -I"$AOSP/liblog/include"
+    -I"$AOSP/logging/liblog/include"
     -I"$AOSP/native/libs/ui/include"
     -I"$AOSP/native/libs/nativewindow/include"
     -I"$AOSP/native/libs/arect/include"
-    -I"$AOSP/interfaces/graphics/common/1.0"
-    -I"$AOSP/interfaces/graphics/bufferqueue/2.0"
-    -I"$AOSP/interfaces/media/c2/1.0"
-    -I"$AOSP/interfaces/media/c2/1.2"
     -I"$AOSP/libhardware/include"
     -I"$AOSP/libchrome"
     -I"$AOSP/libyuv/include"
