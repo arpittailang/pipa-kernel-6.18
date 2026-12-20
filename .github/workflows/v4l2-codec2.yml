@@ -50,8 +50,8 @@ jobs:
           set -o pipefail
           AOSP_BRANCH="${{ inputs.aosp_branch || 'main' }}"
           NDK_API="${{ inputs.ndk_api || '36' }}"
-          ./scripts/v4l2-codec2/fetch-aosp.sh "$AOSP_BRANCH" "$PWD/aosp" 2>&1 | tee build.log
-          ./scripts/v4l2-codec2/build.sh "$PWD/aosp" "$PWD/out" "$PWD/android-ndk-r28b" "$NDK_API" 2>&1 | tee -a build.log
+          bash scripts/v4l2-codec2/fetch-aosp.sh "$AOSP_BRANCH" "$PWD/aosp" 2>&1 | tee build.log
+          bash scripts/v4l2-codec2/build.sh "$PWD/aosp" "$PWD/out" "$PWD/android-ndk-r28b" "$NDK_API" 2>&1 | tee -a build.log
 
       - name: Publish artifacts to v4l2-output
         run: |

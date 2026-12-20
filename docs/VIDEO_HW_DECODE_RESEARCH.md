@@ -277,3 +277,18 @@ symbols are allowed at link time and resolve against the device libraries at
 load time. The build only needs headers plus the NDK sysroot; no device .so
 files have to be shipped to CI. The service binary additionally needs
 libcodec2_hidl_plugin, which has to be built from source.
+
+### Build pipeline status (2026-12-20)
+
+- `.github/workflows/v4l2-codec2.yml` cross-builds `libc2plugin_store.so`:
+  pushes to `v4l2-build` trigger it, and it publishes the artifacts (or the
+  failure log) to the `v4l2-output` branch.
+  `git fetch origin v4l2-output` then `git show FETCH_HEAD:v4l2-out/...`.
+- First run (642129183) failed at the very first step only because the
+  scripts lost their executable bit in the Windows checkout
+  (`./scripts/v4l2-codec2/fetch-aosp.sh: Permission denied`). Fixed by
+  invoking them through `bash` in the workflow and restoring the +x mode in
+  git (`update-index --chmod=+x`).
+- The next run will surface the first real compile errors of the draft build
+  script; fix them iteratively from the published build.log.
+
