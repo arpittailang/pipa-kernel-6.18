@@ -357,11 +357,10 @@ static int q6adm_apr_send_copp_pkt(struct q6adm *adm, struct q6copp *copp,
 			copp->result.status, copp->result.opcode);
 		adm_log_event(adm, opcode, pkt->hdr.token, copp->result.status);
 		/*
-		 * ENEEDMORE means the ADM parsed the payload and expects the
-		 * rest of the parameter set in a following packet; report it
-		 * distinctly so a chunked caller can continue.
+		 * Stock maps ENEEDMORE to -ENODATA and does not retry: the
+		 * ADM rejects the parameter set, it does not want more data.
 		 */
-		ret = copp->result.status == ADSP_ENEEDMORE ? -EAGAIN : -EINVAL;
+		ret = copp->result.status == ADSP_ENEEDMORE ? -ENODATA : -EINVAL;
 	} else {
 		adm_log_event(adm, opcode, pkt->hdr.token, 0);
 	}
@@ -704,12 +703,6 @@ static int adm_flush_chunk(struct adm_inband_ctx *ctx, const u8 *data,
 	ctx->ret = q6adm_send_pp_params(ctx->adm, ctx->port_id, ctx->copp_idx,
 					(u8 *)data, len);
 	ctx->packets++;
-	/*
-	 * ENEEDMORE (-EAGAIN) means the ADM wants the next part of the
-	 * parameter set: keep sending the remaining chunks.
-	 */
-	if (ctx->ret == -EAGAIN)
-		return 0;
 	return ctx->ret;
 }
 
@@ -1531,8 +1524,6 @@ int q6adm_matrix_map(struct device *dev, int path,
 		}
 
 		copps_list[i] = copp->id;
-		adm_send_cal(adm, port_idx, copp_idx, copp->path,
-			     copp->app_type, copp->acdb_id, copp->rate);
 		kref_put(&copp->refcount, q6adm_free_copp);
 	}
 
@@ -1564,6 +1555,25 @@ int q6adm_matrix_map(struct device *dev, int path,
 fail_cmd:
 	mutex_unlock(&adm->lock);
 	kfree(pkt);
+
+	/*
+	 * Stock sends the audproc/persistent/audvol PP calibration only
+	 * after the ADM acknowledged the routing. Sending it before the
+	 * matrix map is set up makes the ADM reject the parameter set.
+	 */
+	if (ret >= 0) {
+		for (i = 0; i < payload_map.num_copps; i++) {
+			copp = q6adm_find_copp(adm, payload_map.port_id[i],
+					       payload_map.copp_idx[i]);
+			if (!copp)
+				continue;
+			adm_send_cal(adm, payload_map.port_id[i],
+				     payload_map.copp_idx[i], copp->path,
+				     copp->app_type, copp->acdb_id, copp->rate);
+			kref_put(&copp->refcount, q6adm_free_copp);
+		}
+	}
+
 	return ret;
 }
 EXPORT_SYMBOL_GPL(q6adm_matrix_map);

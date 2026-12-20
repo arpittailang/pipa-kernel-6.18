@@ -2499,3 +2499,23 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
 
 
 
+
+## P618-109 (PP calibration after matrix map; ENEEDMORE is an error)
+
+- Evidence (stock vs port, packet level): DEVICE_OPEN_V8 (0x1036a) and
+  SET_PP_PARAMS_V5 (0x10328) packets are byte-identical to stock (same hdr
+  layout, mem_hdr at 0x14/0x18/0x1c, payload_size at 0x20, data at 0x24).
+  Two behavioral differences: stock sends the audproc/persistent/audvol PP
+  calibration from adm_matrix_map only AFTER MATRIX_MAP_ROUTINGS is
+  acknowledged, and stock maps ADSP status 0x12 (ENEEDMORE) to -ENODATA
+  without retrying. The port sent cal before the routing and treated 0x12
+  as "send more".
+- Change (single): q6adm_matrix_map sends the PP calibration after a
+  successful matrix map response (outside adm->lock); ENEEDMORE maps to
+  -ENODATA and the chunked debugfs sender stops on it.
+- Hypothesis: the ADM rejects PP params sent before the stream routing
+  exists; with the routing in place the DAP set is accepted.
+- Prediction: during playback no ENEEDMORE for the DAP packet, and
+  toggling Dolby changes the sound.
+- Falsification: ENEEDMORE persists after the ack, or a wedge appears.
+- Result: pending flash.
