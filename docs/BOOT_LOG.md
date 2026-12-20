@@ -2435,3 +2435,35 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
 - Result: PENDING (build via CI).
 
 
+## P618-103 (in-band vs shared-memory) - result
+
+- On b57bed712 (with the P618-104 close fix) and a live tinyplay COPP:
+  `echo "56 0 1132 2048 0 0 1" > /sys/kernel/debug/adm_pp_send`
+  -> map regions answered (0x10323, handle 0xb1057aa8), then
+  `ADM copp cmd timedout (opcode 0x10328 rsp 0x0)` and the ADM latched.
+  The DSP kept a loud beep playing and the tablet hung; owner moved it to
+  fastboot and it was rebooted.
+- Conclusion: the 1132-byte block that answers ENEEDMORE in band wedges the
+  ADM when it goes through the shared-memory path. The payload is not the
+  problem; the shared-memory path (handle/address/pool, or the ADM's read of
+  that region) is. No further shared-memory sends until that is explained.
+- Also from this boot: the close fix is in place and there was no refcount
+  warning (only the PP timeout latch).
+
+## P618-105 (keep sending in-band chunks after ENEEDMORE)
+
+- Motivation: the ADM answers ENEEDMORE (0x12) for in-band PP packets and
+  never wedges there. That status is literally "operation needs more data",
+  so the ADM may accumulate a multi-packet parameter set.
+- Change (single): q6adm_apr_send_copp_pkt reports copp status 0x12 as
+  -EAGAIN (not -EINVAL), and the in-band chunk loop of adm_pp_send keeps
+  sending the remaining chunks on -EAGAIN; any other error still stops it.
+- Hypothesis: the DAP block is delivered as a sequence of in-band packets
+  and the ADM returns 0 (or a non-ENEEDMORE error) when the set is complete.
+- Prediction: `echo "56 0 4624 3584" > adm_pp_send` sends all records in two
+  packets; the final response is not ENEEDMORE, no wedge, ADM stays alive.
+- Falsification: every packet returns ENEEDMORE, or a wedge appears.
+- Result: PENDING (build via CI).
+
+
+
