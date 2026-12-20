@@ -55,14 +55,16 @@ build_hidl_gen() {
              -not -path '*/c2hal/*' -not -path '*/hidl2aidl/*' \
              -not -path '*/lint/*' -not -path '*/metadata/*' \
              -not -name 'test*' | sort)
-    # Host-compatibility stubs: liblog and bionic-only helpers.
+    # Host liblog (its Linux build is plain C++ + syscalls).
+    while IFS= read -r f; do
+        srcs+=("$f")
+    done < <(find "$AOSP/logging/liblog" -maxdepth 1 -name '*.cpp' \
+             -not -name '*test*' | sort)
+    # Host-compatibility stub: bionic's strerror_r flavor.
     cat > "$obj/compat.cpp" <<'EOF'
 #include <cerrno>
 #include <cstring>
-extern "C" {
-void __android_log_call_aborter(const char *) {}
-void __android_log_set_default_tag(const char *) {}
-int posix_strerror_r(int errnum, char *buf, size_t buflen) {
+extern "C" int posix_strerror_r(int errnum, char *buf, size_t buflen) {
     const char *s = strerror(errnum);
     if (!s) return EINVAL;
     if (strlen(s) >= buflen) {
@@ -74,7 +76,6 @@ int posix_strerror_r(int errnum, char *buf, size_t buflen) {
     }
     strcpy(buf, s);
     return 0;
-}
 }
 EOF
     srcs+=("$obj/compat.cpp")
