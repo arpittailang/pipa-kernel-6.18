@@ -44,19 +44,88 @@ In file included from /usr/include/c++/15/memory:83,
 /usr/include/c++/15/bits/shared_ptr_atomic.h:246:5: note: ‘std::atomic_exchange’ declared here
   246 |     atomic_exchange(__shared_ptr<_Tp, _Lp>* __p, __shared_ptr<_Tp, _Lp> __r)
       |     ^~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:35:10: fatal error: private/android_filesystem_config.h: No such file or directory
-   35 | #include <private/android_filesystem_config.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:38:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logger.h:29:3: error: ‘atomic_int’ does not name a type
+   29 |   atomic_int fd;
+      |   ^~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:110:3: error: ‘atomic_int’ does not name a type
+  110 |   atomic_int sock_ = kUninitialized;
+      |   ^~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp: In member function ‘void LogdSocket::Reconnect()’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:52:34: error: ‘sock_’ was not declared in this scope; did you mean ‘sock’?
+   52 |   void Reconnect() { LogdConnect(sock_); }
+      |                                  ^~~~~
+      |                                  sock
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp: In member function ‘void LogdSocket::Close()’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:58:9: error: ‘sock_’ was not declared in this scope; did you mean ‘sock’?
+   58 |     if (sock_ != kUninitialized) {
+      |         ^~~~~
+      |         sock
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:61:5: error: ‘sock_’ was not declared in this scope; did you mean ‘sock’?
+   61 |     sock_ = kUninitialized;
+      |     ^~~~~
+      |     sock
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp: In member function ‘int LogdSocket::sock()’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:66:12: error: ‘sock_’ was not declared in this scope; did you mean ‘sock’?
+   66 |     return sock_;
+      |            ^~~~~
+      |            sock
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp: In member function ‘void LogdSocket::GetSocket()’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:87:9: error: ‘sock_’ was not declared in this scope; did you mean ‘sock’?
+   87 |     if (sock_ != kUninitialized) {
+      |         ^~~~~
+      |         sock
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:103:10: error: ‘sock_’ was not declared in this scope; did you mean ‘sock’?
+  103 |     if (!sock_.compare_exchange_strong(uninitialized_value, new_socket)) {
+      |          ^~~~~
+      |          sock
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp: In function ‘int LogdWrite(log_id_t, const timespec*, const iovec*, size_t)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:125:10: error: ‘atomic_int’ does not name a type
+  125 |   static atomic_int dropped;
+      |          ^~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:151:48: error: ‘dropped’ was not declared in this scope
+  151 |   int32_t snapshot = atomic_exchange_explicit(&dropped, 0, memory_order_relaxed);
+      |                                                ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:151:60: error: ‘memory_order_relaxed’ was not declared in this scope; did you mean ‘std::memory_order_relaxed’?
+  151 |   int32_t snapshot = atomic_exchange_explicit(&dropped, 0, memory_order_relaxed);
+      |                                                            ^~~~~~~~~~~~~~~~~~~~
+      |                                                            std::memory_order_relaxed
+In file included from /usr/include/c++/15/atomic:52,
+                 from <command-line>:
+/usr/include/c++/15/bits/atomic_base.h:75:33: note: ‘std::memory_order_relaxed’ declared here
+   75 |   inline constexpr memory_order memory_order_relaxed = memory_order::relaxed;
+      |                                 ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:151:22: error: ‘atomic_exchange_explicit’ was not declared in this scope; did you mean ‘std::atomic_exchange_explicit’?
+  151 |   int32_t snapshot = atomic_exchange_explicit(&dropped, 0, memory_order_relaxed);
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~
+      |                      std::atomic_exchange_explicit
+In file included from /usr/include/c++/15/memory:83,
+                 from <command-line>:
+/usr/include/c++/15/bits/shared_ptr_atomic.h:234:5: note: ‘std::atomic_exchange_explicit’ declared here
+  234 |     atomic_exchange_explicit(__shared_ptr<_Tp, _Lp>* __p,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:157:25: error: ‘LIBLOG_LOG_TAG’ was not declared in this scope
+  157 |     buffer.header.tag = LIBLOG_LOG_TAG;
+      |                         ^~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:166:7: error: ‘atomic_fetch_add_explicit’ was not declared in this scope; did you mean ‘std::atomic_fetch_add_explicit’?
+  166 |       atomic_fetch_add_explicit(&dropped, snapshot, memory_order_relaxed);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |       std::atomic_fetch_add_explicit
+/usr/include/c++/15/atomic:1509:5: note: ‘std::atomic_fetch_add_explicit’ declared here
+ 1509 |     atomic_fetch_add_explicit(volatile atomic<_ITp>* __a,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:201:5: error: ‘atomic_fetch_add_explicit’ was not declared in this scope; did you mean ‘std::atomic_fetch_add_explicit’?
+  201 |     atomic_fetch_add_explicit(&dropped, 1, memory_order_relaxed);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |     std::atomic_fetch_add_explicit
+/usr/include/c++/15/atomic:1509:5: note: ‘std::atomic_fetch_add_explicit’ declared here
+ 1509 |     atomic_fetch_add_explicit(volatile atomic<_ITp>* __a,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logger_read.cpp:32:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logger.h:29:3: error: ‘atomic_int’ does not name a type
    29 |   atomic_int fd;
       |   ^~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logger_write.cpp:36:10: fatal error: private/android_filesystem_config.h: No such file or directory
-   36 | #include <private/android_filesystem_config.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logprint.cpp:36:10: fatal error: cutils/list.h: No such file or directory
-   36 | #include <cutils/list.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logger_write.cpp:41:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logger.h:29:3: error: ‘atomic_int’ does not name a type
+   29 |   atomic_int fd;
+      |   ^~~~~~~~~~
