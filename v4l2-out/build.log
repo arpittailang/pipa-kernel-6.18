@@ -5,16 +5,18 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/a
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/bufferqueue/2.0/IGraphicBufferProducer.h:4:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/bufferqueue/2.0/IProducerListener.h:4:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hidl/base/1.0/IBase.h:4:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hidl/base/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hidl/base/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/Common.cpp:5:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
@@ -116,24 +118,27 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4
 4 errors generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoTypes.cpp:8:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentCommon.cpp:8:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2ComponentCommon.h:8:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentFactory.cpp:8:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2ComponentFactory.h:13:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentStore.cpp:18:10: fatal error: 'media/stagefright/foundation/MediaDefs.h' file not found
    18 | #include <media/stagefright/foundation/MediaDefs.h>
@@ -145,9 +150,10 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h:15:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
@@ -160,34 +166,38 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h:26:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DevicePoller.cpp:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h:26:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2EncodeComponent.cpp:8:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2EncodeComponent.h:8:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/EncodeComponent.h:27:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Encoder.cpp:8:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Encoder.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/ComponentStore.cpp:8:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/ComponentStore.h:13:10: fatal error: 'android-base/thread_annotations.h' file not found
@@ -199,53 +209,60 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h:15:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/DecodeInterface.cpp:8:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h:15:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:9:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/EncodeComponent.h:27:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeInterface.cpp:8:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/EncodeInterface.h:17:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/VideoDecoder.cpp:5:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/VideoDecoder.h:13:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/VideoEncoder.cpp:5:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/VideoEncoder.h:15:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/VideoFramePool.cpp:8:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/VideoFramePool.h:20:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
-    4 | #include <hidl/HidlSupport.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:5:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libhidl/base/include/hidl/MQDescriptor.h:23:10: fatal error: 'fmq/MQDescriptorBase.h' file not found
+   23 | #include <fmq/MQDescriptorBase.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
