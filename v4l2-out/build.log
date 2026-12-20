@@ -14,9 +14,3 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/l
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-obj/compat.cpp:6:32: error: ‘android_log_aborter_t’ was not declared in this scope
     6 | void __android_log_set_aborter(android_log_aborter_t) {}
       |                                ^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-obj/compat.cpp:9:5: error: conflicting declaration of C function ‘int __android_log_write_log_message(log_message*)’
-    9 | int __android_log_write_log_message(struct log_message *) { return 0; }
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/android/log.h:257:6: note: previous declaration ‘void __android_log_write_log_message(__android_log_message*)’
-  257 | void __android_log_write_log_message(struct __android_log_message* log_message) __INTRODUCED_IN(30);
-      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
