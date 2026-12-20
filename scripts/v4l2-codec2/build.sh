@@ -107,20 +107,24 @@ EOF
 }
 
 generate_hidl_headers() {
-    local stage="$OUT/hidl-stage" pkg base_root
+    local stage="$OUT/hidl-stage" pkg d
     mkdir -p "$stage" "$HIDL_INC"
     for pkg in graphics/common/1.0 graphics/common/1.1 graphics/common/1.2 \
-               graphics/bufferqueue/2.0 media/c2/1.0 media/c2/1.2; do
+               graphics/bufferqueue/2.0 media/c2/1.0 media/c2/1.2 \
+               media/bufferpool/2.0; do
         mkdir -p "$stage/$(dirname "$pkg")"
         ln -sfn "$AOSP/interfaces/$pkg" "$stage/$pkg"
     done
-    base_root=$(dirname "$(dirname "$(find "$AOSP/libhidl" \
-        -path '*base/1.0/types.hal' | head -1)")")
-    ln -sfn "$base_root" "$stage/base"
-    for pkg in android.hidl.base@1.0 android.hardware.graphics.common@1.0 \
+    for pkg in base safe_union; do
+        d=$(find "$AOSP/libhidl" -path "*/$pkg/1.0/types.hal" | head -1)
+        [ -n "$d" ] && ln -sfn "$(dirname "$(dirname "$d")")" "$stage/$pkg"
+    done
+    for pkg in android.hidl.base@1.0 android.hidl.safe_union@1.0 \
+               android.hardware.graphics.common@1.0 \
                android.hardware.graphics.common@1.1 \
                android.hardware.graphics.common@1.2 \
                android.hardware.graphics.bufferqueue@2.0 \
+               android.hardware.media.bufferpool@2.0 \
                android.hardware.media.c2@1.0 android.hardware.media.c2@1.2; do
         "$HIDL_GEN_BIN" -o "$HIDL_INC" -Lc++-headers \
             -randroid.hidl:"$stage" -randroid.hardware:"$stage" "$pkg"
