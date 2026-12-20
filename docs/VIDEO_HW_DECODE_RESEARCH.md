@@ -292,3 +292,30 @@ libcodec2_hidl_plugin, which has to be built from source.
 - The next run will surface the first real compile errors of the draft build
   script; fix them iteratively from the published build.log.
 
+### Build iterations log (do not repeat these)
+
+All builds run in GitHub Actions `v4l2_codec2 build`; the failure log is
+published to `v4l2-output:v4l2-out/build.log`. Each row is one CI run.
+
+| symptom | cause | fix |
+| --- | --- | --- |
+| `Permission denied` on the scripts | Windows checkout lost the +x bit | invoke via `bash`, `git update-index --chmod=+x` |
+| `SimpleC2Interface.h` missing | it lives in `frameworks/av/media/codec2/components/base/include` | add that include dir |
+| `math/HashCombine.h` missing | `frameworks/native/libs/math/include` | add include dir |
+| `log/log.h` missing | we cloned `system/logging`, so it is `logging/liblog/include` | fix include path |
+| `android/hardware/graphics/common/1.0/types.h` missing | hardware/interfaces ships only `.hal`; C++ headers are generated | build hidl-gen and generate headers |
+| `nativebase/nativebase.h`, `media/stagefright/foundation/*`, `android-base/unique_fd.h` missing | more AOSP include roots | add `native/libs/nativebase/include`, `av/media/libstagefright/include`, `core/libbase/include` |
+| host `hidl-gen` build: `gtest`, fuzzer, benchmark, windows sources | `libbase/*.cpp` glob pulled non-library files | explicit source allowlist (skip tests/fuzzer/benchmark/utf8) |
+| host `hidl-gen` build: `string_view::starts_with` | AOSP libbase needs C++20 | `-std=c++20` for the host tool |
+| host `hidl-gen` build: `std::optional`, `std::find`, `strlen`, `atomic_int` | AOSP relies on transitive includes from libc++ | force-include `algorithm cstdint cstring memory optional string vector atomic stdatomic.h` |
+| host `hidl-gen` build: `__builtin_available` unknown | clang-only builtin used by libbase | `-D'__builtin_available(...)=1'` |
+| host `hidl-gen` link: `FQName`, `StringHelper` undefined | their .cpp files are in `utils/`, not the root | compile all hidl-gen sources recursively |
+| host `hidl-gen` link: `parseFile`, `parseExpression` undefined | they are defined in the *c2hal* lexer | compile only hidl-gen sources, exclude `c2hal/`, `hidl2aidl/`, `lint/`, `metadata/` |
+| host `hidl-gen` link: `__android_log_*`, `posix_strerror_r` undefined | host liblog is Android-specific | local compat stubs in `compat.cpp` with the exact prototypes from `android/log.h` |
+| hidl-gen runtime: `android.hidl.base@1.0` path `/base/1.0` not found | staging symlink pointed one level too deep | `stage/base -> libhidl/.../transport/base` |
+| hidl-gen runtime: bufferqueue imports `graphics.common@1.2` | not staged | stage and generate `graphics.common@1.2` before bufferqueue |
+
+Current state: the host `hidl-gen` compiles and runs in CI; the remaining
+work is generating the header set and then compiling
+`libc2plugin_store.so` itself.
+
