@@ -20,9 +20,3 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/l
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/android/log.h:257:6: note: previous declaration ‘void __android_log_write_log_message(__android_log_message*)’
   257 | void __android_log_write_log_message(struct __android_log_message* log_message) __INTRODUCED_IN(30);
       |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-obj/compat.cpp:11:6: error: conflicting declaration of C function ‘void __android_log_set_minimum_priority(int)’
-   11 | void __android_log_set_minimum_priority(int) {}
-      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/android/log.h:385:9: note: previous declaration ‘int32_t __android_log_set_minimum_priority(int32_t)’
-  385 | int32_t __android_log_set_minimum_priority(int32_t priority) __INTRODUCED_IN(30);
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
