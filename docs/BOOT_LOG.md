@@ -2399,3 +2399,39 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
 - Falsification: no difference between the two modes.
 - Result: PENDING (build via CI).
 
+
+## P618-102 (q6adm kref fix) - result
+
+- Built 613f65e74, flashed, booted. The refcount warning is gone (PASS on
+  that), but the change broke COPP close: on the first playback the close
+  command (0x10327) got no delivered response and the ADM latched dead
+  ("ADM latched dead after copp cmd (status -110)", ~10 s after the COPP
+  open; "Failed to close copp -110"). After that every ADM command in the
+  boot returns -ENODEV, including the mem-mode PP trigger.
+- Cause: q6adm_free_copp() sends the close while its own refcount is
+  already 0. The callback's kref_get_unless_zero() refuses that copp, so
+  its close response can never wake the waiter. The old kref_get()
+  resurrected it (which delivered the response but caused the
+  underflow/UAF warning).
+- So the UAF and the close delivery need different mechanisms, see
+  P618-104.
+
+## P618-104 (deliver basic ADM responses under the list lock)
+
+- Change (single): the APR_BASIC_RSP_RESULT path in q6adm_callback no
+  longer looks the copp up with a reference. q6adm_signal_copp() walks
+  copps_list under copps_list_lock, copies the result into the copp, sets
+  result_ready and wakes its wait queue, then unlocks. The entry cannot be
+  freed while it is touched because q6adm_free_copp() removes it from the
+  list under the same lock only after its close has completed.
+- The kref_get_unless_zero() in q6adm_find_copp()/find_matching_copp()
+  stays for callers that really need to keep a copp.
+- Hypothesis: close responses are delivered without reviving a dying
+  copp, so no latch and no refcount warning.
+- Prediction: playback open/close cycles no longer latch the ADM; dmesg
+  has no refcount warning; the mem-mode PP trigger then runs on a live
+  ADM.
+- Falsification: a close still times out, or the warning returns.
+- Result: PENDING (build via CI).
+
+
