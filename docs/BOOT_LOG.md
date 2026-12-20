@@ -2629,3 +2629,22 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   restored single-fragment configuration boots and serves 11 components
   again.
 
+
+## P618-112 (v4l2 store: BLOB poolmask works around the ion usage mapper)
+
+- Evidence: with the v4l2 store holding the HIDL default instance, the
+  platform ion allocator installs a usage mapper from the store
+  (C2Store.cpp). Our store answered querySupportedValues_sm (verified in
+  logcat with an instrumented build) but config_sm was never reached, and
+  every linear allocation failed. The vendor allocator shim is provably
+  unused.
+- Fix (property, no rebuild): set debug.stagefright.c2-poolmask=0xfc0000,
+  the v4l2 documented mask for BLOB linear allocation. The BLOB allocator
+  has no ion usage mapper, so the broken round trip is bypassed. Result:
+  input block pool created with allocatorID 19 (BLOB) and the decoder
+  starts; the local AVC test video plays with the v4l2 store active.
+  Persisted in the module's service.sh.
+- Still open: no c2.v4l2 component has been instantiated by the framework
+  yet (ExoPlayer keeps selecting c2.android.*); 4K VP9 through
+  c2.v4l2.vp9.decoder is unverified.
+
