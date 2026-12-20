@@ -265,6 +265,8 @@ LIBCXX_FLAGS=(
     -nostdinc++
     -isystem "$AOSP/libcxx/include"
     -isystem "$AOSP/libcxxabi/include"
+    # ui/Rect.h uses std::round without including <cmath>.
+    -include cmath
 )
 
 # No libc++ in DT_NEEDED: the store is a plugin loaded by the codec2 service,
