@@ -1,0 +1,47 @@
+diff --git a/components/DecodeComponent.cpp b/components/DecodeComponent.cpp
+index d8e6e2f..a944c6b 100644
+--- a/components/DecodeComponent.cpp
++++ b/components/DecodeComponent.cpp
+@@ -11,6 +11,7 @@
+ #include <inttypes.h>
+ #include <linux/videodev2.h>
+ #include <stdint.h>
++#include <cstring>
+ 
+ #include <memory>
+ 
+@@ -20,7 +21,10 @@
+ #include <SimpleC2Interface.h>
+ #include <base/bind.h>
+ #include <base/callback_helpers.h>
++#include <base/message_loop/message_loop.h>
+ #include <base/strings/stringprintf.h>
++#include <base/synchronization/lock.h>
++#include <base/synchronization/waitable_event.h>
+ #include <base/time/time.h>
+ #include <cutils/properties.h>
+ #include <log/log.h>
+@@ -168,6 +172,23 @@ c2_status_t DecodeComponent::start() {
+     }
+     mDecoderTaskRunner = mDecoderThread.task_runner();
+     ALOGI("%s: runner=%p", __func__, mDecoderTaskRunner.get());
++    if (!mDecoderTaskRunner) {
++        // Diagnostic: dump the Thread object to locate the real field offsets.
++        const uint8_t* p = reinterpret_cast<const uint8_t*>(&mDecoderThread);
++        ALOGI("%s: sizes Thread=%zu MessageLoop=%zu WaitableEvent=%zu Lock=%zu",
++              __func__, sizeof(::base::Thread), sizeof(::base::MessageLoop),
++              sizeof(::base::WaitableEvent), sizeof(::base::Lock));
++        ALOGI("%s: &thread=%p &runner=%p tid=%d", __func__, p, &mDecoderTaskRunner,
++              (int)mDecoderThread.GetThreadId());
++        for (size_t i = 0; i < sizeof(::base::Thread); i += 16) {
++            uint64_t a = 0, b = 0;
++            memcpy(&a, p + i, 8);
++            memcpy(&b, p + i + 8, 8);
++            ALOGI("%s: +%03zx: %016llx %016llx", __func__, i,
++                  (unsigned long long)a, (unsigned long long)b);
++        }
++        return C2_CORRUPTED;
++    }
+     mWeakThis = mWeakThisFactory.GetWeakPtr();
+ 
+     c2_status_t status = C2_CORRUPTED;
