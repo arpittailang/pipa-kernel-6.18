@@ -1,7 +1,7 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-while importing android.hardware.media.bufferpool@2.0::BufferStatusMessage at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/types.hal:19.8-65.
-ERROR: Unable to import 'android.hardware.media.bufferpool@2.0::BufferStatusMessage' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/types.hal:19.8-65
-while importing android.hidl.safe_union@1.0::Monostate at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/types.hal:20.8-45.
-ERROR: Unable to import 'android.hidl.safe_union@1.0::Monostate' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/types.hal:20.8-45
+while importing android.hardware.graphics.bufferqueue@1.0::IGraphicBufferProducer at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/IComponent.hal:19.8-72.
+ERROR: Unable to import 'android.hardware.graphics.bufferqueue@1.0::IGraphicBufferProducer' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/IComponent.hal:19.8-72
+while importing android.hardware.media.omx@1.0::IGraphicBufferSource at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/IComponent.hal:21.8-59.
+ERROR: Unable to import 'android.hardware.media.omx@1.0::IGraphicBufferSource' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/IComponent.hal:21.8-59
 ERROR: Could not parse android.hardware.media.c2@1.0::types. Aborting.
