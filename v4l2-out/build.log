@@ -1,682 +1,5 @@
-== run 50664927582 for 84d9eb950b4ebd76ba6e26b8ec167556ed4859b5 ==
-itwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1055 |                 kParamIndexDelay | C2Param::CoreIndex::IS_REQUEST_FLAG>
-      |                 ~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1594:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1594 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(EncryptionInfo, subsamples)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1618:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1618 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(EncryptionVector, vectors)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1928:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1928 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(ColorInfo, locations)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:2121:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 2121 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(HdrDynamicMetadata, data)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:2376:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 2376 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(TemporalLayering, bitrateRatios)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:2765:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 2765 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(StoreDmaBufUsage, heapName)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:2978:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 2978 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(TunneledMode, syncId)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:572:31: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  572 |                 T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Index::DIR_UNDEFINED> {
-      |                 ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:110:25: note: in instantiation of template class 'C2StreamParam<C2Info, C2HdrStaticMetadataStruct, 6154>' requested here
-  110 |         std::shared_ptr<C2StreamHdrStaticMetadataInfo::input> *staticInfo,
-      |                         ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:657:29: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  657 |               T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Index::DIR_UNDEFINED> {
-      |               ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:111:25: note: in instantiation of template class 'C2StreamParam<C2Info, C2HdrDynamicMetadataStruct, 6163>' requested here
-  111 |         std::shared_ptr<C2StreamHdrDynamicMetadataInfo::input> *dynamicInfo);
-      |                         ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:361:60: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  361 |         public _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Type::DIR_GLOBAL> {
-      |                                              ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:262:21: note: in instantiation of template class 'C2GlobalParam<C2Info, android::C2Hal_Range, 0>' requested here
-  262 |     C2Hal_RangeInfo dRangeInfo;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:361:60: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  361 |         public _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Type::DIR_GLOBAL> {
-      |                                              ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:295:20: note: in instantiation of template class 'C2GlobalParam<C2Info, android::C2Hal_Rect, 1>' requested here
-  295 |     C2Hal_RectInfo dRectInfo;
-      |                    ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:572:31: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  572 |                 T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Index::DIR_UNDEFINED> {
-      |                 ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:66:36: note: in instantiation of template class 'C2StreamParam<C2Info, C2SimpleValueStruct<unsigned int>, 16391>' requested here
-   66 |     mConfigUpdate.emplace_back(new C2StreamDataSpaceInfo::input(0u, dataspace));
-      |                                    ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:596:35: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  596 |                     T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Type::DIR_INPUT> {
-      |                     ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:66:36: note: in instantiation of member class 'C2StreamParam<C2Info, C2SimpleValueStruct<unsigned int>, 16391>::input' requested here
-   66 |     mConfigUpdate.emplace_back(new C2StreamDataSpaceInfo::input(0u, dataspace));
-      |                                    ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:572:31: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  572 |                 T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Index::DIR_UNDEFINED> {
-      |                 ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:71:21: note: in instantiation of template class 'C2StreamParam<C2Info, C2ColorAspectsStruct, 6153>' requested here
-   71 |     std::unique_ptr<C2StreamColorAspectsInfo::input> colorAspects =
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:26:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/BufferTypes.h:20:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:30:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2AllocatorGralloc.h:23:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:596:35: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  596 |                     T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Type::DIR_INPUT> {
-      |                     ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/core/libutils/include/utils/RefBase.h:823:42: note: in instantiation of member class 'C2StreamParam<C2Info, C2ColorAspectsStruct, 6153>::input' requested here
-  823 | struct is_complete_type<T, decltype(void(sizeof(T)))> : std::true_type {};
-      |                                          ^
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/core/libutils/include/utils/RefBase.h:844:53: note: during template argument deduction for class template partial specialization 'is_complete_type<T, decltype(void(sizeof(T)))>' [with T = C2StreamParam<C2Info, C2ColorAspectsStruct, 6153>::input]
-  844 |           typename std::enable_if<libutilsinternal::is_complete_type<T>::value, bool>::value = true,
-      |                                                     ^
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/core/libutils/include/utils/RefBase.h:844:53: note: in instantiation of template class 'libutilsinternal::is_complete_type<C2StreamParam<C2Info, C2ColorAspectsStruct, 6153>::input>' requested here
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/core/libutils/include/utils/RefBase.h:846:15: note: while substituting prior template arguments into non-type template parameter [with T = C2StreamColorAspectsInfo::input, Args = <unsigned int>]
-  846 | unique_ptr<T> make_unique(Args...) {  // SEE COMMENT ABOVE.
-      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  847 |     static_assert(!std::is_base_of<android::RefBase, T>::value, "Must use RefBase with sp<>");
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  848 | }
-      | ~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/FrameQueueThread.cpp:72:9: note: while substituting deduced template arguments into function template 'make_unique' [with T = C2StreamColorAspectsInfo::input, Args = <unsigned int>, $2 = (no value), $3 = (no value)]
-   72 |         std::make_unique<C2StreamColorAspectsInfo::input>(0u);
-      |         ^
-19 warnings generated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:21:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Component.h:31:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Work.h:21:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Buffer.h:21:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2BufferBase.h:78:40: warning: bitwise operation between different enumeration types ('C2MemoryUsage::read_t' and 'C2MemoryUsage::write_t') is deprecated [-Wdeprecated-enum-enum-conversion]
-   78 |         PLATFORM_MASK     = ~(CPU_READ | CPU_WRITE | READ_PROTECTED | WRITE_PROTECTED),
-      |                               ~~~~~~~~ ^ ~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1002:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1002 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(SupplementalData, data)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1049:63: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1049 | typedef C2PortParam<C2Tuning, C2Uint32Value, kParamIndexDelay | C2Param::CoreIndex::IS_REQUEST_FLAG>
-      |                                              ~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1055:34: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1055 |                 kParamIndexDelay | C2Param::CoreIndex::IS_REQUEST_FLAG>
-      |                 ~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1594:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1594 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(EncryptionInfo, subsamples)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1618:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1618 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(EncryptionVector, vectors)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:1928:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 1928 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(ColorInfo, locations)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:2121:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 2121 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(HdrDynamicMetadata, data)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:2376:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 2376 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(TemporalLayering, bitrateRatios)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:2765:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 2765 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(StoreDmaBufUsage, heapName)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:2978:5: warning: bitwise operation between different enumeration types ('(anonymous namespace)::C2ParamIndexKind' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:160:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
- 2978 |     DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(TunneledMode, syncId)
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1458:31: note: expanded from macro 'DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1457 |     _DEFINE_AND_DESCRIBE_FLEX_C2STRUCT( \
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 1458 |             name, flexMember, DEFINE_FLEX_C2STRUCT, __C2_GENERATE_GLOBAL_VARS__)
-      |             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1487:59: note: expanded from macro '_DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1487 |     __DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(name, flexMember, defineMacro, enabled)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1489:69: note: expanded from macro '__DEFINE_AND_DESCRIBE_FLEX_C2STRUCT'
- 1489 |     ___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT##enabled(name, flexMember, defineMacro)
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1491:5: note: expanded from macro '___DEFINE_AND_DESCRIBE_FLEX_C2STRUCT__C2_GENERATE_GLOBAL_VARS__'
- 1491 |     defineMacro(name, flexMember) } C2_PACK; namespace {
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:1324:54: note: expanded from macro 'DEFINE_FLEX_C2STRUCT'
- 1324 |     enum : uint32_t { CORE_INDEX = kParamIndex##name | C2Param::CoreIndex::IS_FLEX_FLAG }; \
-      |                                    ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:572:31: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  572 |                 T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Index::DIR_UNDEFINED> {
-      |                 ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:235:36: note: in instantiation of template class 'C2StreamParam<C2Info, C2PictureSizeStruct, 6156>' requested here
-  235 |             C2InterfaceHelper::C2P<C2StreamBlockSizeInfo::output> &me) {
-      |                                    ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:572:31: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  572 |                 T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Index::DIR_UNDEFINED> {
-      |                 ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:246:36: note: in instantiation of template class 'C2StreamParam<C2Info, C2SimpleValueStruct<unsigned int>, 6157>' requested here
-  246 |             C2InterfaceHelper::C2P<C2StreamBlockCountInfo::output> &me) {
-      |                                    ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:572:31: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  572 |                 T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Index::DIR_UNDEFINED> {
-      |                 ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:256:21: note: in instantiation of template class 'C2StreamParam<C2Info, C2SimpleValueStruct<unsigned int>, 6146>' requested here
-  256 |     std::shared_ptr<C2StreamPixelFormatInfo::output> mPixelFormat;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:572:31: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  572 |                 T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Index::DIR_UNDEFINED> {
-      |                 ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:257:21: note: in instantiation of template class 'C2StreamParam<C2Tuning, C2SimpleValueStruct<unsigned long>, 2076>' requested here
-  257 |     std::shared_ptr<C2StreamUsageTuning::output> mUsage;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:572:31: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  572 |                 T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Index::DIR_UNDEFINED> {
-      |                 ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:258:21: note: in instantiation of template class 'C2StreamParam<C2Info, C2SimpleValueStruct<unsigned int>, 16391>' requested here
-  258 |     std::shared_ptr<C2StreamDataSpaceInfo::output> mDataspace;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:428:61: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  428 |         private _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_UNDEFINED> {
-      |                                               ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:261:21: note: in instantiation of template class 'C2PortParam<C2Tuning, C2SimpleValueStruct<float>, 16400>' requested here
-  261 |     std::shared_ptr<C2PortMinFrameRateTuning::output> mMinFps;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:428:61: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  428 |         private _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_UNDEFINED> {
-      |                                               ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:262:21: note: in instantiation of template class 'C2PortParam<C2Tuning, C2SimpleValueStruct<float>, 8194>' requested here
-  262 |     std::shared_ptr<C2PortMaxFrameRateTuning::output> mMaxFps;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:428:61: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  428 |         private _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_UNDEFINED> {
-      |                                               ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:263:21: note: in instantiation of template class 'C2PortParam<C2Tuning, C2SimpleValueStruct<float>, 16414>' requested here
-  263 |     std::shared_ptr<C2PortCaptureFrameRateTuning::output> mCaptureFps;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:572:31: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  572 |                 T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Index::DIR_UNDEFINED> {
-      |                 ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:264:21: note: in instantiation of template class 'C2StreamParam<C2Info, C2SimpleValueStruct<float>, 8192>' requested here
-  264 |     std::shared_ptr<C2StreamFrameRateInfo::output> mCodedFps;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:428:61: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  428 |         private _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_UNDEFINED> {
-      |                                               ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:267:21: note: in instantiation of template class 'C2PortParam<C2Tuning, C2TimedControlStruct, 16396>' requested here
-  267 |     std::shared_ptr<C2PortSuspendTimestampTuning::output> mSuspended;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:428:61: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  428 |         private _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_UNDEFINED> {
-      |                                               ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:268:21: note: in instantiation of template class 'C2PortParam<C2Tuning, C2TimedControlStruct, 16397>' requested here
-  268 |     std::shared_ptr<C2PortResumeTimestampTuning::output> mResumed;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:428:61: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  428 |         private _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_UNDEFINED> {
-      |                                               ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:269:21: note: in instantiation of template class 'C2PortParam<C2Tuning, C2TimedControlStruct, 16395>' requested here
-  269 |     std::shared_ptr<C2PortStartTimestampTuning::output> mStarted;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:428:61: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  428 |         private _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_UNDEFINED> {
-      |                                               ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:270:21: note: in instantiation of template class 'C2PortParam<C2Tuning, C2TimedControlStruct, 16398>' requested here
-  270 |     std::shared_ptr<C2PortStopTimestampTuning::output> mStopped;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:428:61: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  428 |         private _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_UNDEFINED> {
-      |                                               ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:271:21: note: in instantiation of template class 'C2PortParam<C2Tuning, C2TimestampGapAdjustmentStruct, 16401>' requested here
-  271 |     std::shared_ptr<C2PortTimestampGapTuning::output> mGap;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:428:61: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  428 |         private _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_UNDEFINED> {
-      |                                               ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:272:21: note: in instantiation of template class 'C2PortParam<C2Tuning, C2SimpleValueStruct<long>, 16415>' requested here
-  272 |     std::shared_ptr<C2PortStopTimeOffset::output> mStopTimeOffset; // query
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:428:61: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  428 |         private _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_UNDEFINED> {
-      |                                               ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:276:21: note: in instantiation of template class 'C2PortParam<C2Tuning, C2SimpleValueStruct<unsigned long>, 2080>' requested here
-  276 |     std::shared_ptr<C2PortConfigCounterTuning::output> mInputDone;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:572:31: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  572 |                 T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Index::DIR_UNDEFINED> {
-      |                 ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:277:21: note: in instantiation of template class 'C2StreamParam<C2Info, C2SimpleValueStruct<unsigned int>, 8201>' requested here
-  277 |     std::shared_ptr<C2StreamLayerCountInfo::input> mInputDoneCount;
-      |                     ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:615:35: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  615 |                     T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Type::DIR_OUTPUT> {
-      |                     ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:56:34: note: in instantiation of member class 'C2StreamParam<C2Info, C2PictureSizeStruct, 6156>::output' requested here
-   56 |                 .withDefault(new C2StreamBlockSizeInfo::output(
-      |                                  ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:615:35: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  615 |                     T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Type::DIR_OUTPUT> {
-      |                     ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:65:34: note: in instantiation of member class 'C2StreamParam<C2Info, C2SimpleValueStruct<unsigned int>, 6157>::output' requested here
-   65 |                 .withDefault(new C2StreamBlockCountInfo::output(
-      |                                  ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:615:35: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  615 |                     T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Type::DIR_OUTPUT> {
-      |                     ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:72:34: note: in instantiation of member class 'C2StreamParam<C2Info, C2SimpleValueStruct<unsigned int>, 6146>::output' requested here
-   72 |                 .withDefault(new C2StreamPixelFormatInfo::output(
-      |                                  ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:615:35: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  615 |                     T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Type::DIR_OUTPUT> {
-      |                     ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:79:34: note: in instantiation of member class 'C2StreamParam<C2Tuning, C2SimpleValueStruct<unsigned long>, 2076>::output' requested here
-   79 |                 .withDefault(new C2StreamUsageTuning::output(0u, 0ULL))
-      |                                  ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:615:35: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  615 |                     T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Type::DIR_OUTPUT> {
-      |                     ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:85:34: note: in instantiation of member class 'C2StreamParam<C2Info, C2SimpleValueStruct<unsigned int>, 16391>::output' requested here
-   85 |                 .withDefault(new C2StreamDataSpaceInfo::output(
-      |                                  ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:460:64: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  460 |             public _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_OUTPUT> {
-      |                                                  ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:93:34: note: in instantiation of member class 'C2PortParam<C2Tuning, C2SimpleValueStruct<float>, 16400>::output' requested here
-   93 |                 .withDefault(new C2PortMinFrameRateTuning::output(0.0))
-      |                                  ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:460:64: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  460 |             public _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_OUTPUT> {
-      |                                                  ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:99:34: note: in instantiation of member class 'C2PortParam<C2Tuning, C2SimpleValueStruct<float>, 8194>::output' requested here
-   99 |                 .withDefault(new C2PortMaxFrameRateTuning::output(0.0))
-      |                                  ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:460:64: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  460 |             public _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_OUTPUT> {
-      |                                                  ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:105:34: note: in instantiation of member class 'C2PortParam<C2Tuning, C2SimpleValueStruct<float>, 16414>::output' requested here
-  105 |                 .withDefault(new C2PortCaptureFrameRateTuning::output(0.0))
-      |                                  ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:615:35: warning: bitwise operation between different enumeration types ('C2Info::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:629:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  615 |                     T::PARAM_KIND | T::Index::IS_STREAM_FLAG | T::Type::DIR_OUTPUT> {
-      |                     ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:111:34: note: in instantiation of member class 'C2StreamParam<C2Info, C2SimpleValueStruct<float>, 8192>::output' requested here
-  111 |                 .withDefault(new C2StreamFrameRateInfo::output(0u, 0.0))
-      |                                  ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:361:60: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  361 |         public _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Type::DIR_GLOBAL> {
-      |                                              ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:117:34: note: in instantiation of template class 'C2GlobalParam<C2Tuning, C2SimpleValueStruct<long>, 16399>' requested here
-  117 |                 .withDefault(new C2ComponentTimeOffsetTuning(0ULL))
-      |                                  ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:460:64: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
-  460 |             public _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_OUTPUT> {
-      |                                                  ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:123:34: note: in instantiation of member class 'C2PortParam<C2Tuning, C2TimedControlStruct, 16395>::output' requested here
-  123 |                 .withDefault(new C2PortStartTimestampTuning::output(0ULL))
-      |                                  ^
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:25:
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:23:
+== run 50665897638 for 1caaebab59d8eafd03737855560bba9777364d45 ==
+/aosp/av/media/codec2/core/include/C2Config.h:23:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2ParamDef.h:460:64: warning: bitwise operation between different enumeration types ('C2Tuning::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:618:5)' and 'C2Param::CoreIndex::(unnamed enum at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Param.h:166:9)') is deprecated [-Wdeprecated-anon-enum-enum-conversion]
   460 |             public _C2StructCheck<S, ParamIndex, T::PARAM_KIND | T::Index::DIR_OUTPUT> {
       |                                                  ~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~
@@ -1070,7 +393,28 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/a
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurface.cpp:187:18: note: in instantiation of member function 'C2InterfaceHelper::ParamBuilder<C2StreamParam<C2Info, C2SimpleValueStruct<unsigned int>, 8201>::output>::withDefault' requested here
   187 |                 .withDefault(new C2StreamLayerCountInfo::output(0u, 0))
       |                  ^
-67 warnings generated.
+67 warnings and 2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceConnection.cpp:23:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/inputsurface/FrameQueueThread.h:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BnInputSink.h:7:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSink.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceConnection.cpp:23:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/inputsurface/FrameQueueThread.h:24:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BnInputSink.h:7:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSink.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceConnection.cpp:23:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/inputsurface/FrameQueueThread.h:27:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/core/include/C2Config.h:21:
@@ -1298,7 +642,30 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/a
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceConnection.cpp:201:17: note: in instantiation of member class 'C2StreamParam<C2Info, C2HdrDynamicMetadataStruct, 6163>::input' requested here
   201 |                 &dynamicInfo);
       |                 ^
-15 warnings generated.
+15 warnings and 2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceSource.cpp:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/inputsurface/InputSurfaceSource.h:31:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/inputsurface/InputSurfaceConnection.h:19:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BnInputSink.h:7:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSink.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceSource.cpp:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/inputsurface/InputSurfaceSource.h:31:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/include/codec2/aidl/inputsurface/InputSurfaceConnection.h:19:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BnInputSink.h:7:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSink.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/aidl/inputsurface/InputSurfaceSource.cpp:1264:30: error: 'AImageReader_setMaxImages' is unavailable: introduced in Android 37
  1264 |         media_status_t err = AImageReader_setMaxImages(mImageReader, bufferCount);
       |                              ^
@@ -1329,7 +696,7 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/a
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/ndk/include/media/NdkImageReader.h:602:16: note: 'AImageReader_setDefaultBufferDataSpace' has been explicitly marked unavailable here
   602 | media_status_t AImageReader_setDefaultBufferDataSpace(
       |                ^
-5 errors generated.
+7 errors generated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/BufferTypes.cpp:21:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/BufferTypes.h:26:
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/hal/common/include/codec2/common/ParamTypes.h:28:
@@ -2269,3 +1636,759 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/a
   650 |     virtual bool simpleMap(int32_t from, C2Config::profile_t *to) = 0;
       |                  ^
 43 warnings generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/common/fmq/GrantorDescriptor.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/common/fmq/GrantorDescriptor.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/common/fmq/GrantorDescriptor.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/common/fmq/GrantorDescriptor.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/common/NativeHandle.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/common/NativeHandle.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/common/NativeHandle.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/common/NativeHandle.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/IConnection.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/IConnection.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/IConnection.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/IConnection.h:18:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/IClientManager.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/IClientManager.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/IClientManager.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/IClientManager.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/IObserver.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/IObserver.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/IObserver.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/IObserver.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/BufferStatusMessage.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/BufferStatusMessage.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/BufferStatusMessage.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/BufferStatusMessage.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/ResultStatus.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/ResultStatus.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/ResultStatus.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/ResultStatus.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/IAccessor.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/IAccessor.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/IAccessor.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/IAccessor.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/Buffer.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/Buffer.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/Buffer.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/Buffer.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/BufferInvalidationMessage.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/BufferInvalidationMessage.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/bufferpool2/BufferInvalidationMessage.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/bufferpool2/BufferInvalidationMessage.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/ParamDescriptor.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/ParamDescriptor.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/ParamDescriptor.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/ParamDescriptor.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldSupportedValues.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FieldSupportedValues.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldSupportedValues.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FieldSupportedValues.h:18:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/ValueRange.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/ValueRange.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/ValueRange.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/ValueRange.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/WorkBundle.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/WorkBundle.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/WorkBundle.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/WorkBundle.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponentListener.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentListener.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponentListener.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentListener.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/StructDescriptor.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/StructDescriptor.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/StructDescriptor.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/StructDescriptor.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Block.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Block.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Block.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Block.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldSupportedValuesQueryResult.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FieldSupportedValuesQueryResult.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldSupportedValuesQueryResult.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FieldSupportedValuesQueryResult.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FrameData.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FrameData.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FrameData.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FrameData.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponent.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponent.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponent.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponent.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IInputSurfaceConnection.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSurfaceConnection.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IInputSurfaceConnection.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSurfaceConnection.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Work.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Work.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Work.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Work.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Status.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Status.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Status.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Status.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Params.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Params.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Params.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Params.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IInputSink.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSink.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IInputSink.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSink.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldDescriptor.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FieldDescriptor.h:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldDescriptor.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FieldDescriptor.h:14:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IConfigurable.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IConfigurable.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IConfigurable.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IConfigurable.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/BaseBlock.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BaseBlock.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/BaseBlock.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/BaseBlock.h:18:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldId.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FieldId.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldId.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FieldId.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IPooledGraphicBufferAllocator.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IPooledGraphicBufferAllocator.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IPooledGraphicBufferAllocator.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IPooledGraphicBufferAllocator.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/WorkOrdinal.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/WorkOrdinal.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/WorkOrdinal.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/WorkOrdinal.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/ParamFieldValues.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/ParamFieldValues.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/ParamFieldValues.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/ParamFieldValues.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/ParamField.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/ParamField.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/ParamField.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/ParamField.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldSupportedValuesQuery.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FieldSupportedValuesQuery.h:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/FieldSupportedValuesQuery.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/FieldSupportedValuesQuery.h:14:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Buffer.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Buffer.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Buffer.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Buffer.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IInputSurface.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSurface.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IInputSurface.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IInputSurface.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponentInterface.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentInterface.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponentInterface.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentInterface.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/SettingResult.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/SettingResult.h:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/SettingResult.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/SettingResult.h:14:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponentStore.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentStore.h:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IComponentStore.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IComponentStore.h:14:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IGraphicBufferAllocator.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IGraphicBufferAllocator.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/IGraphicBufferAllocator.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/IGraphicBufferAllocator.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/InfoBuffer.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/InfoBuffer.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/InfoBuffer.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/InfoBuffer.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Worklet.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Worklet.h:12:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:31:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_auto_utils.h:371:9: error: 'AIBinder_FrozenStateChangeCallback_delete' is unavailable: introduced in Android 37
+  371 |         AIBinder_FrozenStateChangeCallback_delete(callback);
+      |         ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:990:6: note: 'AIBinder_FrozenStateChangeCallback_delete' has been explicitly marked unavailable here
+  990 | void AIBinder_FrozenStateChangeCallback_delete(AIBinder_FrozenStateChangeCallback* callback)
+      |      ^
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/android/hardware/media/c2/Worklet.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/scripts/v4l2-codec2/aidl-media-c2/aidl/android/hardware/media/c2/Worklet.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_cpp/android/binder_interface_utils.h:294:13: error: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' is unavailable: introduced in Android 36
+  294 |             AIBinder_Class_setTransactionCodeToFunctionNameMap(clazz, codeToFunction,
+      |             ^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/binder/ndk/include_ndk/android/binder_ibinder.h:246:6: note: 'AIBinder_Class_setTransactionCodeToFunctionNameMap' has been explicitly marked unavailable here
+  246 | void AIBinder_Class_setTransactionCodeToFunctionNameMap(
+      |      ^
+2 errors generated.
