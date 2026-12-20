@@ -2463,7 +2463,32 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
 - Prediction: `echo "56 0 4624 3584" > adm_pp_send` sends all records in two
   packets; the final response is not ENEEDMORE, no wedge, ADM stays alive.
 - Falsification: every packet returns ENEEDMORE, or a wedge appears.
+- Result: both packets sent (97 records), both answered 0x12 ENEEDMORE, no
+  wedge, ADM alive (ret -EAGAIN). So the ADM takes the whole DAP set in band
+  and still asks for more - it never accepts those module params on this
+  COPP. Consistent with the null COPP topology: the DAP modules are not
+  instantiated in it. See P618-106.
+
+## P618-106 (COPP topology override for the PP experiment)
+
+- Motivation: P618-105 - the complete DAP parameter set is delivered in
+  band and the ADM still answers ENEEDMORE. Stock resolves a per-port COPP
+  topology (evidence 6) so its COPP contains the MiSound modules; our
+  routing hardcodes NULL_COPP_TOPOLOGY (0x10312).
+- Change (single): new q6adm module parameter copp_topology (default 0).
+  When set, q6adm_open uses it instead of the null topology; a failed open
+  still retries with the null topology. The parameter resets on reboot.
+- Hypothesis: with the MiSound COPP topology (0x1000a100, present in the
+  ADSP registry) the DAP modules exist in the COPP, the open is accepted,
+  and the in-band DAP block is no longer rejected with ENEEDMORE.
+- Prediction: `echo 0x1000a100 > .../copp_topology`, then playback opens a
+  COPP with topology 0x1000a100 (dmesg "copp topology override"), and the
+  DAP block send gets a non-ENEEDMORE response; owner hears a change when
+  toggling Dolby.
+- Falsification: open rejected (falls back), or ENEEDMORE persists, or a
+  wedge (not expected from a topology open).
 - Result: PENDING (build via CI).
+
 
 
 
