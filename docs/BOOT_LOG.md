@@ -2487,7 +2487,14 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   toggling Dolby.
 - Falsification: open rejected (falls back), or ENEEDMORE persists, or a
   wedge (not expected from a topology open).
-- Result: PENDING (build via CI).
+- Result: PARTIAL - the override reaches the ADM open, but the DSP rejects
+  it: `cmd = 0x1036a return error = 0x3` (ADSP_EUNSUPPORTED) for
+  0x1000a100, 0x1000a101, 0x1000a106 and 0x10010315 (the default topology
+  value). No wedge, no latch, and no COPP is created on failure, so this
+  probe is cheap. The ADM does not accept a bare topology id from the
+  parameter; stock must pass more state (endpoint params, module set) or a
+  different id. The real per-port topology value has to come from parsing
+  the calibration like stock does, not from guessing ids.
 
 
 
