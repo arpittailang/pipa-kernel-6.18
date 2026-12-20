@@ -2214,3 +2214,24 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   param_size, data} records.
 - Falsification: file missing, or blocks with size 0.
 - Result: PENDING (build via CI).
+
+
+- RESULT: PASS (dump works, evidence recovered). After flashing 54f46190e and
+  mounting debugfs at /sys/kernel/debug, /sys/kernel/debug/q6cal_blocks
+  reads as root (39863 bytes, saved at out/p618-082/q6cal_dump.txt). Stored
+  blocks after a boot: type 9 size 0 x2, type 11 buf0 4632 B, type 11 buf1
+  1132 B, type 12 size 0 x2, type 39 5556 B, type 50 size 0.
+- Payload analysis (V3 param headers, 16-byte {module_id, instance_id,
+  reserved, param_id, param_size}):
+  * type 11 buf0 (4632 B) = 97 records, modules 0x1000a100, 0x1000a106,
+    0x100108db, 0x10027053 - i.e. the MiSound/DAP parameter set.
+  * type 11 buf1 (1132 B) = 10 records, modules 0x1031f, 0x10719, 0x1091f,
+    0x10943, 0x10c35.
+  * type 39 (5556 B) = the topology container (count 0x66 + records), not a
+    param header stream.
+- Note: the 4.19 stock kernel always uses SET_PP_PARAMS_V5 (P618-094) while
+  the payload carries V3 instance-id headers, so header format is not the
+  wedge cause by itself; the ADM hang at the shared-mem map step (P618-094)
+  remains nondeterministic and unexplained.
+- Debugfs is not mounted by default on this ROM; mount -t debugfs none
+  /sys/kernel/debug is needed after each boot to read the dump.
