@@ -267,6 +267,10 @@ LIBCXX_FLAGS=(
     -isystem "$AOSP/libcxxabi/include"
     # ui/Rect.h uses std::round without including <cmath>.
     -include cmath
+    # The platform codec2 libraries do not export C++ typeinfo
+    # (_ZTI17C2InterfaceHelper is absent from every device .so), and no
+    # compiled source uses dynamic_cast/typeid.
+    -fno-rtti
 )
 
 # No libc++ in DT_NEEDED: the store is a plugin loaded by the codec2 service,
