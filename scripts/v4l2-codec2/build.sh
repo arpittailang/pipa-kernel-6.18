@@ -190,16 +190,21 @@ printf '#pragma once\n#define FRIEND_TEST(tc, tn) friend class tc##_##tn##_Test\
 cp "$SHIM/gtest/gtest_prod.h" "$SHIM/testing/gtest/include/gtest/gtest_prod.h"
 
 # aconfig-generated media codec flags are not available outside an AOSP build.
-# Minimal stand-in: large_audio_frame defaults to off.
+# Minimal stand-in: large_audio_frame defaults to off, aidl_hal on for the
+# AIDL service build.
 cat > "$SHIM/com_android_media_codec_flags.h" <<'EOF'
 #pragma once
 namespace com::android::media::codec::flags {
 struct provider_t {
     bool large_audio_frame() const { return false; }
+    bool aidl_hal() const { return true; }
 };
 inline provider_t* provider_ = new provider_t();
 }  // namespace com::android::media::codec::flags
 EOF
+
+# HalSelection.cpp includes this platform NDK header but uses nothing from it.
+printf '#pragma once\n' > "$SHIM/android_media_codec.h"
 
 INCLUDES=(
     -I"$SHIM"
@@ -452,6 +457,9 @@ done < <(find "$SCRIPT_DIR/aidl-media-c2/android" -name '*.cpp')
 AIDL_SVC_INCLUDES=(
     -I"$SCRIPT_DIR/aidl-media-c2"
     -I"$AOSP/av/media/codec2/hal/aidl/include"
+    -I"$AOSP/av/media/codec2/hal/plugin/include"
+    -I"$AOSP/av/media/codec2/hal/plugin/internal"
+    -I"$AOSP/av/media/ndk/include"
     -I"$AOSP/interfaces/media/bufferpool/aidl/default/include"
     -I"$AOSP/interfaces/common/support/include"
 )
