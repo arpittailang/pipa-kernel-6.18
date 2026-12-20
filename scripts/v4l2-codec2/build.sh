@@ -444,6 +444,7 @@ AIDL_SVC_SRCS=("$SCRIPT_DIR/aidl/service.cpp")
 for f in "$AOSP/av/media/codec2/hal/aidl"/*.cpp \
          "$AOSP/av/media/codec2/hal/aidl/inputsurface"/*.cpp \
          "$AOSP/av/media/codec2/hal/common"/*.cpp \
+         "$AOSP/av/media/codec2/hal/plugin"/*.cpp \
          "$AOSP/av/media/codec2/sfplugin/utils/Codec2Mapper.cpp"; do
     case "$f" in
         */fuzzer.cpp) continue ;;
