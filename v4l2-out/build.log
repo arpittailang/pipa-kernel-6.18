@@ -1,9 +1,122 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateCppImpl.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.cpp:17:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
    22 | #include <hidl-hash/Hash.h>
       |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Annotation.cpp:20:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   20 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ArrayType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ArrayType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
+   22 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/CompoundType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/CompoundType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
+   22 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ConstantExpression.h:28,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ConstantExpression.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
+   22 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
+   22 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DeathRecipientType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DeathRecipientType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DocComment.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DocComment.h:21:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   21 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ConstantExpression.h:28,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/EnumType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/EnumType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
+   22 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/FmqType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/FmqType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/HandleType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/HandleType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/HidlTypeAssertion.cpp:19:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   19 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Interface.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Interface.h:24:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   24 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/MemoryType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/MemoryType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Method.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Method.h:22:10: fatal error: hidl-util/Formatter.h: No such file or directory
+   22 | #include <hidl-util/Formatter.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/PointerType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/PointerType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ScalarType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ScalarType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/StringType.h:21,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/StringType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
+   22 | #include <utils/Errors.h>
+      |          ^~~~~~~~~~~~~~~~
 compilation terminated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/TypeDef.h:21,
@@ -12,37 +125,35 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/h
    22 | #include <utils/Errors.h>
       |          ^~~~~~~~~~~~~~~~
 compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/VectorType.h:23,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/VectorType.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
+   22 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
 compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Interface.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Interface.h:24:10: fatal error: hidl-hash/Hash.h: No such file or directory
-   24 | #include <hidl-hash/Hash.h>
-      |          ^~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.cpp:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateCpp.cpp:17:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
    22 | #include <hidl-hash/Hash.h>
       |          ^~~~~~~~~~~~~~~~~~
 compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DeathRecipientType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DeathRecipientType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateCppImpl.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
 compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Annotation.cpp:20:10: fatal error: hidl-util/Formatter.h: No such file or directory
-   20 | #include <hidl-util/Formatter.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateDependencies.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
 compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/HandleType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/HandleType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateFormattedHidl.cpp:17:10: fatal error: hidl-util/FQName.h: No such file or directory
+   17 | #include <hidl-util/FQName.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateInheritanceHierarchy.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
+   22 | #include <hidl-hash/Hash.h>
+      |          ^~~~~~~~~~~~~~~~~~
 compilation terminated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateJava.cpp:17:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
@@ -54,440 +165,62 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/h
    22 | #include <hidl-hash/Hash.h>
       |          ^~~~~~~~~~~~~~~~~~
 compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/HidlTypeAssertion.cpp:19:10: fatal error: hidl-util/Formatter.h: No such file or directory
-   19 | #include <hidl-util/Formatter.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ConstantExpression.h:28,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/EnumType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/EnumType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
-   22 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/metadata/test.cpp:17:10: fatal error: gmock/gmock.h: No such file or directory
-   17 | #include <gmock/gmock.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/oneway.cpp:22:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateVts.cpp:17:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
    22 | #include <hidl-hash/Hash.h>
       |          ^~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/namingConventions.cpp:17:10: fatal error: hidl-util/StringHelper.h: No such file or directory
-   17 | #include <hidl-util/StringHelper.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/safeunion.cpp:22:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
-   22 | #include <hidl-hash/Hash.h>
-      |          ^~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/emptyStructs.cpp:19:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
-   22 | #include <hidl-hash/Hash.h>
-      |          ^~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/methodDocComment.cpp:18:10: fatal error: hidl-util/StringHelper.h: No such file or directory
-   18 | #include <hidl-util/StringHelper.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/importTypes.cpp:17:10: fatal error: hidl-util/FQName.h: No such file or directory
-   17 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/unhandledComments.cpp:19:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
-   22 | #include <hidl-hash/Hash.h>
-      |          ^~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/methodVersions.cpp:19:10: fatal error: hidl-util/FQName.h: No such file or directory
-   19 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/lints/enumMaxAndAll.cpp:18:10: fatal error: hidl-util/StringHelper.h: No such file or directory
-   18 | #include <hidl-util/StringHelper.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/main.cpp:17:10: fatal error: hidl-util/FQName.h: No such file or directory
-   17 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/lint/test/main.cpp:17:10: fatal error: gmock/gmock.h: No such file or directory
-   17 | #include <gmock/gmock.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
-   22 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateInheritanceHierarchy.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
-   22 | #include <hidl-hash/Hash.h>
-      |          ^~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateDependencies.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
-   22 | #include <hidl-hash/Hash.h>
-      |          ^~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateCpp.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
-   22 | #include <hidl-hash/Hash.h>
-      |          ^~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/FmqType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/FmqType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/CompoundType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/CompoundType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
-   22 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
 compilation terminated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/main.cpp:17:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
    22 | #include <hidl-hash/Hash.h>
       |          ^~~~~~~~~~~~~~~~~~
 compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateVts.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
-   22 | #include <hidl-hash/Hash.h>
-      |          ^~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:22,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ArrayType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ArrayType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
-   22 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/VectorType.h:23,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/VectorType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
-   22 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ScalarType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ScalarType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/utils/FQName.cpp:17:10: fatal error: FQName.h: No such file or directory
-   17 | #include "FQName.h"
-      |          ^~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/utils/FqInstance.cpp:17:10: fatal error: FqInstance.h: No such file or directory
-   17 | #include "FqInstance.h"
-      |          ^~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hashing/Hash.cpp:17:10: fatal error: hidl-hash/Hash.h: No such file or directory
-   17 | #include <hidl-hash/Hash.h>
-      |          ^~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/host_utils_test/main.cpp:19:10: fatal error: hidl-util/StringHelper.h: No such file or directory
-   19 | #include <hidl-util/StringHelper.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/java_test/hidl_test_java_native.cpp:23:10: fatal error: android/hardware/tests/baz/1.0/IBaz.h: No such file or directory
-   23 | #include <android/hardware/tests/baz/1.0/IBaz.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/host_test/main.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
-   21 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/FooCallback.cpp:4:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/FooCallback.h:4:10: fatal error: android/hardware/tests/foo/1.0/IFooCallback.h: No such file or directory
-    4 | #include <android/hardware/tests/foo/1.0/IFooCallback.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/static_test.cpp:2:10: fatal error: android/hardware/tests/bar/1.0/IImportRules.h: No such file or directory
-    2 | #include <android/hardware/tests/bar/1.0/IImportRules.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/hidl_test_servers.cpp:19:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/hidl_test.h:20:10: fatal error: android/hardware/tests/bar/1.0/IBar.h: No such file or directory
-   20 | #include <android/hardware/tests/bar/1.0/IBar.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/hidl_test_client.cpp:3:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/hidl_test/FooCallback.h:4:10: fatal error: android/hardware/tests/foo/1.0/IFooCallback.h: No such file or directory
-    4 | #include <android/hardware/tests/foo/1.0/IFooCallback.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/lazy_test/hidl_lazy_test.cpp:30:10: fatal error: android/hardware/tests/lazy/1.1/ILazy.h: No such file or directory
-   30 | #include <android/hardware/tests/lazy/1.1/ILazy.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/lazy_test/hidl_lazy_test_server.cpp:18:10: fatal error: android/hardware/tests/lazy/1.1/ILazy.h: No such file or directory
-   18 | #include <android/hardware/tests/lazy/1.1/ILazy.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/lazy_test/hidl_lazy_cb_test_server.cpp:20:10: fatal error: android/hardware/tests/lazy_cb/1.0/ILazyCb.h: No such file or directory
-   20 | #include <android/hardware/tests/lazy_cb/1.0/ILazyCb.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/export_test/test.cpp:17:10: fatal error: export-base.h: No such file or directory
-   17 | #include <export-base.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/utils_test/main.cpp:19:10: fatal error: hidl-util/FqInstance.h: No such file or directory
-   19 | #include <hidl-util/FqInstance.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/test/utils_test/fuzzer.cpp:17:10: fatal error: hidl-util/FQName.h: No such file or directory
-   17 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DocComment.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/DocComment.h:21:10: fatal error: hidl-util/Formatter.h: No such file or directory
-   21 | #include <hidl-util/Formatter.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/MemoryType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/MemoryType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/generateFormattedHidl.cpp:17:10: fatal error: hidl-util/FQName.h: No such file or directory
-   17 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/PointerType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/PointerType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/CompositeDeclaration.h:20,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/CompositeDeclaration.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
-   24 | #include <hidl-util/Formatter.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/TypeDef.h:24,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/TypeDef.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
-   24 | #include <hidl-util/Formatter.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/AST.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/AST.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Expression.h:22:10: fatal error: hidl-util/StringHelper.h: No such file or directory
-   22 | #include <hidl-util/StringHelper.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
-   24 | #include <hidl-util/Formatter.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Include.h:20,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Include.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
-   24 | #include <hidl-util/Formatter.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Type.h:20,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Type.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Expression.h:22:10: fatal error: hidl-util/StringHelper.h: No such file or directory
-   22 | #include <hidl-util/StringHelper.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/EnumVarDeclaration.cpp:17:10: fatal error: hidl-util/StringHelper.h: No such file or directory
-   17 | #include <hidl-util/StringHelper.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Expression.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Expression.h:22:10: fatal error: hidl-util/StringHelper.h: No such file or directory
-   22 | #include <hidl-util/StringHelper.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/FunctionDeclaration.h:20,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/FunctionDeclaration.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
-   24 | #include <hidl-util/Formatter.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/AST.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/main.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Expression.h:22:10: fatal error: hidl-util/StringHelper.h: No such file or directory
-   22 | #include <hidl-util/StringHelper.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/VarDeclaration.h:20,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/VarDeclaration.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
-   24 | #include <hidl-util/Formatter.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Define.h:24,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Define.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
-   24 | #include <hidl-util/Formatter.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Note.h:24,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Note.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/c2hal/Declaration.h:24:10: fatal error: hidl-util/Formatter.h: No such file or directory
-   24 | #include <hidl-util/Formatter.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/host_utils/StringHelper.cpp:17:10: fatal error: StringHelper.h: No such file or directory
-   17 | #include "StringHelper.h"
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/host_utils/Formatter.cpp:17:10: fatal error: Formatter.h: No such file or directory
-   17 | #include "Formatter.h"
-      |          ^~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ConstantExpression.h:28,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/ConstantExpression.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
-   22 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Method.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Method.h:22:10: fatal error: hidl-util/Formatter.h: No such file or directory
-   22 | #include <hidl-util/Formatter.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/StringType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/StringType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Type.h:22:10: fatal error: utils/Errors.h: No such file or directory
-   22 | #include <utils/Errors.h>
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.h:23,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlNamedType.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Reference.h:22:10: fatal error: hidl-util/FQName.h: No such file or directory
-   22 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlHelper.cpp:20:10: fatal error: hidl-util/FQName.h: No such file or directory
-   20 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/main.cpp:19:10: fatal error: hidl-util/FQName.h: No such file or directory
-   19 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlType.cpp:17:10: fatal error: hidl-util/FQName.h: No such file or directory
-   17 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/test/translate_cpp_test.cpp:17:10: fatal error: hidl2aidl/test/extension/translate-cpp.h: No such file or directory
-   17 | #include <hidl2aidl/test/extension/translate-cpp.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/test/translate_ndk_test.cpp:17:10: fatal error: hidl2aidl/test/extension/translate-ndk.h: No such file or directory
-   17 | #include <hidl2aidl/test/extension/translate-ndk.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/test/ndk_test_compile.cpp:20:10: fatal error: aidl/hidl2aidl/test/BnBar.h: No such file or directory
-   20 | #include <aidl/hidl2aidl/test/BnBar.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/test/cpp_test_compile.cpp:20:10: fatal error: hidl2aidl/test/BnBar.h: No such file or directory
-   20 | #include <hidl2aidl/test/BnBar.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlInterface.cpp:20:10: fatal error: hidl-util/FQName.h: No such file or directory
-   20 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl2aidl/AidlTranslate.cpp:19:10: fatal error: hidl-util/FQName.h: No such file or directory
-   19 | #include <hidl-util/FQName.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/test_main.cpp:17:10: fatal error: gtest/gtest.h: No such file or directory
-   17 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/scopeguard_test.cpp:22:10: fatal error: gtest/gtest.h: No such file or directory
-   22 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/properties_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
-   21 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::StartsWith(std::string_view, std::string_view)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:95:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘starts_with’
-   95 |   return s.starts_with(prefix);
-      |            ^~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::StartsWith(std::string_view, char)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:99:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘starts_with’
-   99 |   return s.starts_with(prefix);
-      |            ^~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::EndsWith(std::string_view, std::string_view)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:107:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘ends_with’
-  107 |   return s.ends_with(suffix);
-      |            ^~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::EndsWith(std::string_view, char)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:111:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘ends_with’
-  111 |   return s.ends_with(suffix);
-      |            ^~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/endian_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
-   19 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/chrono_utils_test.cpp:26:10: fatal error: gtest/gtest.h: No such file or directory
    26 | #include <gtest/gtest.h>
       |          ^~~~~~~~~~~~~~~
-compilation terminated.
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging_splitters_test.cpp:22:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/silent_death_test.h:20:10: fatal error: gtest/gtest.h: No such file or directory
-   20 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsedouble_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
-   19 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging_test.cpp:35:10: fatal error: gtest/gtest.h: No such file or directory
-   35 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/function_ref_benchmark.cpp:19:10: fatal error: benchmark/benchmark.h: No such file or directory
-   19 | #include <benchmark/benchmark.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/utf8_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
-   19 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/test_utils_test.cpp:21:10: fatal error: gtest/gtest-spi.h: No such file or directory
-   21 | #include <gtest/gtest-spi.h>
-      |          ^~~~~~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/errors_windows.cpp:19:10: fatal error: windows.h: No such file or directory
-   19 | #include <windows.h>
-      |          ^~~~~~~~~~~
 compilation terminated.
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/cmsg_test.cpp:22:10: fatal error: gtest/gtest.h: No such file or directory
    22 | #include <gtest/gtest.h>
       |          ^~~~~~~~~~~~~~~
 compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/no_destructor_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/endian_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/errors_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/errors_windows.cpp:19:10: fatal error: windows.h: No such file or directory
+   19 | #include <windows.h>
+      |          ^~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/expected_test.cpp:23:10: fatal error: gtest/gtest.h: No such file or directory
+   23 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/file_benchmark.cpp:21:10: fatal error: benchmark/benchmark.h: No such file or directory
+   21 | #include <benchmark/benchmark.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/file_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/format_benchmark.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/format.h:23:10: fatal error: fmt/chrono.h: No such file or directory
+   23 | #include <fmt/chrono.h>
+      |          ^~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/function_ref_benchmark.cpp:19:10: fatal error: benchmark/benchmark.h: No such file or directory
+   19 | #include <benchmark/benchmark.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/function_ref_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/hex_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
    19 | #include <gtest/gtest.h>
       |          ^~~~~~~~~~~~~~~
 compilation terminated.
@@ -590,12 +323,58 @@ compilation terminated.
   566 |   if (__builtin_available(android 30, *)) {
       |       ^~~~~~~~~~~~~~~~~~~
       |       __builtin_scalbln
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/stringprintf_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging_splitters_test.cpp:22:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/silent_death_test.h:20:10: fatal error: gtest/gtest.h: No such file or directory
+   20 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/logging_test.cpp:35:10: fatal error: gtest/gtest.h: No such file or directory
+   35 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/macros_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/mapped_file_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
    19 | #include <gtest/gtest.h>
       |          ^~~~~~~~~~~~~~~
 compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/expected_test.cpp:23:10: fatal error: gtest/gtest.h: No such file or directory
-   23 | #include <gtest/gtest.h>
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/no_destructor_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsebool_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsedouble_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parseint_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsenetaddress_fuzzer.cpp:17:10: fatal error: fuzzer/FuzzedDataProvider.h: No such file or directory
+   17 | #include <fuzzer/FuzzedDataProvider.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsenetaddress_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/posix_strerror_r.cpp: In function ‘int android::base::posix_strerror_r(int, char*, size_t)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/posix_strerror_r.cpp:29:10: error: ‘strerror_r’ was not declared in this scope; did you mean ‘strerror’?
+   29 |   return strerror_r(errnum, buf, buflen);
+      |          ^~~~~~~~~~
+      |          strerror
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/process_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/properties_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
+   21 | #include <gtest/gtest.h>
       |          ^~~~~~~~~~~~~~~
 compilation terminated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/result.h:104,
@@ -604,81 +383,55 @@ In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/l
    23 | #include <fmt/chrono.h>
       |          ^~~~~~~~~~~~~~
 compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsenetaddress_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
-   19 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/macros_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
-   21 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/utf8.cpp:17:10: fatal error: windows.h: No such file or directory
-   17 | #include <windows.h>
-      |          ^~~~~~~~~~~
-compilation terminated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/result.h:104,
                  from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/result_test.cpp:17:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/format.h:23:10: fatal error: fmt/chrono.h: No such file or directory
    23 | #include <fmt/chrono.h>
       |          ^~~~~~~~~~~~~~
 compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/posix_strerror_r.cpp: In function ‘int android::base::posix_strerror_r(int, char*, size_t)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/posix_strerror_r.cpp:29:10: error: ‘strerror_r’ was not declared in this scope; did you mean ‘strerror’?
-   29 |   return strerror_r(errnum, buf, buflen);
-      |          ^~~~~~~~~~
-      |          strerror
-In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/format_benchmark.cpp:17:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/include/android-base/format.h:23:10: fatal error: fmt/chrono.h: No such file or directory
-   23 | #include <fmt/chrono.h>
-      |          ^~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsebool_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
-   21 | #include <gtest/gtest.h>
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/scopeguard_test.cpp:22:10: fatal error: gtest/gtest.h: No such file or directory
+   22 | #include <gtest/gtest.h>
       |          ^~~~~~~~~~~~~~~
 compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/hex_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/stringprintf_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
    19 | #include <gtest/gtest.h>
       |          ^~~~~~~~~~~~~~~
 compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/mapped_file_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
-   19 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/file_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
-   21 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parseint_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
-   21 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/process_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
-   21 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/function_ref_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
-   19 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/tidy/unique_fd_test.cpp:21:10: fatal error: gtest/gtest.h: No such file or directory
-   21 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/errors_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
-   19 | #include <gtest/gtest.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::StartsWith(std::string_view, std::string_view)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:95:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘starts_with’
+   95 |   return s.starts_with(prefix);
+      |            ^~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::StartsWith(std::string_view, char)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:99:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘starts_with’
+   99 |   return s.starts_with(prefix);
+      |            ^~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::EndsWith(std::string_view, std::string_view)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:107:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘ends_with’
+  107 |   return s.ends_with(suffix);
+      |            ^~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp: In function ‘bool android::base::EndsWith(std::string_view, char)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings.cpp:111:12: error: ‘using std::string_view = class std::basic_string_view<char>’ {aka ‘class std::basic_string_view<char>’} has no member named ‘ends_with’
+  111 |   return s.ends_with(suffix);
+      |            ^~~~~~~~~
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/strings_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
    19 | #include <gtest/gtest.h>
       |          ^~~~~~~~~~~~~~~
 compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/parsenetaddress_fuzzer.cpp:17:10: fatal error: fuzzer/FuzzedDataProvider.h: No such file or directory
-   17 | #include <fuzzer/FuzzedDataProvider.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/test_main.cpp:17:10: fatal error: gtest/gtest.h: No such file or directory
+   17 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
 compilation terminated.
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/file_benchmark.cpp:21:10: fatal error: benchmark/benchmark.h: No such file or directory
-   21 | #include <benchmark/benchmark.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/test_utils_test.cpp:21:10: fatal error: gtest/gtest-spi.h: No such file or directory
+   21 | #include <gtest/gtest-spi.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/utf8.cpp:17:10: fatal error: windows.h: No such file or directory
+   17 | #include <windows.h>
+      |          ^~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/libbase/utf8_test.cpp:19:10: fatal error: gtest/gtest.h: No such file or directory
+   19 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
 compilation terminated.
 In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:19:
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:22:10: fatal error: hidl-hash/Hash.h: No such file or directory
