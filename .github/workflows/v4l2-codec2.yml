@@ -1,0 +1,50 @@
+name: v4l2_codec2 build
+
+# Manual only: this job downloads the NDK and AOSP headers, so it must not
+# run on every kernel push. See docs/VIDEO_HW_DECODE_RESEARCH.md section 7.
+on:
+  workflow_dispatch:
+    inputs:
+      aosp_branch:
+        description: AOSP branch or tag for headers
+        required: false
+        default: android17-release
+      ndk_api:
+        description: Android API level for the NDK sysroot
+        required: false
+        default: "36"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip
+
+      - name: Fetch NDK
+        run: |
+          curl -fsSL -o ndk.zip https://dl.google.com/android/repository/android-ndk-r28b-linux.zip
+          unzip -q ndk.zip
+          echo "NDK_DIR=$PWD/android-ndk-r28b" >> "$GITHUB_ENV"
+
+      - name: Fetch AOSP headers
+        run: |
+          ./scripts/v4l2-codec2/fetch-aosp.sh "${{ inputs.aosp_branch }}" "$PWD/aosp"
+
+      - name: Build libc2plugin_store
+        run: |
+          ./scripts/v4l2-codec2/build.sh "$PWD/aosp" "$PWD/out" "$NDK_DIR" "${{ inputs.ndk_api }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4l2-codec2-artifacts
+          path: out/
+          if-no-files-found: error
