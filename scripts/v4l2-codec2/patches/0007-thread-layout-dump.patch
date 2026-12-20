@@ -1,5 +1,5 @@
 diff --git a/components/DecodeComponent.cpp b/components/DecodeComponent.cpp
-index 4de2377..c008041 100644
+index d8e6e2f..eb89b30 100644
 --- a/components/DecodeComponent.cpp
 +++ b/components/DecodeComponent.cpp
 @@ -11,9 +11,12 @@
@@ -15,7 +15,7 @@ index 4de2377..c008041 100644
  #include <C2.h>
  #include <C2PlatformSupport.h>
  #include <Codec2Mapper.h>
-@@ -34,6 +37,11 @@
+@@ -34,9 +37,34 @@
  #include <v4l2_codec2/components/BitstreamBuffer.h>
  #include <v4l2_codec2/components/VideoFramePool.h>
  
@@ -25,14 +25,62 @@ index 4de2377..c008041 100644
 +        asm("_ZTVN4base8internal21MessageLoopTaskRunnerE");
 +
  namespace android {
+ namespace {
  
- // Diagnostic helper: whether |addr| falls inside a readable mapping of this
-@@ -193,8 +201,6 @@ c2_status_t DecodeComponent::start() {
-         // MessageLoop layout: the inline task_runner() reads a null slot even
-         // though the loop is bound. Locate the real task runner by matching the
-         // MessageLoopTaskRunner vtable inside the MessageLoop object.
--        extern "C" char gMessageLoopTaskRunnerVtable
--                asm("_ZTVN4base8internal21MessageLoopTaskRunnerE");
-         const uintptr_t want = reinterpret_cast<uintptr_t>(&gMessageLoopTaskRunnerVtable) + 16;
-         ::base::MessageLoop* loop = mDecoderThread.message_loop();
-         ALOGI("%s: loop=%p runnerVtable=%p sizeof(MessageLoop)=%zu", __func__, loop,
++// Diagnostic helper: whether |addr| falls inside a readable mapping of this
++// process, so probing candidate pointers in libchrome objects cannot fault.
++static bool isReadableAddress(uintptr_t addr) {
++    FILE* f = fopen("/proc/self/maps", "r");
++    if (!f) return false;
++    char line[512];
++    bool ok = false;
++    while (fgets(line, sizeof(line), f)) {
++        uintptr_t start = 0, end = 0;
++        char perms[8] = {};
++        if (sscanf(line, "%zx-%zx %7s", &start, &end, perms) == 3 && addr >= start &&
++            addr < end && perms[0] == 'r') {
++            ok = true;
++            break;
++        }
++    }
++    fclose(f);
++    return ok;
++}
++
+ // Mask against 30 bits to avoid (undefined) wraparound on signed integer.
+ int32_t frameIndexToBitstreamId(c2_cntr64_t frameIndex) {
+     return static_cast<int32_t>(frameIndex.peeku() & 0x3FFFFFFF);
+@@ -168,6 +196,33 @@ c2_status_t DecodeComponent::start() {
+     }
+     mDecoderTaskRunner = mDecoderThread.task_runner();
+     ALOGI("%s: runner=%p", __func__, mDecoderTaskRunner.get());
++    if (!mDecoderTaskRunner) {
++        // The device libchrome and the headers used here disagree on the
++        // MessageLoop layout: the inline task_runner() reads a null slot even
++        // though the loop is bound. Locate the real task runner by matching the
++        // MessageLoopTaskRunner vtable inside the MessageLoop object.
++        const uintptr_t want = reinterpret_cast<uintptr_t>(&gMessageLoopTaskRunnerVtable) + 16;
++        ::base::MessageLoop* loop = mDecoderThread.message_loop();
++        ALOGI("%s: loop=%p runnerVtable=%p sizeof(MessageLoop)=%zu", __func__, loop,
++              reinterpret_cast<void*>(want), sizeof(::base::MessageLoop));
++        if (loop) {
++            for (size_t off = 0; off + 8 <= sizeof(::base::MessageLoop); off += 8) {
++                uintptr_t v = *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(loop) + off);
++                if (v < 0x1000 || !isReadableAddress(v)) continue;
++                if (*reinterpret_cast<uintptr_t*>(v) == want) {
++                    ALOGI("%s: task_runner_ found at offset %zu", __func__, off);
++                    mDecoderTaskRunner =
++                            *reinterpret_cast<::scoped_refptr<::base::SingleThreadTaskRunner>*>(
++                                    reinterpret_cast<uint8_t*>(loop) + off);
++                    break;
++                }
++            }
++        }
++        if (!mDecoderTaskRunner) {
++            ALOGE("%s: no task runner found", __func__);
++            return C2_CORRUPTED;
++        }
++    }
+     mWeakThis = mWeakThisFactory.GetWeakPtr();
+ 
+     c2_status_t status = C2_CORRUPTED;
