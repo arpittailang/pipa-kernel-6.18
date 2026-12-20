@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+#include <aidl/android/hardware/graphics/common/XyColor.h>
 
 namespace aidl::android::hardware::graphics::common {
 

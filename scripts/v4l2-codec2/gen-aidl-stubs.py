@@ -131,8 +131,18 @@ def main():
         rel = os.path.join(*d["package"].split("."), name + ".h")
         path = os.path.join(out, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        deps = set()
+        for ftype, _ in d["fields"]:
+            if not ftype:
+                continue
+            dep = ftype[:-2] if ftype.endswith("[]") else ftype
+            if dep in decls and dep != name:
+                deps.add(dep)
         lines = ["#pragma once", "", "#include <cstdint>", "#include <string>",
-                 "#include <vector>", ""]
+                 "#include <vector>"]
+        for dep in sorted(deps):
+            lines.append(f"#include <aidl/{d['package'].replace('.', '/')}/{dep}.h>")
+        lines.append("")
         lines.append("namespace aidl::" + "::".join(ns_parts) + " {")
         lines.append("")
         if d["kind"] == "enum":
