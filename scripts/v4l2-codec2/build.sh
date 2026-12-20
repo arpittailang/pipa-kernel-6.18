@@ -325,12 +325,23 @@ SERVICE_INCLUDES+=(
 STUB="$OUT/stubs"
 mkdir -p "$STUB"
 STUB_FLAGS=()
-for lib in log utils cutils base hidlbase hwbinder \
-           codec2 codec2_vndk ui gui avservices_minijail c++; do
-    printf 'int __pipa_stub_%s;\n' "$(echo "$lib" | tr -c 'a-zA-Z0-9' '_')" | \
+# Exact sonames as they exist on the device (HIDL libs have no "lib" prefix).
+for soname in liblog.so libutils.so libcutils.so libbase.so libhidlbase.so \
+               libhwbinder.so libcodec2.so libcodec2_vndk.so libui.so \
+               libgui.so libavservices_minijail.so libc++.so \
+               android.hardware.media.c2@1.0.so \
+               android.hardware.media.c2@1.1.so \
+               android.hardware.media.c2@1.2.so \
+               android.hardware.media.bufferpool@2.0.so \
+               android.hidl.safe_union@1.0.so \
+               android.hardware.graphics.common@1.0.so \
+               android.hardware.graphics.common@1.1.so \
+               android.hardware.graphics.common@1.2.so \
+               android.hardware.graphics.bufferqueue@2.0.so; do
+    printf 'int __pipa_stub;\n' | \
         "$CXX" --target="aarch64-linux-android$API" -shared -fPIC -x c++ - \
-        -nostdlib++ -o "$STUB/lib$lib.so"
-    STUB_FLAGS+=("-l:lib$lib.so")
+        -nostdlib++ -o "$STUB/$soname"
+    STUB_FLAGS+=("-l:$soname")
 done
 
 SERVICE_OUT="$OUT/android.hardware.media.c2@1.2-service-v4l2"
