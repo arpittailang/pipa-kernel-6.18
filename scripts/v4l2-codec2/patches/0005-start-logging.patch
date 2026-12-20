@@ -1,0 +1,25 @@
+diff --git a/components/DecodeComponent.cpp b/components/DecodeComponent.cpp
+index 00880d7..0aced4f 100644
+--- a/components/DecodeComponent.cpp
++++ b/components/DecodeComponent.cpp
+@@ -160,6 +160,8 @@ c2_status_t DecodeComponent::start() {
+         return C2_CORRUPTED;
+     }
+     mDecoderTaskRunner = mDecoderThread.task_runner();
++    ALOGI("%s: thread_running=%d runner=%p", __func__, (int)mDecoderThread.IsRunning(),
++          mDecoderTaskRunner.get());
+     mWeakThis = mWeakThisFactory.GetWeakPtr();
+ 
+     c2_status_t status = C2_CORRUPTED;
+diff --git a/v4l2/V4L2DecodeComponent.cpp b/v4l2/V4L2DecodeComponent.cpp
+index 284b094..768f3ea 100644
+--- a/v4l2/V4L2DecodeComponent.cpp
++++ b/v4l2/V4L2DecodeComponent.cpp
+@@ -81,6 +81,7 @@ V4L2DecodeComponent::~V4L2DecodeComponent() {
+ }
+ 
+ void V4L2DecodeComponent::startTask(c2_status_t* status, ::base::WaitableEvent* done) {
++    ALOGI("%s() entered", __func__);
+     ATRACE_CALL();
+     ALOGV("%s()", __func__);
+     ALOG_ASSERT(mDecoderTaskRunner->RunsTasksInCurrentSequence());
