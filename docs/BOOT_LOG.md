@@ -2529,3 +2529,62 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   adm_remap_and_send_cal_block may transform/filter the payload before
   sending, which our raw forward does not do - that is the next thing to
   decode, not another timing guess.
+
+## P618-110 (v4l2 store deployed: VINTF, SELinux labels, allocator, safe mode)
+
+- Goal: get the AOSP v4l2_codec2 HIDL store registered and serving
+  c2.v4l2 components on the tablet.
+- Deployment: a KSU module bind-mounts a VINTF manifest fragment and a
+  seccomp policy shadow in post-fs-data, then starts the service at
+  late_start (it needs /vendor/etc/seccomp_policy/
+  android.hardware.media.c2-default-seccomp_policy, which this device does
+  not ship, else it aborts in SetUpMinijail).
+- Result: PARTIAL. The store registers (@1.0/1.1/1.2::IComponentStore/
+  default all resolve to it), Codec2Client lists "default" "software", and
+  lshal debug shows 11 components (c2.v4l2.avc/hevc/vp8/vp9 decoder/encoder,
+  incl. secure variants - the AOSP filter plugin is not shipped, so the XML
+  does not filter). Venus probes when the store enumerates /dev/video0
+  ("non legacy binding"). No framework process has instantiated a c2.v4l2
+  component yet.
+- Findings:
+  - hwservicemanager refuses HIDL services not declared in the VINTF
+    manifest: "getTransport: Cannot find entry ... in either framework or
+    device VINTF manifest". A manifest fragment may declare an interface
+    instance at only ONE version: @1.0 and @1.2::IComponentStore/default in
+    the same fragment yields "Conflicting FqInstance" and the whole device
+    manifest becomes NULL, which hangs the boot (servicemanager fatal).
+    The same instance at different versions in DIFFERENT fragments is
+    accepted (vendor @1.0/software and framework @1.2/software already
+    coexist).
+  - Replacing the vendor @1.0/default declaration with @1.2/default lets
+    the v4l2 store take the slot; the QTI store then loses its declaration
+    and media.hwcodec no longer registers.
+  - Bind-mount sources keep their own SELinux label: mounting
+    shell_data_file files over /vendor/etc stalls early services. chcon
+    u:object_r:vendor_configs_file:s0 on the source (files and directory)
+    before mount.
+  - Bootloop recovery (all confirmed on this tablet): during early boot
+    press volume down 3 times within 5 s = KernelSU safe mode (all modules
+    skipped; sensors etc. dead until the next normal boot); volume up 3
+    times = fastbootd rescue. Volume up held at power-on = recovery, volume
+    down = fastboot. Recovery adb (root, permissive) can mount /metadata but
+    not /data (metadata-encrypted via dm-default-key; no keymaster there).
+    pstore survives a hang but is overwritten by a recovery boot - read it
+    first thing after a safe-mode boot.
+  - The store becomes the platform allocator provider: CCodec::allocate
+    calls SetPreferredCodec2ComponentStore(CreateFromService("default"))
+    and C2PlatformAllocatorStoreImpl delegates createAllocator to it.
+    V4L2PluginStore returns C2AllocatorGralloc for every id when
+    libv4l2_codec2_vendor_allocator.so is absent, which breaks input buffer
+    allocation for software decoders too ("start: cannot allocate memory at
+    all", NO_MEMORY). Built the shim in CI (C2AllocatorIon for 0x10,
+    gralloc otherwise) and preloaded it into the service via LD_PRELOAD.
+  - Shim instrumentation (a file log inside CreateAllocator, CI build): the
+    shim is NEVER called. V4L2PluginStore::createAllocator is not reached
+    even while the store is the default instance, so the store is not the
+    allocator source; the NO_MEMORY comes from the default platform path.
+    With the store absent the same decoder allocates fine, so the store's
+    presence still changes the outcome through an unknown mechanism. Open
+    question for the next session: instrument the store itself (CI patch
+    series) instead of the shim.
+
