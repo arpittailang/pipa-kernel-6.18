@@ -47,9 +47,9 @@ build_hidl_gen() {
              threads; do
         [ -f "$AOSP/libbase/$f.cpp" ] && srcs+=("$AOSP/libbase/$f.cpp")
     done
-    "$cxx" -std=c++20 -O1 -w -D'__builtin_available(...)=1' -include algorithm -include cstdint -include memory -include string -include vector \
+    "$cxx" -std=c++20 -O1 -w -D'__builtin_available(...)=1' -include algorithm -include cstdint -include cstring -include memory -include string -include vector \
         "${inc[@]}" -I"$obj" -I"$AOSP/libbase/include" \
-        -I"$AOSP/native/libs/utils/include" -I"$AOSP/core/libutils/include" \
+        -I"$AOSP/native/libs/utils/include" -I"$AOSP/core/libutils/include" -I"$AOSP/libhwbinder/include" \
         -I"$AOSP/fmtlib/include" \
         -I"$AOSP/jsoncpp/include" -I"$AOSP/logging/liblog/include" \
         "$HIDL_SRC"/*.cpp "${srcs[@]}" \

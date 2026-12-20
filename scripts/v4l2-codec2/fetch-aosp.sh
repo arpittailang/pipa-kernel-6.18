@@ -27,6 +27,7 @@ clone_repo system/core
 clone_repo system/logging
 clone_repo system/libbase
 clone_repo system/libhidl
+clone_repo system/libhwbinder
 clone_repo system/tools/hidl
 clone_repo hardware/interfaces
 clone_repo hardware/libhardware
