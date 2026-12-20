@@ -276,6 +276,32 @@ static struct q6copp *q6adm_find_copp(struct q6adm *adm, int port_idx,
 
 }
 
+/*
+ * Deliver a basic response to the copp identified by the token without
+ * taking a reference. The copp may already be in q6adm_free_copp() waiting
+ * for the response to its close command (refcount 0), so reviving it is not
+ * an option, but its wait queue must still be woken. The list lock keeps the
+ * entry alive while it is touched: q6adm_free_copp() only removes it after
+ * the close command has completed.
+ */
+static void q6adm_signal_copp(struct q6adm *adm, int port_idx, int copp_idx,
+			      struct aprv2_ibasic_rsp_result_t *result)
+{
+	struct q6copp *c;
+	unsigned long flags;
+
+	spin_lock_irqsave(&adm->copps_list_lock, flags);
+	list_for_each_entry(c, &adm->copps_list, node) {
+		if ((port_idx == c->afe_port) && (copp_idx == c->copp_idx)) {
+			c->result = *result;
+			c->result_ready = true;
+			wake_up(&c->wait);
+			break;
+		}
+	}
+	spin_unlock_irqrestore(&adm->copps_list_lock, flags);
+}
+
 static int q6adm_apr_send_copp_pkt(struct q6adm *adm, struct q6copp *copp,
 				   struct apr_pkt *pkt, uint32_t rsp_opcode)
 {
@@ -1089,15 +1115,11 @@ static int q6adm_callback(struct apr_device *adev, struct apr_resp_pkt *data)
 		/*
 		 * The token already identifies the copp; do not gate the wakeup
 		 * on the opcode the DSP echoes back, or an unexpected echo turns
-		 * a delivered response into a timeout.
+		 * a delivered response into a timeout. Deliver it without taking
+		 * a reference: the copp may be waiting for this response while
+		 * already being freed (close).
 		 */
-		copp = q6adm_find_copp(adm, port_idx, copp_idx);
-		if (copp) {
-			copp->result = *result;
-			copp->result_ready = true;
-			wake_up(&copp->wait);
-			kref_put(&copp->refcount, q6adm_free_copp);
-		}
+		q6adm_signal_copp(adm, port_idx, copp_idx, result);
 
 		if (result->opcode == ADM_CMD_MATRIX_MAP_ROUTINGS_V5) {
 			adm->result = *result;
