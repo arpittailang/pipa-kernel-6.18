@@ -41,11 +41,11 @@ build_hidl_gen() {
     done < <(find "$HIDL_SRC" -name '*.h' -printf '%h\n' | sort -u)
     inc+=(-I"$HIDL_SRC/hashing/include" -I"$HIDL_SRC/host_utils/include"
           -I"$HIDL_SRC/utils/include")
-    for f in "$AOSP"/libbase/*.cpp; do
-        case "$f" in
-        *_test.cpp | */test_*.cpp | */test_main.cpp | */utf8.cpp | *fuzzer*.cpp | */posix_strerror_r.cpp) ;;
-        *) srcs+=("$f") ;;
-        esac
+    for f in chrono_utils cmsg errors file format hex logging map_utils \
+             memory misc no_destructor parsenetaddress pipe process \
+             properties quick_exit result sorted_vector stringprintf strings \
+             threads; do
+        srcs+=("$AOSP/libbase/$f.cpp")
     done
     "$cxx" -std=c++20 -O1 -w -D'__builtin_available(...)=1' -include algorithm -include cstdint -include memory -include string -include vector \
         "${inc[@]}" -I"$obj" -I"$AOSP/libbase/include" \
