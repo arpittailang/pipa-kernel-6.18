@@ -1,6 +1,6 @@
 diff --git a/common/CodecMessageThread.cpp b/common/CodecMessageThread.cpp
 new file mode 100644
-index 0000000..d33ff45
+index 0000000..b10f4c9
 --- /dev/null
 +++ b/common/CodecMessageThread.cpp
 @@ -0,0 +1,94 @@
@@ -60,7 +60,7 @@ index 0000000..d33ff45
 +
 +void CodecMessageThread::Stop() {
 +    ::base::RunLoop* runLoop = nullptr;
-+    ::base::scoped_refptr<::base::SequencedTaskRunner> taskRunner;
++    scoped_refptr<::base::SequencedTaskRunner> taskRunner;
 +    {
 +        std::lock_guard<std::mutex> lock(mMutex);
 +        runLoop = mRunLoop;
@@ -100,7 +100,7 @@ index 0000000..d33ff45
 +}  // namespace android
 diff --git a/common/include/v4l2_codec2/common/CodecMessageThread.h b/common/include/v4l2_codec2/common/CodecMessageThread.h
 new file mode 100644
-index 0000000..5f69132
+index 0000000..371af5a
 --- /dev/null
 +++ b/common/include/v4l2_codec2/common/CodecMessageThread.h
 @@ -0,0 +1,68 @@
@@ -156,7 +156,7 @@ index 0000000..5f69132
 +    void Stop();
 +
 +    bool IsRunning() const { return mTaskRunner != nullptr; }
-+    ::base::scoped_refptr<::base::SequencedTaskRunner> task_runner() const { return mTaskRunner; }
++    scoped_refptr<::base::SequencedTaskRunner> task_runner() const { return mTaskRunner; }
 +
 +private:
 +    void threadLoop();
@@ -166,7 +166,7 @@ index 0000000..5f69132
 +    mutable std::mutex mMutex;
 +    std::condition_variable mCv;
 +    ::base::RunLoop* mRunLoop = nullptr;
-+    ::base::scoped_refptr<::base::SequencedTaskRunner> mTaskRunner;
++    scoped_refptr<::base::SequencedTaskRunner> mTaskRunner;
 +};
 +
 +}  // namespace android
