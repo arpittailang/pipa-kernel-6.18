@@ -450,8 +450,10 @@ while IFS= read -r f; do
 done < <(find "$SCRIPT_DIR/aidl-media-c2/android" -name '*.cpp')
 
 AIDL_SVC_INCLUDES=(
-    -I"$SCRIPT_DIR/aidl-media-c2/aidl"
+    -I"$SCRIPT_DIR/aidl-media-c2"
     -I"$AOSP/av/media/codec2/hal/aidl/include"
+    -I"$AOSP/interfaces/media/bufferpool/aidl/default/include"
+    -I"$AOSP/interfaces/common/support/include"
 )
 
 AIDL_SVC_OUT="$OUT/android.hardware.media.c2-service-v4l2"
