@@ -1,4 +1,251 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-ERROR: Cannot enforce minor version uprevs for android.hardware.media.c2@1.2: Found package android.hardware.media.c2@1.0 but missing android.hardware.media.c2@1.1; you cannot skip a minor version.
-ERROR: Could not parse android.hardware.media.c2@1.2::types. Aborting.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/plugin_store/V4L2PluginStore.cpp:15:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2BqBufferPriv.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/bufferqueue/2.0/IGraphicBufferProducer.h:4:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/bufferqueue/2.0/IProducerListener.h:4:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hidl/base/1.0/IBase.h:4:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hidl/base/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/Common.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/EncodeHelpers.cpp:14:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:25:10: fatal error: 'android-base/unique_fd.h' file not found
+   25 | #include <android-base/unique_fd.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/FormatConverter.cpp:17:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/av/media/codec2/vndk/include/C2PlatformSupport.h:25:10: fatal error: 'android-base/unique_fd.h' file not found
+   25 | #include <android-base/unique_fd.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/H264NalParser.cpp:8:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/H264NalParser.h:10:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:10:10: fatal error: 'media/stagefright/foundation/ABitReader.h' file not found
+   10 | #include <media/stagefright/foundation/ABitReader.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/HEVCNalParser.cpp:8:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/HEVCNalParser.h:10:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:10:10: fatal error: 'media/stagefright/foundation/ABitReader.h' file not found
+   10 | #include <media/stagefright/foundation/ABitReader.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/NalParser.cpp:10:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/NalParser.h:10:10: fatal error: 'media/stagefright/foundation/ABitReader.h' file not found
+   10 | #include <media/stagefright/foundation/ABitReader.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:240:17: error: no matching function for call to 'isValidPlane'
+  240 |     ALOG_ASSERT(isValidPlane(plane, format));
+      |                 ^~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
+  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
+      |                                               ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
+  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
+      |                                                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
+  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
+      |                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
+  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
+      |                                                   ^~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoPixelFormat.h:83:6: note: candidate function not viable: no known conversion from 'size_t' (aka 'unsigned long') to 'VideoPixelFormat' for 1st argument
+   83 | bool isValidPlane(VideoPixelFormat format, size_t plane);
+      |      ^            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:260:17: error: no matching function for call to 'isValidPlane'
+  260 |     ALOG_ASSERT(isValidPlane(plane, format));
+      |                 ^~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
+  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
+      |                                               ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
+  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
+      |                                                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
+  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
+      |                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
+  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
+      |                                                   ^~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoPixelFormat.h:83:6: note: candidate function not viable: no known conversion from 'size_t' (aka 'unsigned long') to 'VideoPixelFormat' for 1st argument
+   83 | bool isValidPlane(VideoPixelFormat format, size_t plane);
+      |      ^            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:268:17: error: no matching function for call to 'isValidPlane'
+  268 |     ALOG_ASSERT(isValidPlane(plane, format));
+      |                 ^~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
+  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
+      |                                               ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
+  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
+      |                                                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
+  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
+      |                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
+  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
+      |                                                   ^~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoPixelFormat.h:83:6: note: candidate function not viable: no known conversion from 'size_t' (aka 'unsigned long') to 'VideoPixelFormat' for 1st argument
+   83 | bool isValidPlane(VideoPixelFormat format, size_t plane);
+      |      ^            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoPixelFormat.cpp:302:35: error: no member named 'size' in namespace 'base'
+  302 |         ALOG_ASSERT(plane < base::size(bytes_per_element));
+      |                             ~~~~~~^
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:175:47: note: expanded from macro 'ALOG_ASSERT'
+  175 | #define ALOG_ASSERT(cond, ...) LOG_FATAL_IF(!(cond), ##__VA_ARGS__)
+      |                                               ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:162:53: note: expanded from macro 'LOG_FATAL_IF'
+  162 | #define LOG_FATAL_IF(cond, ...) LOG_ALWAYS_FATAL_IF(cond, ##__VA_ARGS__)
+      |                                                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/include/log/log_main.h:135:21: note: expanded from macro 'LOG_ALWAYS_FATAL_IF'
+  135 |   ((__predict_false(cond)) ? (__FAKE_USE_VA_ARGS(__VA_ARGS__),                            \
+      |                     ^~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/android-ndk-r28b/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/sys/cdefs.h:141:48: note: expanded from macro '__predict_false'
+  141 | #define __predict_false(exp)    __builtin_expect((exp) != 0, 0)
+      |                                                   ^~~
+4 errors generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/VideoTypes.cpp:8:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentCommon.cpp:8:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2ComponentCommon.h:8:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentFactory.cpp:8:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2ComponentFactory.h:13:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2ComponentStore.cpp:18:10: fatal error: 'media/stagefright/foundation/MediaDefs.h' file not found
+   18 | #include <media/stagefright/foundation/MediaDefs.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp:8:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2DecodeComponent.h:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeComponent.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h:15:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Decoder.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBuffer.h:30:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/native/libs/ui/include/ui/GraphicBufferMapper.h:25:10: fatal error: 'android-base/unique_fd.h' file not found
+   25 | #include <android-base/unique_fd.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Device.cpp:13:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2DevicePoller.cpp:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Device.h:26:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2EncodeComponent.cpp:8:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2EncodeComponent.h:8:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/EncodeComponent.h:27:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/V4L2Encoder.cpp:8:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Encoder.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/ComponentStore.cpp:8:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/ComponentStore.h:13:10: fatal error: 'android-base/thread_annotations.h' file not found
+   13 | #include <android-base/thread_annotations.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/DecodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeComponent.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h:15:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/DecodeInterface.cpp:8:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h:15:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeComponent.cpp:9:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/EncodeComponent.h:27:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/EncodeInterface.cpp:8:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/EncodeInterface.h:17:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/VideoDecoder.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/VideoDecoder.h:13:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/VideoEncoder.cpp:5:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/VideoEncoder.h:15:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/Common.h:18:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/VideoFramePool.cpp:8:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/components/include/v4l2_codec2/components/VideoFramePool.h:20:
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:12:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-includes/android/hardware/graphics/common/1.0/types.h:4:10: fatal error: 'hidl/HidlSupport.h' file not found
+    4 | #include <hidl/HidlSupport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+1 error generated.
