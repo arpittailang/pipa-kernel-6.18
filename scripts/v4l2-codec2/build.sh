@@ -461,6 +461,7 @@ AIDL_SVC_INCLUDES=(
     -I"$AOSP/av/media/codec2/hal/plugin/internal"
     -I"$AOSP/av/media/ndk/include"
     -I"$AOSP/interfaces/media/bufferpool/aidl/default/include"
+    -I"$AOSP/native/headers/media_plugin/media/openmax"
     -I"$AOSP/interfaces/common/support/include"
 )
 
