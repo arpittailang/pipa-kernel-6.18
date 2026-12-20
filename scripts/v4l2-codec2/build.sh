@@ -43,12 +43,13 @@ build_hidl_gen() {
           -I"$HIDL_SRC/utils/include")
     for f in "$AOSP"/libbase/*.cpp; do
         case "$f" in
-        *_test.cpp | */utf8.cpp) ;;
+        *_test.cpp | */test_*.cpp | */test_main.cpp | */utf8.cpp) ;;
         *) srcs+=("$f") ;;
         esac
     done
-    "$cxx" -std=c++17 -O1 -w \
+    "$cxx" -std=c++20 -O1 -w \
         "${inc[@]}" -I"$obj" -I"$AOSP/libbase/include" \
+        -I"$AOSP/native/libs/utils/include" \
         -I"$AOSP/jsoncpp/include" -I"$AOSP/logging/liblog/include" \
         "$HIDL_SRC"/*.cpp "${srcs[@]}" \
         "$AOSP"/jsoncpp/src/lib_json/*.cpp \
