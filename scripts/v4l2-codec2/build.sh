@@ -297,8 +297,13 @@ LIBCXX_FLAGS=(
 # No libc++ in DT_NEEDED: the store is a plugin loaded by the codec2 service,
 # which already has the platform libc++.so. Undefined symbols are allowed in
 # a shared library and resolve from the host process at load time.
+# -DNDEBUG: the device's libchrome.so is a release build, so its
+# RefCountedThreadSafe objects never set in_dtor_. Compiling our
+# libchrome_compat shim with DCHECKs enabled made every codec interface
+# creation abort ("RefCountedThreadSafe object deleted without calling
+# Release()", BOOT_LOG 2026-12-21).
 "$CXX" --target="aarch64-linux-android$API" \
-    -std=c++23 -O2 -fPIC -shared -nostdlib++ \
+    -std=c++23 -O2 -DNDEBUG -fPIC -shared -nostdlib++ \
     "${LIBCXX_FLAGS[@]}" \
     -Wno-unused-parameter -Wno-deprecated-declarations \
     "${INCLUDES[@]}" "${SRCS[@]}" \
