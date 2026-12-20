@@ -230,3 +230,21 @@ Key sources:
   before and after each build.
 - Before porting a 4.19 feature, do a web/GitHub search for an existing
   solution and publish the research in docs/.
+
+### Deployment scaffold
+
+`resources/ksu-modules/current/pipa_v4l2_codec2` holds the ready-to-fill KSU
+module (module.prop, service.sh, media_codecs_c2_v4l2.xml with c2.v4l2 avc/
+hevc/vp8/vp9 decoders). It is inert until the arm64 binaries exist; service.sh
+bind-mounts the XML and starts `android.hardware.media.c2@1.2-service-v4l2`
+from files/bin/hw with files/lib64 on LD_LIBRARY_PATH. Disable
+pipa_sw_video_decode while it is active (both mount the same XML).
+
+### Build reality check
+
+plugin_store/Android.bp needs libchrome, libstagefright_{foundation,
+bufferqueue_helper,bufferpool@1.0}, libui, libhidlbase, libnativewindow,
+libhardware, libcutils, liblog + codec2 headers. A manual cross-build means
+sparse-cloning those AOSP header repos and linking against the device libs
+under /system/lib64 and /vendor/lib64; a full AOSP tree is not available
+here. That is the next session-sized task.
