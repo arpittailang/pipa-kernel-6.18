@@ -82,6 +82,7 @@ int posix_strerror_r(int errnum, char *buf, size_t buflen) {
     strcpy(buf, s);
     return 0;
 }
+}
 EOF
     srcs+=("$obj/compat.cpp")
     "$cxx" -std=c++20 -O1 -w -D'__builtin_available(...)=1' -include algorithm -include atomic -include stdatomic.h -include cstdint -include optional -include cstring -include memory -include string -include vector \
