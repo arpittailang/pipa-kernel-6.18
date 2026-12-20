@@ -184,6 +184,18 @@ printf '#pragma once\n#define FRIEND_TEST(tc, tn) friend class tc##_##tn##_Test\
     > "$SHIM/gtest/gtest_prod.h"
 cp "$SHIM/gtest/gtest_prod.h" "$SHIM/testing/gtest/include/gtest/gtest_prod.h"
 
+# aconfig-generated media codec flags are not available outside an AOSP build.
+# Minimal stand-in: large_audio_frame defaults to off.
+cat > "$SHIM/com_android_media_codec_flags.h" <<'EOF'
+#pragma once
+namespace com::android::media::codec::flags {
+struct provider_t {
+    bool large_audio_frame() const { return false; }
+};
+inline provider_t* provider_ = new provider_t();
+}  // namespace com::android::media::codec::flags
+EOF
+
 INCLUDES=(
     -I"$SHIM"
     -I"$HIDL_INC"
@@ -263,14 +275,31 @@ SERVICE_SRCS=(
     "$SRC/service/service.cpp"
     "$AOSP/av/media/codec2/hal/plugin/DefaultFilterPlugin.cpp"
     "$AOSP/av/media/codec2/hal/plugin/FilterWrapper.cpp"
+    "$AOSP/av/media/codec2/hal/common/MultiAccessUnitHelper.cpp"
 )
 for d in "$AOSP/av/media/codec2/hal/hidl/1.0/utils" \
-         "$AOSP/av/media/codec2/hal/hidl/1.2/utils" \
-         "$AOSP/av/media/codec2/hal/common"; do
+         "$AOSP/av/media/codec2/hal/hidl/1.2/utils"; do
     for f in "$d"/*.cpp; do
         [ -e "$f" ] && SERVICE_SRCS+=("$f")
     done
 done
+
+# The service side is built against bufferpool@2.0 (the store side against
+# 1.0): both ship a bufferpool/ClientManager.h with the same name, so the two
+# include sets cannot be mixed in one compiler invocation.
+SERVICE_INCLUDES=()
+for i in "${INCLUDES[@]}"; do
+    case "$i" in
+        *"/av/media/module/bufferpool/1.0/include") continue ;;
+    esac
+    SERVICE_INCLUDES+=("$i")
+done
+SERVICE_INCLUDES+=(
+    -I"$AOSP/av/media/module/bufferpool/2.0/include"
+    -I"$AOSP/av/media/codec2/hal/plugin/include"
+    -I"$AOSP/av/media/codec2/hal/plugin/internal"
+    -I"$AOSP/av/media/module/bqhelper/include"
+)
 
 # The device provides the real libraries. Empty stubs only add DT_NEEDED
 # entries so the dynamic linker loads them and resolves our undefined
@@ -279,8 +308,8 @@ done
 STUB="$OUT/stubs"
 mkdir -p "$STUB"
 STUB_FLAGS=()
-for lib in log utils cutils base hidlbase hidltransport hwbinder \
-           codec2 codec2_vndk avservices_minijail_vendor c++_shared; do
+for lib in log utils cutils base hidlbase hwbinder \
+           codec2 codec2_vndk ui gui avservices_minijail c++_shared; do
     printf 'int __pipa_stub_%s;\n' "$(echo "$lib" | tr -c 'a-zA-Z0-9' '_')" | \
         "$CXX" --target="aarch64-linux-android$API" -shared -fPIC -x c++ - \
         -nostdlib++ -o "$STUB/lib$lib.so"
@@ -292,7 +321,7 @@ SERVICE_OUT="$OUT/android.hardware.media.c2@1.2-service-v4l2"
     -std=c++17 -O2 -fPIE -pie -nostdlib++ \
     -DV4L2_CODEC2_SERVICE_V4L2_STORE \
     -Wno-unused-parameter -Wno-deprecated-declarations \
-    "${INCLUDES[@]}" \
+    "${SERVICE_INCLUDES[@]}" \
     -Wl,--unresolved-symbols=ignore-all -Wl,--allow-shlib-undefined \
     -Wl,--no-as-needed \
     -o "$SERVICE_OUT" "${SERVICE_SRCS[@]}" \

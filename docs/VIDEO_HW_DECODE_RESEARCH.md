@@ -350,3 +350,24 @@ the real compiler never takes: `intrin.h`/`sal.h` (MSVC),
 with `hidl-gen` (`android.hardware.graphics.*`, `media.bufferpool`,
 `media.c2`). `android/fdsan.h` comes from the NDK sysroot.
 
+### Milestone: libc2plugin_store.so builds (2026-12-20)
+
+The v4l2-codec2 workflow produced its first artifact at commit `c10c94285`:
+`v4l2-out/libc2plugin_store.so` (sha256 `24cece05...`). The final blockers
+were the NDK API clamp (requesting an API level the NDK does not ship loses
+`crtbegin_so.o`, `crtend_so.o` and `-llog` in one go, because all three live
+in the per-API sysroot lib dir) and the consolidated v4l2 source patch.
+
+### Service executable closure (next milestone, prepared offline)
+
+Mirror of the include roots over `service/service.cpp` plus the codec2 HAL
+plugin/common/utils sources. Extra roots required beyond the store build:
+`av/media/codec2/hal/common/include`, `libhwbinder/include`, and
+`av/media/module/minijail` (`minijail.h` lives in frameworks/av, not in
+external/minijail). Service sources: `service/service.cpp`,
+`hal/plugin/{DefaultFilterPlugin,FilterWrapper}.cpp`,
+`hal/hidl/{1.0,1.2}/utils/*.cpp`, `hal/common/*.cpp`. The executable links
+against empty stub libraries for DT_NEEDED entries (the device provides the
+real `.so` files) with `--unresolved-symbols=ignore-all`. Deployment still
+needs an init rc, sepolicy and a codec2 XML.
+
