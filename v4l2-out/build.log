@@ -1,7 +1,11 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-while importing android.hardware.graphics.bufferqueue@1.0::IGraphicBufferProducer at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/IComponent.hal:19.8-72.
-ERROR: Unable to import 'android.hardware.graphics.bufferqueue@1.0::IGraphicBufferProducer' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/IComponent.hal:19.8-72
-while importing android.hardware.media.omx@1.0::IGraphicBufferSource at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/IComponent.hal:21.8-59.
-ERROR: Unable to import 'android.hardware.media.omx@1.0::IGraphicBufferSource' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/media/c2/1.0/IComponent.hal:21.8-59
-ERROR: Could not parse android.hardware.media.c2@1.0::types. Aborting.
+while importing android.hardware.media@1.0::Fence at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/1.0/IGraphicBufferProducer.hal:19.8-40.
+ERROR: Unable to import 'android.hardware.media@1.0::Fence' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/1.0/IGraphicBufferProducer.hal:19.8-40
+while importing android.hardware.media@1.0::AnwBuffer at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/1.0/IGraphicBufferProducer.hal:20.8-44.
+ERROR: Unable to import 'android.hardware.media@1.0::AnwBuffer' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/1.0/IGraphicBufferProducer.hal:20.8-44
+while importing android.hardware.media@1.0::Rect at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/1.0/IGraphicBufferProducer.hal:21.8-39.
+ERROR: Unable to import 'android.hardware.media@1.0::Rect' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/1.0/IGraphicBufferProducer.hal:21.8-39
+while importing android.hardware.media@1.0::Region at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/1.0/IGraphicBufferProducer.hal:22.8-41.
+ERROR: Unable to import 'android.hardware.media@1.0::Region' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/1.0/IGraphicBufferProducer.hal:22.8-41
+ERROR: Could not parse android.hardware.graphics.bufferqueue@1.0::IGraphicBufferProducer. Aborting.
