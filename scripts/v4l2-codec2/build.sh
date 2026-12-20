@@ -55,16 +55,21 @@ build_hidl_gen() {
              -not -path '*/c2hal/*' -not -path '*/hidl2aidl/*' \
              -not -path '*/lint/*' -not -path '*/metadata/*' \
              -not -name 'test*' | sort)
-    # Host liblog (its Linux build is plain C++ + syscalls).
-    while IFS= read -r f; do
-        srcs+=("$f")
-    done < <(find "$AOSP/logging/liblog" -maxdepth 1 -name '*.cpp' \
-             -not -name '*test*' -not -name 'pmsg_*' | sort)
-    # Host-compatibility stub: bionic's strerror_r flavor.
+    # Host-compatibility stubs: liblog and bionic's strerror_r flavor.
     cat > "$obj/compat.cpp" <<'EOF'
 #include <cerrno>
 #include <cstring>
-extern "C" int posix_strerror_r(int errnum, char *buf, size_t buflen) {
+#include <log/log.h>
+extern "C" {
+void __android_log_set_logger(struct logger *) {}
+void __android_log_set_aborter(android_log_aborter_t) {}
+void __android_log_call_aborter(const char *) {}
+void __android_log_set_default_tag(const char *) {}
+int __android_log_write_log_message(struct log_message *) { return 0; }
+int __android_log_get_minimum_priority(void) { return ANDROID_LOG_DEFAULT; }
+void __android_log_set_minimum_priority(int) {}
+int __android_log_is_loggable(int, const char *, int) { return 0; }
+int posix_strerror_r(int errnum, char *buf, size_t buflen) {
     const char *s = strerror(errnum);
     if (!s) return EINVAL;
     if (strlen(s) >= buflen) {
@@ -171,3 +176,5 @@ SRCS=(
     -llog -o "$OUT/libc2plugin_store.so"
 
 echo "built $OUT/libc2plugin_store.so"
+
+
