@@ -16,10 +16,6 @@ Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec
   484 |                 || strcmp(ent->d_name + d_namelen - suffix_len, suffix)) {
       |                    ^~~~~~
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Coordinator.cpp:484:20: note: ‘strcmp’ is defined in header ‘<cstring>’; this is probably fixable by adding ‘#include <cstring>’
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/EnumType.cpp: In lambda function:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/EnumType.cpp:365:14: error: ‘reverse’ is not a member of ‘std’
-  365 |         std::reverse(enumerators.begin(), enumerators.end());
-      |              ^~~~~~~
 /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Interface.cpp:39:10: fatal error: hwbinder/IBinder.h: No such file or directory
    39 | #include <hwbinder/IBinder.h>
       |          ^~~~~~~~~~~~~~~~~~~~
@@ -157,82 +153,3 @@ compilation terminated.
       |          ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
       |                    |
       |                    char*
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy: In function ‘bool isValidInterfaceField(const std::string&, std::string*)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:92:18: error: no matching function for call to ‘find(std::vector<std::__cxx11::basic_string<char> >::const_iterator, std::vector<std::__cxx11::basic_string<char> >::const_iterator, const std::string&)’
-   92 |     if (std::find(reserved.begin(), reserved.end(), identifier) != reserved.end()) {
-      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:92:18: note: there is 1 candidate
-In file included from /usr/include/c++/15/bits/locale_facets.h:50,
-                 from /usr/include/c++/15/bits/basic_ios.h:39,
-                 from /usr/include/c++/15/ios:48,
-                 from /usr/include/c++/15/bits/ostream.h:43,
-                 from /usr/include/c++/15/ostream:42,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Location.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/NamedType.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/Scope.h:21,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/AST.h:30,
-                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:19:
-/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: candidate 1: ‘template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT>::__value, std::istreambuf_iterator<_CharT> >::__type std::find(istreambuf_iterator<_CharT>, istreambuf_iterator<_CharT>, const _CharT2&)’
-  437 |     find(istreambuf_iterator<_CharT> __first,
-      |     ^~~~
-/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: template argument deduction/substitution failed:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:92:18: note:   ‘__gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >’ is not derived from ‘std::istreambuf_iterator<_CharT>’
-   92 |     if (std::find(reserved.begin(), reserved.end(), identifier) != reserved.end()) {
-      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy: In function ‘bool isValidStructField(const std::string&, std::string*)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:105:18: error: no matching function for call to ‘find(std::vector<std::__cxx11::basic_string<char> >::const_iterator, std::vector<std::__cxx11::basic_string<char> >::const_iterator, const std::string&)’
-  105 |     if (std::find(reserved.begin(), reserved.end(), identifier) != reserved.end()) {
-      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:105:18: note: there is 1 candidate
-/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: candidate 1: ‘template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT>::__value, std::istreambuf_iterator<_CharT> >::__type std::find(istreambuf_iterator<_CharT>, istreambuf_iterator<_CharT>, const _CharT2&)’
-  437 |     find(istreambuf_iterator<_CharT> __first,
-      |     ^~~~
-/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: template argument deduction/substitution failed:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:105:18: note:   ‘__gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >’ is not derived from ‘std::istreambuf_iterator<_CharT>’
-  105 |     if (std::find(reserved.begin(), reserved.end(), identifier) != reserved.end()) {
-      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy: In function ‘bool isValidIdentifier(const std::string&, std::string*)’:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:156:18: error: no matching function for call to ‘find(std::vector<std::__cxx11::basic_string<char> >::const_iterator, std::vector<std::__cxx11::basic_string<char> >::const_iterator, const std::string&)’
-  156 |     if (std::find(keywords.begin(), keywords.end(), identifier) != keywords.end()) {
-      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:156:18: note: there is 1 candidate
-/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: candidate 1: ‘template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT>::__value, std::istreambuf_iterator<_CharT> >::__type std::find(istreambuf_iterator<_CharT>, istreambuf_iterator<_CharT>, const _CharT2&)’
-  437 |     find(istreambuf_iterator<_CharT> __first,
-      |     ^~~~
-/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: template argument deduction/substitution failed:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:156:18: note:   ‘__gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >’ is not derived from ‘std::istreambuf_iterator<_CharT>’
-  156 |     if (std::find(keywords.begin(), keywords.end(), identifier) != keywords.end()) {
-      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:161:18: error: no matching function for call to ‘find(std::vector<std::__cxx11::basic_string<char> >::const_iterator, std::vector<std::__cxx11::basic_string<char> >::const_iterator, const std::string&)’
-  161 |     if (std::find(cppKeywords.begin(), cppKeywords.end(), identifier) != cppKeywords.end()) {
-      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:161:18: note: there is 1 candidate
-/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: candidate 1: ‘template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT>::__value, std::istreambuf_iterator<_CharT> >::__type std::find(istreambuf_iterator<_CharT>, istreambuf_iterator<_CharT>, const _CharT2&)’
-  437 |     find(istreambuf_iterator<_CharT> __first,
-      |     ^~~~
-/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: template argument deduction/substitution failed:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:161:18: note:   ‘__gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >’ is not derived from ‘std::istreambuf_iterator<_CharT>’
-  161 |     if (std::find(cppKeywords.begin(), cppKeywords.end(), identifier) != cppKeywords.end()) {
-      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:166:18: error: no matching function for call to ‘find(std::vector<std::__cxx11::basic_string<char> >::const_iterator, std::vector<std::__cxx11::basic_string<char> >::const_iterator, const std::string&)’
-  166 |     if (std::find(javaKeywords.begin(), javaKeywords.end(), identifier) != javaKeywords.end()) {
-      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:166:18: note: there is 1 candidate
-/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: candidate 1: ‘template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT>::__value, std::istreambuf_iterator<_CharT> >::__type std::find(istreambuf_iterator<_CharT>, istreambuf_iterator<_CharT>, const _CharT2&)’
-  437 |     find(istreambuf_iterator<_CharT> __first,
-      |     ^~~~
-/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: template argument deduction/substitution failed:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:166:18: note:   ‘__gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >’ is not derived from ‘std::istreambuf_iterator<_CharT>’
-  166 |     if (std::find(javaKeywords.begin(), javaKeywords.end(), identifier) != javaKeywords.end()) {
-      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:171:18: error: no matching function for call to ‘find(std::vector<std::__cxx11::basic_string<char> >::const_iterator, std::vector<std::__cxx11::basic_string<char> >::const_iterator, const std::string&)’
-  171 |     if (std::find(cppCollide.begin(), cppCollide.end(), identifier) != cppCollide.end()) {
-      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:171:18: note: there is 1 candidate
-/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: candidate 1: ‘template<class _CharT2> typename __gnu_cxx::__enable_if<std::__is_char<_CharT>::__value, std::istreambuf_iterator<_CharT> >::__type std::find(istreambuf_iterator<_CharT>, istreambuf_iterator<_CharT>, const _CharT2&)’
-  437 |     find(istreambuf_iterator<_CharT> __first,
-      |     ^~~~
-/usr/include/c++/15/bits/streambuf_iterator.h:437:5: note: template argument deduction/substitution failed:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/hidl/hidl-gen_y.yy:171:18: note:   ‘__gnu_cxx::__normal_iterator<const std::__cxx11::basic_string<char>*, std::vector<std::__cxx11::basic_string<char> > >’ is not derived from ‘std::istreambuf_iterator<_CharT>’
-  171 |     if (std::find(cppCollide.begin(), cppCollide.end(), identifier) != cppCollide.end()) {
-      |         ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
