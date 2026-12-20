@@ -42,15 +42,42 @@ build_hidl_gen() {
     inc+=(-I"$HIDL_SRC/hashing/include" -I"$HIDL_SRC/host_utils/include"
           -I"$HIDL_SRC/utils/include")
     for f in chrono_utils cmsg errors file format hex logging map_utils \
-             memory misc no_destructor parsenetaddress pipe process \
+             memory misc no_destructor parsenetaddress parsebool pipe process \
              properties quick_exit result sorted_vector stringprintf strings \
              threads; do
         [ -f "$AOSP/libbase/$f.cpp" ] && srcs+=("$AOSP/libbase/$f.cpp")
     done
-    # hidl-gen's own sources live in the root and in utils/host_utils/hashing.
+    # Only the hidl-gen tool sources, not the sibling tools (c2hal has its
+    # own main() and its own lexer).
     while IFS= read -r f; do
         srcs+=("$f")
-    done < <(find "$HIDL_SRC" -name '*.cpp' -not -path '*/test/*' -not -name 'test*' | sort)
+    done < <(find "$HIDL_SRC" -name '*.cpp' -not -path '*/test/*' \
+             -not -path '*/c2hal/*' -not -path '*/hidl2aidl/*' \
+             -not -path '*/lint/*' -not -path '*/metadata/*' \
+             -not -name 'test*' | sort)
+    # Host-compatibility stubs: liblog and bionic-only helpers.
+    cat > "$obj/compat.cpp" <<'EOF'
+#include <cerrno>
+#include <cstring>
+extern "C" {
+void __android_log_call_aborter(const char *) {}
+void __android_log_set_default_tag(const char *) {}
+int posix_strerror_r(int errnum, char *buf, size_t buflen) {
+    const char *s = strerror(errnum);
+    if (!s) return EINVAL;
+    if (strlen(s) >= buflen) {
+        if (buflen) {
+            memcpy(buf, s, buflen - 1);
+            buf[buflen - 1] = 0;
+        }
+        return ERANGE;
+    }
+    strcpy(buf, s);
+    return 0;
+}
+}
+EOF
+    srcs+=("$obj/compat.cpp")
     "$cxx" -std=c++20 -O1 -w -D'__builtin_available(...)=1' -include algorithm -include cstdint -include optional -include cstring -include memory -include string -include vector \
         "${inc[@]}" -I"$obj" -I"$AOSP/libbase/include" \
         -I"$AOSP/native/libs/utils/include" -I"$AOSP/core/libutils/include" -I"$AOSP/libhwbinder/include" \
