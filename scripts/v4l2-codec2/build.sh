@@ -282,7 +282,7 @@ LIBCXX_FLAGS=(
 # which already has the platform libc++.so. Undefined symbols are allowed in
 # a shared library and resolve from the host process at load time.
 "$CXX" --target="aarch64-linux-android$API" \
-    -std=c++17 -O2 -fPIC -shared -nostdlib++ \
+    -std=c++23 -O2 -fPIC -shared -nostdlib++ \
     "${LIBCXX_FLAGS[@]}" \
     -Wno-unused-parameter -Wno-deprecated-declarations \
     "${INCLUDES[@]}" "${SRCS[@]}" \
@@ -351,7 +351,7 @@ done
 
 SERVICE_OUT="$OUT/android.hardware.media.c2@1.2-service-v4l2"
 "$CXX" --target="aarch64-linux-android$API" \
-    -std=c++17 -O2 -fPIE -pie -nostdlib++ \
+    -std=c++23 -O2 -fPIE -pie -nostdlib++ \
     "${LIBCXX_FLAGS[@]}" \
     -DV4L2_CODEC2_SERVICE_V4L2_STORE \
     -Wno-unused-parameter -Wno-deprecated-declarations \
