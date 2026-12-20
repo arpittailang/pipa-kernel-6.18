@@ -62,6 +62,10 @@ bool CallbackBase::MaybeValid() const {
   return bind_state_->MaybeValid();
 }
 
+bool WeakReference::Flag::MaybeValid() const {
+  return !invalidated_.IsSet();
+}
+
 bool WeakReference::IsValid() const {
   return flag_ && flag_->IsValid();
 }
