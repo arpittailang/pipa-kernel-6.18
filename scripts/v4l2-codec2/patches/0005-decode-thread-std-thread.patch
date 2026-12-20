@@ -1,0 +1,180 @@
+diff --git a/components/DecodeComponent.cpp b/components/DecodeComponent.cpp
+index 00880d7..afb65b5 100644
+--- a/components/DecodeComponent.cpp
++++ b/components/DecodeComponent.cpp
+@@ -20,7 +20,10 @@
+ #include <SimpleC2Interface.h>
+ #include <base/bind.h>
+ #include <base/callback_helpers.h>
++#include <base/message_loop/message_loop.h>
++#include <base/run_loop.h>
+ #include <base/strings/stringprintf.h>
++#include <base/threading/thread_task_runner_handle.h>
+ #include <base/time/time.h>
+ #include <cutils/properties.h>
+ #include <log/log.h>
+@@ -137,14 +140,47 @@ DecodeComponent::DecodeComponent(uint32_t debugStreamId, const std::string& name
+ 
+ DecodeComponent::~DecodeComponent() {
+     ALOGV("%s()", __func__);
+-    if (mDecoderThread.IsRunning() && !mDecoderTaskRunner->RunsTasksInCurrentSequence()) {
++    if (mDecoderTaskRunner && !mDecoderTaskRunner->RunsTasksInCurrentSequence()) {
+         mDecoderTaskRunner->PostTask(FROM_HERE,
+                                      ::base::BindOnce(&DecodeComponent::releaseTask, mWeakThis));
+-        mDecoderThread.Stop();
++        quitAndJoinDecoderThread();
++    } else if (mDecoderThread.joinable()) {
++        // Destructed on the decoder thread itself: it cannot join itself.
++        // Ask the loop to quit and let the thread finish on its own.
++        if (mDecoderRunLoop) mDecoderRunLoop->Quit();
++        mDecoderThread.detach();
+     }
+     ALOGV("%s() done", __func__);
+ }
+ 
++void DecodeComponent::decoderThreadLoop() {
++    ::base::MessageLoop loop(::base::MessageLoop::TYPE_DEFAULT);
++    loop.BindToCurrentThread();
++    ::base::RunLoop runLoop;
++    {
++        std::lock_guard<std::mutex> lock(mDecoderThreadMutex);
++        mDecoderRunLoop = &runLoop;
++        mDecoderTaskRunner = ::base::ThreadTaskRunnerHandle::Get();
++    }
++    mDecoderThreadCv.notify_all();
++    runLoop.Run();
++    // Do not touch members past this point: the owner may already be gone.
++}
++
++void DecodeComponent::quitAndJoinDecoderThread() {
++    {
++        std::lock_guard<std::mutex> lock(mDecoderThreadMutex);
++        if (mDecoderTaskRunner && mDecoderRunLoop) {
++            mDecoderTaskRunner->PostTask(
++                    FROM_HERE,
++                    ::base::BindOnce(&::base::RunLoop::Quit, ::base::Unretained(mDecoderRunLoop)));
++        }
++    }
++    if (mDecoderThread.joinable() && mDecoderThread.get_id() != std::this_thread::get_id()) {
++        mDecoderThread.join();
++    }
++}
++
+ c2_status_t DecodeComponent::start() {
+     ALOGV("%s()", __func__);
+     std::lock_guard<std::mutex> lock(mStartStopLock);
+@@ -155,11 +191,12 @@ c2_status_t DecodeComponent::start() {
+         return C2_BAD_STATE;
+     }
+ 
+-    if (!mDecoderThread.Start()) {
+-        ALOGE("Decoder thread failed to start.");
+-        return C2_CORRUPTED;
++    {
++        std::unique_lock<std::mutex> threadLock(mDecoderThreadMutex);
++        mDecoderThread = std::thread([this] { decoderThreadLoop(); });
++        mDecoderThreadCv.wait(threadLock, [this] { return mDecoderTaskRunner != nullptr; });
+     }
+-    mDecoderTaskRunner = mDecoderThread.task_runner();
++    ALOGI("%s: runner=%p", __func__, mDecoderTaskRunner.get());
+     mWeakThis = mWeakThisFactory.GetWeakPtr();
+ 
+     c2_status_t status = C2_CORRUPTED;
+@@ -219,10 +256,10 @@ c2_status_t DecodeComponent::stop() {
+         return C2_BAD_STATE;
+     }
+ 
+-    if (mDecoderThread.IsRunning()) {
++    if (mDecoderTaskRunner) {
+         mDecoderTaskRunner->PostTask(FROM_HERE,
+                                      ::base::BindOnce(&DecodeComponent::stopTask, mWeakThis));
+-        mDecoderThread.Stop();
++        quitAndJoinDecoderThread();
+         mDecoderTaskRunner = nullptr;
+     }
+ 
+@@ -255,10 +292,10 @@ c2_status_t DecodeComponent::release() {
+     ALOGV("%s()", __func__);
+     std::lock_guard<std::mutex> lock(mStartStopLock);
+ 
+-    if (mDecoderThread.IsRunning()) {
++    if (mDecoderTaskRunner) {
+         mDecoderTaskRunner->PostTask(FROM_HERE,
+                                      ::base::BindOnce(&DecodeComponent::releaseTask, mWeakThis));
+-        mDecoderThread.Stop();
++        quitAndJoinDecoderThread();
+         mDecoderTaskRunner = nullptr;
+     }
+ 
+@@ -292,7 +329,7 @@ c2_status_t DecodeComponent::setListener_vb(const std::shared_ptr<C2Component::L
+     }
+ 
+     // If the decoder thread is not running it's safe to update the listener directly.
+-    if (!mDecoderThread.IsRunning()) {
++    if (!mDecoderTaskRunner) {
+         mListener = listener;
+         return C2_OK;
+     }
+diff --git a/components/include/v4l2_codec2/components/DecodeComponent.h b/components/include/v4l2_codec2/components/DecodeComponent.h
+index 27905c7..aae419e 100644
+--- a/components/include/v4l2_codec2/components/DecodeComponent.h
++++ b/components/include/v4l2_codec2/components/DecodeComponent.h
+@@ -6,7 +6,10 @@
+ #define ANDROID_V4L2_CODEC2_COMPONENTS_DECODE_COMPONENT_H
+ 
+ #include <atomic>
++#include <condition_variable>
+ #include <memory>
++#include <mutex>
++#include <thread>
+ 
+ #include <C2Component.h>
+ #include <C2ComponentFactory.h>
+@@ -15,12 +18,16 @@
+ #include <base/memory/weak_ptr.h>
+ #include <base/sequenced_task_runner.h>
+ #include <base/synchronization/waitable_event.h>
+-#include <base/threading/thread.h>
+ 
+ #include <v4l2_codec2/components/DecodeInterface.h>
+ #include <v4l2_codec2/components/VideoDecoder.h>
+ #include <v4l2_codec2/components/VideoFramePool.h>
+ 
++namespace base {
++class MessageLoop;
++class RunLoop;
++}  // namespace base
++
+ namespace android {
+ 
+ class DecodeComponent : public C2Component, public std::enable_shared_from_this<DecodeComponent> {
+@@ -57,6 +64,10 @@ protected:
+     virtual void startTask(c2_status_t* status, ::base::WaitableEvent* done) = 0;
+     void stopTask();
+     void releaseTask();
++    // Body of the decoder thread: owns a MessageLoop and runs it until Quit.
++    void decoderThreadLoop();
++    // Asks the decoder thread to quit its loop and joins it.
++    void quitAndJoinDecoderThread();
+     void queueTask(std::unique_ptr<C2Work> work);
+     void flushTask();
+     void drainTask();
+@@ -136,9 +147,15 @@ protected:
+     // The record of frame index to update color aspects. Details as above.
+     uint64_t mPendingColorAspectsChangeFrameIndex;
+ 
+-    // The device task runner and its sequence checker. We should interact with
+-    // |mDevice| on this.
+-    ::base::Thread mDecoderThread{"DecodeComponentDecoderThread"};
++    // The decoder thread. A plain std::thread driving a base::MessageLoop is
++    // used instead of base::Thread: the device's libchrome and the headers
++    // used here disagree on the base::Thread / MessageLoop member layout, so
++    // the inline base::Thread::task_runner() accessor returned null on the
++    // device. Only out-of-line libchrome entry points are used here.
++    std::thread mDecoderThread;
++    std::mutex mDecoderThreadMutex;
++    std::condition_variable mDecoderThreadCv;
++    ::base::RunLoop* mDecoderRunLoop = nullptr;
+     scoped_refptr<::base::SequencedTaskRunner> mDecoderTaskRunner;
+ 
+     ::base::WeakPtrFactory<DecodeComponent> mWeakThisFactory{this};
