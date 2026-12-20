@@ -58,6 +58,17 @@ Scanned every `.ko` in `_ref/official_vendor/lib/modules` for the
 | ASM_CMD_ADD_TOPOLOGIES 0x10dbe | `audio_q6.ko` | `send_asm_custom_topology` |
 | AFE_CMD_ADD_TOPOLOGIES 0x100f8 | `audio_q6.ko` | `afe_send_custom_topology` |
 
+CORRECTION (P618-107): the ADM row is wrong. The scan only looked for literal
+`movz/movk` constants, and `adm_open` computes the opcode by addition:
+`mov w8, #0x250; movk w8, #0x24, lsl 16; ... add w10, w19, #0x21` with
+w19 = 0x10314 gives `hdr_field 0x250, pkt_size 0x24, opcode 0x10335` in the
+stack-built packet at 0x63f8-0x641c. So `adm_open` does build
+ADM_CMD_ADD_TOPOLOGIES from cal slot 0 (ADM_CUST_TOPOLOGY, type 10) when a
+block exists - exactly like the 4.19 reference `send_adm_custom_topology()`.
+This does not change Evidence 3: the HAL never SETs cal type 10 on this
+ROM, so nothing is sent in practice. Lesson: an "opcode absent" claim from a
+literal scan is not proof of absence.
+
 `audio_q6.ko` also exports `adm_send_calibration`, `adm_set_cal` etc., but no
 other stock module calls them for cal type 10 (checked relocation tables of
 all modules). In the 4.19 reference source, `send_adm_custom_topology()` sends
@@ -146,23 +157,62 @@ ADM answering `ADSP_ENEEDMORE` for the DAP records in band (P618-103).
 INFERRED: this table is what the removed P618-092 "cal-topology
 substitution" was approximating; the substitution in `q6adm` was the wrong
 place, but the effect (open the COPP with the MiSound topology) matches
-stock. Open questions: the exact record grammar of the 5556-byte type-39
-container (u32 count 102 followed by variable entries mixing
-topology/module ids) and which cal type feeds `afe_get_cal_topology_id`
-indices 8/9 - both need firmware/libacdbloader analysis.
+stock.
+
+## Evidence 7 - cal topology tables and the port plan (P618-107)
+
+Deep disassembly of `audio_q6.ko` (scripts in the temp dir, reproducible with
+`_ref\venv\Scripts\python.exe` + capstone):
+
+AFE (PROVEN):
+- `.init.text` 0x540: `cal_utils_create_cal_types(14, .bss+0x50e70+0x1868,
+  .rodata+0xd30)`. Index 8 = cal type 23 `AFE_TOPOLOGY`; index 9 = 45
+  `AFE_LSM_TOPOLOGY`, retried only for LSM ports.
+- `AFE_TOPOLOGY` cal_info is copied verbatim at payload+0x10:
+  `{u32 topology; u32 acdb_id; u32 path; u32 sample_rate}`
+  (`audio_cal_shared_ioctl` -> `cal_utils_set_cal` memcpy).
+- `afe_get_cal_topology_id` filters by `path` (RX/TX selector, port&1 or a
+  small table for ports 0x8002..0x8009), requires `acdb_id` to match the
+  per-port acdb id and `topology != 0`, then returns it.
+- `afe_send_port_topology_id` sends `AFE_CMD_ADD_TOPOLOGIES` (param word
+  0x1025a, payload `{u32 1, u32 topology}`) and caches the id at
+  `.bss+0x50e70+0x1510[port_idx]`; `afe_close` clears it; `afe_get_topology`
+  exports it.
+
+ADM (PROVEN):
+- `adm_open`'s topology is caller-supplied; no ADM cal produces it.
+- `adm_open` builds `ADM_CMD_ADD_TOPOLOGIES` for cal slot 0
+  (`ADM_CUST_TOPOLOGY`, type 10) when a block exists (see the Evidence 2
+  correction).
+- `adm_remap_and_send_cal_block` does not select cal types; it only gates on
+  `topology == 0xffffffff` and forwards an already-chosen block.
+- The AFE and ADM topology arrays are never copied between inside the
+  module; the handoff is external (`audio_platform.ko` imports `adm_open`,
+  `adm_get_topology_for_port_copp_idx`, `adm_get_default_copp_idx`).
+
+Minimal port plan:
+1. `q6afe`: per-port topology cache + per-port acdb id; implement the stock
+   index-8 cal read and `AFE_CMD_ADD_TOPOLOGIES` send; expose
+   `q6afe_get_topology(port_id)`.
+2. `q6adm`: keep the per-COPP table and the null-topology fallback; the
+   `copp_topology` module parameter stays a bisection aid only.
+3. `q6routing`: use the per-port topology from `q6afe` instead of the
+   hardcoded `NULL_COPP_TOPOLOGY`.
+4. Do not parse type 39 in the kernel and do not hardcode 0x1000a100.
 
 ## Conclusions
 
-1. There is no "real type-10 payload" to recover: this HAL never delivers one,
-   and the stock ADM never sends `ADD_TOPOLOGIES`. P618-089's "parked until a
-   type-10 payload exists" is resolved - it cannot exist on this ROM.
+1. There is no "real type-10 payload" to recover: this HAL never delivers one.
+   The stock ADM does build `ADD_TOPOLOGIES` for cal type 10, but with an
+   empty slot nothing is sent - P618-089's "parked until a type-10 payload
+   exists" is resolved: it cannot exist on this ROM.
 2. The type-39 container is ADM **audproc calibration** (cal index 1). It must
    go through the PP-params path (`ADM_CMD_SET_PP_PARAMS_V5`, opcode 0x10328),
    not through `ADD_TOPOLOGIES`.
-3. The MiSound topology is preloaded in the ADSP registry, so
-   `ADM_CMD_DEVICE_OPEN_V8` with 0x1000a100 should be accepted once the port
-   does not disturb the ADM first. The port's cal-topology substitution
-   (0x10312 -> 0x1000a100) is also not stock behavior and should be dropped.
+3. FALSIFIED in P618-106: `ADM_CMD_DEVICE_OPEN_V8` with 0x1000a100 (also
+   0x1000a101/0x1000a106/0x10010315) returns ADSP_EUNSUPPORTED (0x3), so the
+   MiSound topology cannot simply be passed in. The COPP topology has to be
+   the value the routing/userspace stack normally supplies (Evidence 7).
 4. Port cleanup: remove `adm_add_custom_topologies()` and the cal-topology
    substitution; register type 39 as a plain audproc cal. Then the ADM sees
    exactly the stock sequence.
