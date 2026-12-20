@@ -1,17 +1,105 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::LogdLogChunk(android::base::LogId, android::base::LogSeverity, char const*, char const*)':
-logging.cpp:(.text+0x48f): undefined reference to `__android_log_logd_logger'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::SetLogger(std::function<void (android::base::LogId, android::base::LogSeverity, char const*, char const*, unsigned int, char const*)>&&)':
-logging.cpp:(.text+0xc8d): undefined reference to `__android_log_set_logger'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::SetAborter(std::function<void (char const*)>&&)':
-logging.cpp:(.text+0xdda): undefined reference to `__android_log_set_aborter'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::LogMessage::LogLine(char const*, unsigned int, android::base::LogSeverity, char const*, char const*)':
-logging.cpp:(.text+0x10c9): undefined reference to `__android_log_write_log_message'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::GetMinimumLogSeverity()':
-logging.cpp:(.text+0x10f6): undefined reference to `__android_log_get_minimum_priority'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::ShouldLog(android::base::LogSeverity, char const*)':
-logging.cpp:(.text+0x111e): undefined reference to `__android_log_is_loggable'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::SetMinimumLogSeverity(android::base::LogSeverity)':
-logging.cpp:(.text+0x1139): undefined reference to `__android_log_set_minimum_priority'
-collect2: error: ld returned 1 exit status
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/core/libutils/include/utils/RWLock.h:28,
+                 from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/event_tag_map.cpp:36:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/core/libutils/include/utils/ThreadDefs.h:22:10: fatal error: system/graphics.h: No such file or directory
+   22 | #include <system/graphics.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_reader.cpp:41:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logger.h:29:3: error: ‘atomic_int’ does not name a type
+   29 |   atomic_int fd;
+      |   ^~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_reader.cpp: In function ‘int logdOpen(logger_list*)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_reader.cpp:283:36: error: ‘struct logger_list’ has no member named ‘fd’
+  283 |   sock = atomic_load(&logger_list->fd);
+      |                                    ^~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_reader.cpp:283:10: error: ‘atomic_load’ was not declared in this scope; did you mean ‘std::atomic_load’?
+  283 |   sock = atomic_load(&logger_list->fd);
+      |          ^~~~~~~~~~~
+      |          std::atomic_load
+In file included from /usr/include/c++/15/memory:83,
+                 from <command-line>:
+/usr/include/c++/15/bits/shared_ptr_atomic.h:157:5: note: ‘std::atomic_load’ declared here
+  157 |     atomic_load(const __shared_ptr<_Tp, _Lp>* __p)
+      |     ^~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_reader.cpp:364:39: error: ‘struct logger_list’ has no member named ‘fd’
+  364 |   ret = atomic_exchange(&logger_list->fd, sock);
+      |                                       ^~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_reader.cpp:364:9: error: ‘atomic_exchange’ was not declared in this scope; did you mean ‘std::atomic_exchange’?
+  364 |   ret = atomic_exchange(&logger_list->fd, sock);
+      |         ^~~~~~~~~~~~~~~
+      |         std::atomic_exchange
+/usr/include/c++/15/bits/shared_ptr_atomic.h:246:5: note: ‘std::atomic_exchange’ declared here
+  246 |     atomic_exchange(__shared_ptr<_Tp, _Lp>* __p, __shared_ptr<_Tp, _Lp> __r)
+      |     ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_reader.cpp: In function ‘void LogdClose(logger_list*)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_reader.cpp:392:44: error: ‘struct logger_list’ has no member named ‘fd’
+  392 |   int sock = atomic_exchange(&logger_list->fd, -1);
+      |                                            ^~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_reader.cpp:392:14: error: ‘atomic_exchange’ was not declared in this scope; did you mean ‘std::atomic_exchange’?
+  392 |   int sock = atomic_exchange(&logger_list->fd, -1);
+      |              ^~~~~~~~~~~~~~~
+      |              std::atomic_exchange
+/usr/include/c++/15/bits/shared_ptr_atomic.h:246:5: note: ‘std::atomic_exchange’ declared here
+  246 |     atomic_exchange(__shared_ptr<_Tp, _Lp>* __p, __shared_ptr<_Tp, _Lp> __r)
+      |     ^~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logd_writer.cpp:35:10: fatal error: private/android_filesystem_config.h: No such file or directory
+   35 | #include <private/android_filesystem_config.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logger_read.cpp:32:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logger.h:29:3: error: ‘atomic_int’ does not name a type
+   29 |   atomic_int fd;
+      |   ^~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logger_write.cpp:36:10: fatal error: private/android_filesystem_config.h: No such file or directory
+   36 | #include <private/android_filesystem_config.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logprint.cpp:36:10: fatal error: cutils/list.h: No such file or directory
+   36 | #include <cutils/list.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_reader.cpp:26:10: fatal error: cutils/list.h: No such file or directory
+   26 | #include <cutils/list.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_writer.cpp:29:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/logger.h:29:3: error: ‘atomic_int’ does not name a type
+   29 |   atomic_int fd;
+      |   ^~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_writer.cpp:32:8: error: ‘atomic_int’ does not name a type
+   32 | static atomic_int pmsg_fd;
+      |        ^~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_writer.cpp: In function ‘void GetPmsgFd()’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_writer.cpp:37:7: error: ‘pmsg_fd’ was not declared in this scope
+   37 |   if (pmsg_fd != 0) {
+      |       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_writer.cpp:56:8: error: ‘pmsg_fd’ was not declared in this scope
+   56 |   if (!pmsg_fd.compare_exchange_strong(uninitialized_value, new_fd)) {
+      |        ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_writer.cpp: In function ‘void PmsgClose()’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_writer.cpp:64:7: error: ‘pmsg_fd’ was not declared in this scope
+   64 |   if (pmsg_fd > 0) {
+      |       ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_writer.cpp:67:3: error: ‘pmsg_fd’ was not declared in this scope
+   67 |   pmsg_fd = 0;
+      |   ^~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_writer.cpp: In function ‘int PmsgWrite(log_id_t, const timespec*, const iovec*, size_t)’:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_writer.cpp:78:8: error: ‘ANDROID_DEBUGGABLE’ was not declared in this scope
+   78 |   if (!ANDROID_DEBUGGABLE) {
+      |        ^~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_writer.cpp:88:11: error: ‘SNET_EVENT_LOG_TAG’ was not declared in this scope
+   88 |       if (SNET_EVENT_LOG_TAG != *static_cast<uint32_t*>(vec[0].iov_base)) {
+      |           ^~~~~~~~~~~~~~~~~~
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_writer.cpp:96:7: error: ‘pmsg_fd’ was not declared in this scope
+   96 |   if (pmsg_fd <= 0) {
+      |       ^~~~~~~
+In file included from /usr/include/c++/15/bits/atomic_wait.h:48,
+                 from /usr/include/c++/15/bits/atomic_base.h:43,
+                 from /usr/include/c++/15/bits/shared_ptr_atomic.h:33,
+                 from /usr/include/c++/15/memory:83,
+                 from <command-line>:
+/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp/logging/liblog/pmsg_writer.cpp:150:35: error: ‘pmsg_fd’ was not declared in this scope
+  150 |   ret = TEMP_FAILURE_RETRY(writev(pmsg_fd, newVec, i));
+      |                                   ^~~~~~~
