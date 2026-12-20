@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Sparse-clone the AOSP header sources needed to cross-build v4l2_codec2.
+# Shallow-clone the AOSP sources needed to cross-build v4l2_codec2.
 # Usage: fetch-aosp.sh <branch-or-tag> <dest-dir>
-# First draft (P618-101): the dir list is best effort and will grow as the
+# First draft (P618-101): the repo list is best effort and will grow as the
 # compiler reports missing headers.
 set -euo pipefail
 
@@ -10,26 +10,25 @@ DEST="${2:?dest}"
 GERRIT="https://android.googlesource.com/platform"
 mkdir -p "$DEST"
 
-clone_sub() {
-    local repo="$1"; shift
+clone_repo() {
+    local repo="$1"
     local dir="$DEST/$(basename "$repo")"
-    if [ ! -d "$dir/.git" ]; then
-        git clone --depth 1 --filter=blob:none --sparse -b "$BRANCH" \
-            "$GERRIT/$repo" "$dir"
+    if [ -d "$dir/.git" ]; then
+        return
     fi
-    git -C "$dir" sparse-checkout set "$@"
+    # Fall back to the default branch when the requested one does not exist.
+    git clone --depth 1 -b "$BRANCH" "$GERRIT/$repo" "$dir" 2>/dev/null || \
+        git clone --depth 1 "$GERRIT/$repo" "$dir"
 }
 
-clone_sub frameworks/av \
-    media/codec2 media/libstagefright/foundation media/libstagefright/bufferpool
-clone_sub system/core libcutils libutils libsystem
-clone_sub system/logging liblog
-clone_sub frameworks/native libs/ui libs/nativewindow libs/arect
-clone_sub hardware/interfaces \
-    graphics/common/1.0 graphics/bufferqueue/2.0 media/c2/1.0 media/c2/1.2
-clone_sub hardware/libhardware include
-clone_sub external/libchrome base
-clone_sub external/libyuv files/include
-clone_sub external/minijail
+clone_repo frameworks/av
+clone_repo frameworks/native
+clone_repo system/core
+clone_repo system/logging
+clone_repo hardware/interfaces
+clone_repo hardware/libhardware
+clone_repo external/libchrome
+clone_repo external/libyuv
+clone_repo external/minijail
 
-echo "AOSP headers in $DEST"
+echo "AOSP sources in $DEST"

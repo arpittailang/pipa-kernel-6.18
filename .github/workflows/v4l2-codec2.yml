@@ -1,14 +1,20 @@
 name: v4l2_codec2 build
 
-# Manual only: this job downloads the NDK and AOSP headers, so it must not
-# run on every kernel push. See docs/VIDEO_HW_DECODE_RESEARCH.md section 7.
+# Manual/opt-in only: runs on pushes to the v4l2-build branch or manually.
+# Results (or the failure log) are published to the v4l2-output branch so they
+# can be fetched without artifact auth:
+#   git fetch origin v4l2-output
+# See docs/VIDEO_HW_DECODE_RESEARCH.md section 7.
+
 on:
+  push:
+    branches: [v4l2-build]
   workflow_dispatch:
     inputs:
       aosp_branch:
         description: AOSP branch or tag for headers
         required: false
-        default: android17-release
+        default: main
       ndk_api:
         description: Android API level for the NDK sysroot
         required: false
@@ -20,9 +26,13 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install build tools
         run: |
@@ -33,18 +43,45 @@ jobs:
         run: |
           curl -fsSL -o ndk.zip https://dl.google.com/android/repository/android-ndk-r28b-linux.zip
           unzip -q ndk.zip
-          echo "NDK_DIR=$PWD/android-ndk-r28b" >> "$GITHUB_ENV"
-
-      - name: Fetch AOSP headers
-        run: |
-          ./scripts/v4l2-codec2/fetch-aosp.sh "${{ inputs.aosp_branch }}" "$PWD/aosp"
+          echo "ndk ready"
 
       - name: Build libc2plugin_store
         run: |
-          ./scripts/v4l2-codec2/build.sh "$PWD/aosp" "$PWD/out" "$NDK_DIR" "${{ inputs.ndk_api }}"
+          set -o pipefail
+          AOSP_BRANCH="${{ inputs.aosp_branch || 'main' }}"
+          NDK_API="${{ inputs.ndk_api || '36' }}"
+          ./scripts/v4l2-codec2/fetch-aosp.sh "$AOSP_BRANCH" "$PWD/aosp" 2>&1 | tee build.log
+          ./scripts/v4l2-codec2/build.sh "$PWD/aosp" "$PWD/out" "$PWD/android-ndk-r28b" "$NDK_API" 2>&1 | tee -a build.log
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: v4l2-codec2-artifacts
-          path: out/
-          if-no-files-found: error
+      - name: Publish artifacts to v4l2-output
+        run: |
+          git config user.email ci@ci
+          git config user.name ci
+          if git fetch origin v4l2-output; then
+            git checkout -B v4l2-output FETCH_HEAD
+          else
+            git checkout -B v4l2-output
+          fi
+          rm -rf v4l2-out
+          mkdir -p v4l2-out
+          cp -r out/* v4l2-out/ 2>/dev/null || true
+          (cd v4l2-out && sha256sum * > SHA256SUMS 2>/dev/null || true)
+          git add -f v4l2-out
+          git commit -qm "v4l2_codec2 output for ${GITHUB_SHA}"
+          git push -f origin v4l2-output
+
+      - name: Publish failure log to v4l2-output
+        if: failure()
+        run: |
+          git config user.email ci@ci
+          git config user.name ci
+          if git fetch origin v4l2-output; then
+            git checkout -B v4l2-output FETCH_HEAD
+          else
+            git checkout -B v4l2-output
+          fi
+          mkdir -p v4l2-out
+          tail -c 300000 build.log > v4l2-out/build.log || true
+          git add -f v4l2-out/build.log
+          git commit -qm "v4l2_codec2 build failure for ${GITHUB_SHA}"
+          git push -f origin v4l2-output
