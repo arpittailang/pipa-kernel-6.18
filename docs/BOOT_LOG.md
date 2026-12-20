@@ -2355,3 +2355,47 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
 - Falsification: no wedge at all, or the ADM wedges even on the first
   standard chunk.
 - Result: PENDING (build via CI).
+
+
+## P618-102 (q6adm: fix COPP kref use-after-free in find_copp)
+
+- Motivation: the running build's dmesg shows `refcount_t: underflow;
+  use-after-free` with `q6adm_find_copp+0xec/0xf4 <- q6adm_callback <-
+  apr_rxwq` (twice, plus an "addition on 0" variant).
+- Cause: q6adm_free_copp() sends ADM_CMD_DEVICE_CLOSE_V5 and only then
+  removes the copp from copps_list. In that window the entry is still
+  findable while its refcount is already 0, so the callback's kref_get()
+  resurrects it and the following kref_put() underflows.
+- Change (single): q6adm_find_copp() and q6adm_find_matching_copp() use
+  kref_get_unless_zero() instead of kref_get().
+- Hypothesis: the ADM callback must never revive a dying copp.
+- Prediction: no refcount warning in dmesg after boot + playback; the
+  open/close/PP paths behave as before.
+- Falsification: the warning still appears.
+- Result: PENDING (build via CI).
+
+
+## P618-103 (in-band vs shared-memory ADM PP sends)
+
+- Context: P618-101's debugfs trigger is live on the tablet. Correction:
+  the stored DAP block is 4624 bytes (buf 0), not 4632 - the q6cal dump
+  prints the payload size without the 8-byte cal_info; a trigger with
+  4632 matched nothing ("packets 0 records 0").
+- Experiment (no boot change, tinyplay COPP open port 56 copp 0):
+  * full 1132-byte block in band (10 records): ADM answers 0x10328
+    status 0x12 = ADSP_ENEEDMORE immediately; no wedge.
+  * first 75 records of the 4624-byte block in band (3584 B): also 0x12,
+    no wedge.
+- Conclusion: the ADM firmware parses the DAP payload records in band and
+  answers. The P618-100 wedge is specific to the shared-memory
+  SET_PP_PARAMS (or its map/handle/address), not to the payload bytes.
+- Change (single): adm_pp_send gains an optional `mem` argument; mem=1
+  sends the selected records through adm_map_pp_cal +
+  q6adm_send_pp_params_mem (the path the automatic cal send uses).
+- Hypothesis: comparing the same block in band (answers) and via shared
+  memory (wedges or answers) isolates the shared-memory path.
+- Prediction if the shared-memory path is fine: mem=1 block 1132 -> 0x12
+  response, no latch. If it wedges: the shared-memory path itself is broken.
+- Falsification: no difference between the two modes.
+- Result: PENDING (build via CI).
+

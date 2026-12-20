@@ -120,6 +120,37 @@ Scanning the ADM's topology registry region in `adsp.b11`
 `0x1000a100`, `0x1000a101`, `0x1000a106`. Not present: `0x100108db` (a module
 listed in the type-39 record for 0x1000a100), `0x10010315`, `0x1002a000`.
 
+## Evidence 6 - the COPP topology is resolved per port/copp in stock (P618-103)
+
+`audio_q6.ko` keeps a real per-port topology table:
+
+- `adm_get_topology_for_port_copp_idx(port_id, copp_idx)` validates the port
+  (`adm_validate_and_get_port_index`) and returns
+  `adm_copp_topology[port][copp_idx]` - an 8-entry u32 array per port, in
+  `.bss` (section-relative offset 0x3fa8, stride 32 bytes).
+- `adm_get_topology_for_port_from_copp_id(port_id, copp_id)` resolves a DSP
+  copp id (slots at +8..+0x24 of the same per-port struct) back to the
+  topology id.
+- On the AFE side, `afe_send_port_topology_id(port_id)` reads a topology id
+  from calibration (`afe_get_cal_topology_id(port, &topo, 8)`, retried with
+  index 9 for some ports), sends `AFE_CMD_ADD_TOPOLOGIES` for the port when
+  it is nonzero, and stores the id in a per-port array.
+
+Our 6.18 port has none of this: `q6afe.c` has no topology code and
+`q6routing.c:393` opens every COPP with `NULL_COPP_TOPOLOGY` (0x10312).
+A DAP module parameter can only apply to a COPP whose topology contains
+that module, so with a null COPP topology the MiSound/DAP params can never
+take effect - consistent with P618-095/098 (toggles silent) and with the
+ADM answering `ADSP_ENEEDMORE` for the DAP records in band (P618-103).
+
+INFERRED: this table is what the removed P618-092 "cal-topology
+substitution" was approximating; the substitution in `q6adm` was the wrong
+place, but the effect (open the COPP with the MiSound topology) matches
+stock. Open questions: the exact record grammar of the 5556-byte type-39
+container (u32 count 102 followed by variable entries mixing
+topology/module ids) and which cal type feeds `afe_get_cal_topology_id`
+indices 8/9 - both need firmware/libacdbloader analysis.
+
 ## Conclusions
 
 1. There is no "real type-10 payload" to recover: this HAL never delivers one,
