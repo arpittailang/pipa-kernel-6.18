@@ -258,8 +258,14 @@ static struct q6copp *q6adm_find_copp(struct q6adm *adm, int port_idx,
 	spin_lock_irqsave(&adm->copps_list_lock, flags);
 	list_for_each_entry(c, &adm->copps_list, node) {
 		if ((port_idx == c->afe_port) && (copp_idx == c->copp_idx)) {
-			ret = c;
-			kref_get(&c->refcount);
+			/*
+			 * The last reference may be dropping right now:
+			 * q6adm_free_copp() runs before it removes the copp
+			 * from this list, so the entry can still be found
+			 * with a zero refcount. Never resurrect it.
+			 */
+			if (kref_get_unless_zero(&c->refcount))
+				ret = c;
 			break;
 		}
 	}
@@ -619,9 +625,12 @@ static void adm_send_cal(struct q6adm *adm, int port_id, int copp_idx,
 }
 
 /*
- * Debugfs helper that sends a stored cal block in band in record-aligned
- * chunks, for bisecting which record wedges the ADM.
- * Input: "<port> <copp_idx> <block_size> <chunk_size> [start_rec] [max_recs]"
+ * Debugfs helper that sends a stored cal block in record-aligned chunks,
+ * in band or through the shared-memory path, for bisecting which record
+ * wedges the ADM.
+ * Input: "<port> <copp_idx> <block_size> <chunk_size> [start_rec] [max_recs] [mem]"
+ * mem=1 sends the selected records as one shared-memory SET_PP_PARAMS, the
+ * same way the automatic cal send does; mem=0 sends them in band.
  */
 struct adm_inband_ctx {
 	struct q6adm *adm;
@@ -631,6 +640,7 @@ struct adm_inband_ctx {
 	size_t chunk_size;
 	int start;
 	int max;
+	int use_mem;
 	int packets;
 	int records;
 	int ret;
@@ -654,6 +664,63 @@ static int adm_flush_chunk(struct adm_inband_ctx *ctx, const u8 *data,
 	return ctx->ret;
 }
 
+static int adm_send_block_mem(struct adm_inband_ctx *ctx,
+			      struct q6cal_block *cal_block)
+{
+	const u8 *d = q6cal_block_data(cal_block);
+	size_t size = q6cal_block_size(cal_block);
+	size_t pos = 0, sel_len = 0;
+	u8 *sel;
+	int rec = 0, ret;
+
+	sel = kmalloc(size, GFP_KERNEL);
+	if (!sel)
+		return -ENOMEM;
+
+	while (pos + 16 <= size) {
+		u32 psz;
+		size_t rec_len;
+
+		memcpy(&psz, d + pos + 12, sizeof(psz));
+		rec_len = ALIGN(16 + psz, 4);
+		if (pos + rec_len > size) {
+			ret = -EINVAL;
+			goto out;
+		}
+		rec++;
+		if (rec <= ctx->start) {
+			pos += rec_len;
+			continue;
+		}
+		if (ctx->max && ctx->records >= ctx->max)
+			break;
+		memcpy(sel + sel_len, d + pos, rec_len);
+		sel_len += rec_len;
+		pos += rec_len;
+		ctx->records++;
+	}
+
+	if (!sel_len) {
+		ret = 0;
+		goto out;
+	}
+
+	mutex_lock(&ctx->adm->pp_lock);
+	ret = adm_map_pp_cal(ctx->adm, sel, sel_len);
+	if (!ret)
+		ret = q6adm_send_pp_params_mem(ctx->adm, ctx->port_id,
+					       ctx->copp_idx,
+					       ctx->adm->pp_iova,
+					       ctx->adm->pp_handle,
+					       sel_len);
+	mutex_unlock(&ctx->adm->pp_lock);
+	ctx->packets++;
+out:
+	ctx->ret = ret;
+	kfree(sel);
+	return ret;
+}
+
 static int adm_send_block_chunks(struct q6cal_block *cal_block, void *data)
 {
 	struct adm_inband_ctx *ctx = data;
@@ -661,6 +728,9 @@ static int adm_send_block_chunks(struct q6cal_block *cal_block, void *data)
 	size_t size = q6cal_block_size(cal_block);
 	size_t pos = 0, pkt_start = 0, pkt_len = 0;
 	int rec = 0;
+
+	if (ctx->use_mem)
+		return adm_send_block_mem(ctx, cal_block);
 
 	while (pos + 16 <= size) {
 		u32 psz;
@@ -698,15 +768,15 @@ static ssize_t adm_pp_send_write(struct file *file,
 	struct q6adm *adm = file->private_data;
 	struct adm_inband_ctx ctx = { .adm = adm, .chunk_size = 3584 };
 	char buf[80];
-	int port, copp, block, chunk, start = 0, max = 0;
+	int port, copp, block, chunk, start = 0, max = 0, mem = 0;
 
 	if (count >= sizeof(buf))
 		return -EINVAL;
 	if (copy_from_user(buf, ubuf, count))
 		return -EFAULT;
 	buf[count] = 0;
-	if (sscanf(buf, "%d %d %d %d %d %d", &port, &copp, &block, &chunk,
-		   &start, &max) < 4)
+	if (sscanf(buf, "%d %d %d %d %d %d %d", &port, &copp, &block, &chunk,
+		   &start, &max, &mem) < 4)
 		return -EINVAL;
 
 	ctx.port_id = port;
@@ -715,10 +785,11 @@ static ssize_t adm_pp_send_write(struct file *file,
 	ctx.chunk_size = chunk ?: 3584;
 	ctx.start = start;
 	ctx.max = max;
+	ctx.use_mem = mem;
 
 	dev_info(adm->dev,
-		 "pp_send: port %d copp %d block %d chunk %zu start %d max %d\n",
-		 port, copp, block, ctx.chunk_size, start, max);
+		 "pp_send: port %d copp %d block %d chunk %zu start %d max %d mem %d\n",
+		 port, copp, block, ctx.chunk_size, start, max, mem);
 	q6cal_process_block(ADM_AUDPROC_CAL_TYPE, adm_match_block_size,
 			    adm_send_block_chunks, &ctx, false);
 	dev_info(adm->dev, "pp_send done: packets %d records %d ret %d\n",
@@ -1122,8 +1193,8 @@ static struct q6copp *q6adm_find_matching_copp(struct q6adm *adm,
 		if ((port_id == c->afe_port) && (topology == c->topology) &&
 		    (mode == c->mode) && (rate == c->rate) &&
 		    (bit_width == c->bit_width) && (app_type == c->app_type)) {
-			ret = c;
-			kref_get(&c->refcount);
+			if (kref_get_unless_zero(&c->refcount))
+				ret = c;
 		}
 	}
 	spin_unlock_irqrestore(&adm->copps_list_lock, flags);
