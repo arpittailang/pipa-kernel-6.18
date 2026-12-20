@@ -111,7 +111,7 @@ generate_hidl_headers() {
     mkdir -p "$stage" "$HIDL_INC"
     for pkg in graphics/common/1.0 graphics/common/1.1 graphics/common/1.2 \
                graphics/bufferqueue/1.0 graphics/bufferqueue/2.0 \
-               media/1.0 media/bufferpool/2.0 media/c2/1.0 media/c2/1.2 \
+               media/1.0 media/bufferpool/2.0 media/c2/1.0 media/c2/1.1 media/c2/1.2 \
                media/omx/1.0; do
         mkdir -p "$stage/$(dirname "$pkg")"
         ln -sfn "$AOSP/interfaces/$pkg" "$stage/$pkg"
@@ -129,7 +129,7 @@ generate_hidl_headers() {
                android.hardware.graphics.bufferqueue@2.0 \
                android.hardware.media.bufferpool@2.0 \
                android.hardware.media.omx@1.0 \
-               android.hardware.media.c2@1.0 android.hardware.media.c2@1.2; do
+               android.hardware.media.c2@1.0 android.hardware.media.c2@1.1 android.hardware.media.c2@1.2; do
         "$HIDL_GEN_BIN" -o "$HIDL_INC" -Lc++-headers \
             -randroid.hidl:"$stage" -randroid.hardware:"$stage" "$pkg"
     done
