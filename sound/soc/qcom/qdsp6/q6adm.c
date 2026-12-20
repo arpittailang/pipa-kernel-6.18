@@ -49,6 +49,11 @@
 
 #define ADM_EVENTS 32
 
+static bool send_pp_cal;
+module_param(send_pp_cal, bool, 0644);
+MODULE_PARM_DESC(send_pp_cal,
+		 "Deliver ACDB audproc/audvol calibration to the ADM (default off)");
+
 struct adm_event {
 	u32 seq;
 	u32 opcode;
@@ -556,6 +561,15 @@ static int adm_send_cal_to_dsp(struct q6cal_block *cal_block, void *data)
 	size_t size = q6cal_block_size(cal_block);
 	void *kvaddr = q6cal_block_data(cal_block);
 	int ret;
+
+	/*
+	 * Off by default: deliver the ACDB audproc/audvol calibration to the
+	 * ADM only when explicitly enabled (echo 1 >
+	 * /sys/module/q6adm/parameters/send_pp_cal). A wedged ADM then cannot
+	 * boot-loop the tablet, and the experiment stays reproducible.
+	 */
+	if (!send_pp_cal)
+		return -EOPNOTSUPP;
 
 	if (!kvaddr || !size || size > q6cal_block_map_size(cal_block))
 		return -EINVAL;

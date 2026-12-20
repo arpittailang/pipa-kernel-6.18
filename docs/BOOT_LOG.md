@@ -2283,3 +2283,24 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   owner directive there is no rollback: read pstore through adb, fix
   forward in the next build.
 - Result: PENDING (build via CI).
+
+
+## P618-100 (gate the PP cal send behind a module parameter)
+
+- P618-099 result: FAIL, and it boot-looped the tablet. The send ran at boot,
+  the ADM did not answer, the latch fired, and the device rebooted
+  repeatedly (pstore tail was flooded by SELinux audit spam, so no clean
+  evidence was recovered; the tablet ended up in fastboot).
+- Change (single): adm_send_cal_to_dsp() returns -EOPNOTSUPP unless the new
+  q6adm module parameter send_pp_cal is 1
+  (/sys/module/q6adm/parameters/send_pp_cal, default 0). A wedged ADM can no
+  longer boot-loop the tablet, and the experiment is reproducible on demand.
+  The P618-099 token-correlation fix stays.
+- Hypothesis: the ADM hang is triggered by the PP cal send; gating it makes
+  boot deterministic and lets us trigger the send deliberately.
+- Prediction: boot is stable with the guard off, no ADM timeout; after
+  enabling the parameter and playing audio, the ADM either acks, returns a
+  DSP error, or latches - each readable because the next boot is stable.
+- Falsification: a boot without any send still wedges, or the parameter is
+  not writable.
+- Result: PENDING (build via CI).
