@@ -175,6 +175,7 @@ INCLUDES=(
     -I"$AOSP/native/libs/arect/include"
     -I"$AOSP/libhidl/transport/include"
     -I"$AOSP/libhidl/base/include"
+    -I"$AOSP/libfmq/include"
     -I"$AOSP/av/media/libstagefright/bufferpool/include"
     -I"$AOSP/av/media/libstagefright/bufferqueuehelper/include"
     -I"$AOSP/libhardware/include"
