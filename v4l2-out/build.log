@@ -1,5 +1,9 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-ERROR: Could not open package path /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/base/1.0/ for package android.hidl.base@1.0:
-/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/base/1.0/
-ERROR: Could not get sources for android.hidl.base@1.0.
+while importing android.hardware.graphics.common@1.2::HardwareBuffer at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/2.0/IGraphicBufferProducer.hal:19.8-59.
+ERROR: Unable to import 'android.hardware.graphics.common@1.2::HardwareBuffer' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/2.0/IGraphicBufferProducer.hal:19.8-59
+while importing android.hardware.graphics.common@1.2::HardwareBufferDescription at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/2.0/IGraphicBufferProducer.hal:20.8-70.
+ERROR: Unable to import 'android.hardware.graphics.common@1.2::HardwareBufferDescription' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/2.0/IGraphicBufferProducer.hal:20.8-70
+while importing android.hardware.graphics.common@1.2::Rect at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/2.0/IGraphicBufferProducer.hal:21.8-49.
+ERROR: Unable to import 'android.hardware.graphics.common@1.2::Rect' at /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/hidl-stage/graphics/bufferqueue/2.0/IGraphicBufferProducer.hal:21.8-49
+ERROR: Could not parse android.hardware.graphics.bufferqueue@2.0::types. Aborting.
