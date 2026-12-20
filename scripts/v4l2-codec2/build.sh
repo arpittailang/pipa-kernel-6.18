@@ -266,10 +266,18 @@ SRCS=(
 # namespace to std::__ndk1, while every platform library on the device
 # (libcodec2, libui, ...) exports std::__1. Mixing the two makes the dynamic
 # linker fail on C2InterfaceHelper::config and friends.
+LIBCXX_INC="$OUT/libcxx-include"
+if [ ! -f "$LIBCXX_INC/__config_site" ]; then
+    cp -r "$TOOLCHAIN/sysroot/usr/include/c++/v1" "$LIBCXX_INC"
+    sed -i 's/_LIBCPP_ABI_NAMESPACE __ndk1/_LIBCPP_ABI_NAMESPACE __1/' \
+        "$LIBCXX_INC/__config_site"
+fi
+grep -q "_LIBCPP_ABI_NAMESPACE __1" "$LIBCXX_INC/__config_site" || {
+    echo "ERROR: libc++ ABI namespace not patched" >&2; exit 1; }
+
 LIBCXX_FLAGS=(
     -nostdinc++
-    -isystem "$AOSP/libcxx/include"
-    -isystem "$AOSP/libcxxabi/include"
+    -isystem "$LIBCXX_INC"
     # ui/Rect.h uses std::round without including <cmath>; libbase's
     # no_destructor.h uses std::construct_at without <memory>.
     -include cmath
