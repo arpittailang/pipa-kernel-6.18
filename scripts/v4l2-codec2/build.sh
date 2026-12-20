@@ -359,6 +359,48 @@ for soname in \
 done
 
 SERVICE_OUT="$OUT/android.hardware.media.c2@1.2-service-v4l2"
+
+# ---------------------------------------------------------------------------
+# Vendor allocator shim: V4L2PluginStore falls back to C2AllocatorGralloc for
+# every allocator id when libv4l2_codec2_vendor_allocator.so is absent. Since
+# CCodec registers this store as the platform allocator provider
+# (C2PlatformAllocatorStoreImpl::setComponentStore), that breaks ION linear
+# allocations for every codec2 client on the device, software decoders
+# included. Provide the real platform allocators from libcodec2_vndk.
+# ---------------------------------------------------------------------------
+cat > "$OUT/vendor_allocator.cpp" <<'EOF'
+#include <C2AllocatorGralloc.h>
+#include <C2AllocatorIon.h>
+
+// C2Allocator::ION == 0x10 (the runtime log confirms input linear pools
+// request 0x10); every other id keeps today's gralloc fallback. The enum
+// header is not part of the vendor-visible include set.
+extern "C" C2Allocator* CreateAllocator(C2Allocator::id_t allocatorId) {
+    if (allocatorId == 0x10) {
+        return new android::C2AllocatorIon(allocatorId);
+    }
+    return new android::C2AllocatorGralloc(allocatorId, true);
+}
+
+extern "C" C2BlockPool* CreateBlockPool(C2Allocator::id_t allocatorId,
+                                       C2BlockPool::local_id_t poolId) {
+    (void)allocatorId;
+    (void)poolId;
+    return nullptr;
+}
+EOF
+
+"$CXX" --target="aarch64-linux-android$API" \
+    -std=c++23 -O2 -fPIC -shared -nostdlib++ \
+    "${LIBCXX_FLAGS[@]}" \
+    -Wno-unused-parameter -Wno-deprecated-declarations \
+    "${INCLUDES[@]}" \
+    -Wl,--unresolved-symbols=ignore-all -Wl,--allow-shlib-undefined \
+    -o "$OUT/libv4l2_codec2_vendor_allocator.so" "$OUT/vendor_allocator.cpp" \
+    -L"$STUB" -l:libcodec2_vndk.so -llog
+
+echo "built $OUT/libv4l2_codec2_vendor_allocator.so"
+
 "$CXX" --target="aarch64-linux-android$API" \
     -std=c++23 -O2 -fPIE -pie -nostdlib++ \
     "${LIBCXX_FLAGS[@]}" \
