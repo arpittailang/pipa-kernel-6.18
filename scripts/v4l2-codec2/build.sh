@@ -260,13 +260,14 @@ SRCS=(
     "$SRC"/common/*.cpp
     "$SRC"/v4l2/*.cpp
     "$SRC"/components/*.cpp
+    "$SCRIPT_DIR"/compat/libchrome_compat.cpp
 )
 
 # Use AOSP's libc++ headers instead of the NDK ones: the NDK renames the ABI
 # namespace to std::__ndk1, while every platform library on the device
 # (libcodec2, libui, ...) exports std::__1. Mixing the two makes the dynamic
 # linker fail on C2InterfaceHelper::config and friends.
-LIBCXX_INC="$OUT/libcxx-include"
+LIBCXX_INC="$AOSP/../libcxx-include"
 if [ ! -f "$LIBCXX_INC/__config_site" ]; then
     cp -r "$TOOLCHAIN/sysroot/usr/include/c++/v1" "$LIBCXX_INC"
     sed -i 's/_LIBCPP_ABI_NAMESPACE __ndk1/_LIBCPP_ABI_NAMESPACE __1/' \
@@ -343,7 +344,12 @@ STUB_FLAGS=()
 # Exact sonames as they exist on the device (HIDL libs have no "lib" prefix).
 for soname in liblog.so libutils.so libcutils.so libbase.so libhidlbase.so \
                libhwbinder.so libcodec2.so libcodec2_vndk.so libui.so \
-               libgui.so libavservices_minijail.so libc++.so \
+               libgui.so libavservices_minijail.so libc++.so libchrome.so \
+               libbinder.so libdmabufheap.so libmediautils.so libyuv.so \
+               libcodec2_hal_common.so libcodec2_hidl@1.0.so \
+               libcodec2_soft_common.so libsfplugin_ccodec_utils.so \
+               libstagefright_bufferpool@2.0.1.so \
+               libstagefright_foundation.so \
                android.hardware.media.c2@1.0.so \
                android.hardware.media.c2@1.1.so \
                android.hardware.media.c2@1.2.so \
