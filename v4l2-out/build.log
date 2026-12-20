@@ -1,49 +1,17 @@
 AOSP sources in /home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/aosp
 Cloning into '/home/runner/work/pipa-kernel-6.18/pipa-kernel-6.18/out/v4l2_codec2'...
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccbCPq9h.o: in function `android::AST::getFilename[abi:cxx11]() const':
-AST.cpp:(.text+0x1a): multiple definition of `android::AST::getFilename[abi:cxx11]() const'; /tmp/ccAlZ33N.o:AST.cpp:(.text+0xab6): first defined here
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccbW714x.o: in function `android::Type::~Type()':
-Type.cpp:(.text+0x10): multiple definition of `android::Type::~Type()'; /tmp/ccQD1oQK.o:Type.cpp:(.text+0x28e): first defined here
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccbW714x.o: in function `android::Type::~Type()':
-Type.cpp:(.text+0x10): multiple definition of `android::Type::~Type()'; /tmp/ccQD1oQK.o:Type.cpp:(.text+0x28e): first defined here
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccR5z74j.o: in function `__asan_default_options':
-main.cpp:(.text+0x2ad): multiple definition of `__asan_default_options'; /tmp/ccxm9xjt.o:main.cpp:(.text+0xf4): first defined here
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccR5z74j.o: in function `main':
-main.cpp:(.text+0x28fe): multiple definition of `main'; /tmp/ccxm9xjt.o:main.cpp:(.text+0x100): first defined here
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccnW0K3k.o: in function `main':
-main.cpp:(.text+0xc6e): multiple definition of `main'; /tmp/ccxm9xjt.o:main.cpp:(.text+0x100): first defined here
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXdYM9C.o: in function `__asan_default_options':
-main.cpp:(.text+0x757): multiple definition of `__asan_default_options'; /tmp/ccxm9xjt.o:main.cpp:(.text+0xf4): first defined here
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXdYM9C.o: in function `main':
-main.cpp:(.text+0x8f00): multiple definition of `main'; /tmp/ccxm9xjt.o:main.cpp:(.text+0x100): first defined here
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccmmUmdA.o: in function `main':
-parser.cpp:(.text+0x0): multiple definition of `main'; /tmp/ccxm9xjt.o:main.cpp:(.text+0x100): first defined here
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::LogdLogChunk(android::base::LogId, android::base::LogSeverity, char const*, char const*)':
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::LogdLogChunk(android::base::LogId, android::base::LogSeverity, char const*, char const*)':
 logging.cpp:(.text+0x48f): undefined reference to `__android_log_logd_logger'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::SetDefaultTag(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)':
-logging.cpp:(.text+0x895): undefined reference to `__android_log_set_default_tag'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::SetLogger(std::function<void (android::base::LogId, android::base::LogSeverity, char const*, char const*, unsigned int, char const*)>&&)':
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::SetLogger(std::function<void (android::base::LogId, android::base::LogSeverity, char const*, char const*, unsigned int, char const*)>&&)':
 logging.cpp:(.text+0xc8d): undefined reference to `__android_log_set_logger'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::SetAborter(std::function<void (char const*)>&&)':
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::SetAborter(std::function<void (char const*)>&&)':
 logging.cpp:(.text+0xdda): undefined reference to `__android_log_set_aborter'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::LogMessage::LogLine(char const*, unsigned int, android::base::LogSeverity, char const*, char const*)':
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::LogMessage::LogLine(char const*, unsigned int, android::base::LogSeverity, char const*, char const*)':
 logging.cpp:(.text+0x10c9): undefined reference to `__android_log_write_log_message'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::GetMinimumLogSeverity()':
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::GetMinimumLogSeverity()':
 logging.cpp:(.text+0x10f6): undefined reference to `__android_log_get_minimum_priority'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::ShouldLog(android::base::LogSeverity, char const*)':
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::ShouldLog(android::base::LogSeverity, char const*)':
 logging.cpp:(.text+0x111e): undefined reference to `__android_log_is_loggable'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::SetMinimumLogSeverity(android::base::LogSeverity)':
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccjMLhFS.o: in function `android::base::SetMinimumLogSeverity(android::base::LogSeverity)':
 logging.cpp:(.text+0x1139): undefined reference to `__android_log_set_minimum_priority'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::LogMessage::~LogMessage()':
-logging.cpp:(.text+0x1be3): undefined reference to `__android_log_call_aborter'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccXYrMJy.o: in function `android::base::InitLogging(char**, std::function<void (android::base::LogId, android::base::LogSeverity, char const*, char const*, unsigned int, char const*)>&&, std::function<void (char const*)>&&)':
-logging.cpp:(.text+0x1d3b): undefined reference to `__android_log_set_default_tag'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccda6gzE.o: in function `android::base::GetBoolProperty(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)':
-properties.cpp:(.text+0x4b0): undefined reference to `android::base::ParseBool(std::basic_string_view<char, std::char_traits<char> >)'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/cc1G7lpH.o: in function `android::base::ErrnoNumberAsString[abi:cxx11](int)':
-strings.cpp:(.text+0x149): undefined reference to `posix_strerror_r'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccYNJ6vL.o: in function `android::Define::processContents(android::AST&)':
-Define.cpp:(.text+0x306): undefined reference to `parseExpression(android::AST*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)'
-/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccxm9xjt.o: in function `main':
-main.cpp:(.text+0x1545): undefined reference to `parseFile(android::AST*)'
 collect2: error: ld returned 1 exit status
