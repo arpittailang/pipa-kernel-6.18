@@ -65,8 +65,8 @@ void __android_log_set_logger(struct logger *) {}
 void __android_log_set_aborter(android_log_aborter_t) {}
 void __android_log_call_aborter(const char *) {}
 void __android_log_set_default_tag(const char *) {}
-int __android_log_write_log_message(struct log_message *) { return 0; }
-int __android_log_get_minimum_priority(void) { return ANDROID_LOG_DEFAULT; }
+void __android_log_write_log_message(struct __android_log_message *) {}
+int32_t __android_log_get_minimum_priority(void) { return ANDROID_LOG_DEFAULT; }
 int32_t __android_log_set_minimum_priority(int32_t) { return 0; }
 int __android_log_is_loggable(int, const char *, int) { return 0; }
 int posix_strerror_r(int errnum, char *buf, size_t buflen) {
@@ -177,6 +177,7 @@ SRCS=(
     -llog -o "$OUT/libc2plugin_store.so"
 
 echo "built $OUT/libc2plugin_store.so"
+
 
 
 
