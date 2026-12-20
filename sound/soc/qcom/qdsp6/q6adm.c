@@ -57,6 +57,18 @@ module_param(send_pp_cal, bool, 0644);
 MODULE_PARM_DESC(send_pp_cal,
 		 "Deliver ACDB audproc/audvol calibration to the ADM (default off)");
 
+/*
+ * The routing path opens every COPP with ADM_NULL_COPP_TOPOLOGY, but DAP
+ * module parameters can only apply to a COPP whose topology contains those
+ * modules. Stock resolves the topology per port (see
+ * docs/ADM_TOPOLOGY_GROUND_TRUTH.md evidence 6); this override is the test
+ * hook for that, e.g. 0x1000a100 for MiSound.
+ */
+static uint copp_topology;
+module_param(copp_topology, uint, 0644);
+MODULE_PARM_DESC(copp_topology,
+		 "COPP topology to use instead of the null topology (0 = off)");
+
 struct adm_event {
 	u32 seq;
 	u32 opcode;
@@ -1365,6 +1377,12 @@ struct q6copp *q6adm_open(struct device *dev, int port_id, int path, int rate,
 	if (port_id < 0 || port_id >= AFE_MAX_PORTS) {
 		dev_err(dev, "Invalid port_id %d\n", port_id);
 		return ERR_PTR(-EINVAL);
+	}
+
+	if (copp_topology && topology == ADM_NULL_COPP_TOPOLOGY) {
+		dev_info(dev, "copp topology override 0x%x (was 0x%x)\n",
+			 copp_topology, topology);
+		topology = copp_topology;
 	}
 
 	if (adm->adm_dead) {
