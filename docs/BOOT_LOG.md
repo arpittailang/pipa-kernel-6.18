@@ -2171,3 +2171,24 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   dap effect use the software DAP (libswdap.so) instead of the DSP proxy,
   but DMS drives the hwdap interface, so that needs verification in the
   Dolby HAL, not in the kernel.
+
+
+## P618-096 (no DAP control surface to port - the PP path is the only one)
+
+- No boot change. Research toward the requested DAP control surface port.
+- Stock audio_platform.ko registers the Dolby DAP controls through
+  msm_dolby_dap_add_controls, but in this vendor build that function (and
+  msm_dolby_dap_init/deinit) are 4-8 byte no-op stubs: CONFIG_DOLBY_DAP is
+  not enabled in the stock kernel either. tinymix on our kernel (1205
+  controls, none dap/dolby/ds2) therefore matches stock, not a port gap.
+- The real DAP parameter path (from the vendor libraries):
+  libhwdap.so (dap effect) dlopens libqtigef.so and links
+  libdapparamstorage.so + vendor.dolby.hardware.dms@2.0. libqtigef exports
+  audio_extn_gef_{get,store,retrieve,send}_audio_cal - the HAL callback
+  bridge - so the parameters end in /dev/msm_audio_cal (q6cal) and are
+  delivered by q6adm with SET_PP_PARAMS, exactly the path P618-093 tested.
+- Conclusion: there is no separate control surface to port. The only
+  remaining kernel work is making the PP send safe and correct. Before
+  another DSP attempt we need the exact cal block bytes the HAL stores
+  (they are assembled by libacdbloader and are not a single DATAPOOL blob),
+  so a read-only q6cal debugfs dump is the next step.
