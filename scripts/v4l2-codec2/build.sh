@@ -29,15 +29,20 @@ HIDL_GEN_BIN="$OUT/hidl-gen"
 HIDL_INC="$OUT/hidl-includes"
 
 build_hidl_gen() {
-    local obj="$OUT/hidl-obj" cxx="${HOSTCXX:-g++}"
+    local obj="$OUT/hidl-obj" cxx="${HOSTCXX:-g++}" inc=()
     mkdir -p "$obj"
     bison --defines="$obj/hidl-gen_y.h" -o "$obj/hidl-gen_y.cpp" \
         "$HIDL_SRC/hidl-gen_y.yy"
     flex -o "$obj/hidl-gen_l.cpp" "$HIDL_SRC/hidl-gen_l.ll"
+    # Every directory that holds a header is an include root: the hidl-gen
+    # tree has several (hash, host_utils, utils, ...).
+    while IFS= read -r dir; do
+        inc+=(-I"$dir")
+    done < <(find "$HIDL_SRC" -name '*.h' -printf '%h\n' | sort -u)
     "$cxx" -std=c++17 -O1 -w \
-        -I"$HIDL_SRC" -I"$obj" -I"$AOSP/libbase/include" \
+        "${inc[@]}" -I"$obj" -I"$AOSP/libbase/include" \
         -I"$AOSP/jsoncpp/include" -I"$AOSP/logging/liblog/include" \
-        $(find "$HIDL_SRC" "$AOSP/libbase" -name '*.cpp') \
+        "$HIDL_SRC"/*.cpp "$AOSP"/libbase/*.cpp \
         "$AOSP"/jsoncpp/src/lib_json/*.cpp \
         "$obj/hidl-gen_y.cpp" "$obj/hidl-gen_l.cpp" \
         -lcrypto -lpthread -o "$HIDL_GEN_BIN"

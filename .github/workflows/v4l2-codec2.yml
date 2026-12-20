@@ -37,7 +37,7 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq unzip bison flex
+          sudo apt-get install -y -qq unzip bison flex libssl-dev
 
       - name: Fetch NDK
         run: |
