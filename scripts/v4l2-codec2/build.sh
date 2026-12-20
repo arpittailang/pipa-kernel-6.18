@@ -302,11 +302,26 @@ LIBCXX_FLAGS=(
 # libchrome_compat shim with DCHECKs enabled made every codec interface
 # creation abort ("RefCountedThreadSafe object deleted without calling
 # Release()", BOOT_LOG 2026-12-21).
+# Compile each source separately and link afterwards: a single clang
+# invocation over all sources was intermittently OOM-killed on the CI runner
+# (log ends with a "N warnings generated." line and no error).
+STORE_OBJ_DIR="$OUT/v4l2_codec2_obj"
+mkdir -p "$STORE_OBJ_DIR"
+STORE_OBJS=()
+store_obj_index=0
+for store_src in "${SRCS[@]}"; do
+    store_obj="$STORE_OBJ_DIR/$(printf '%03d' "$store_obj_index")_$(basename "$store_src" .cpp).o"
+    "$CXX" --target="aarch64-linux-android$API" \
+        -std=c++23 -O2 -DNDEBUG -fPIC -c \
+        "${LIBCXX_FLAGS[@]}" \
+        -Wno-unused-parameter -Wno-deprecated-declarations \
+        "${INCLUDES[@]}" "$store_src" -o "$store_obj"
+    STORE_OBJS+=("$store_obj")
+    store_obj_index=$((store_obj_index + 1))
+done
 "$CXX" --target="aarch64-linux-android$API" \
-    -std=c++23 -O2 -DNDEBUG -fPIC -shared -nostdlib++ \
-    "${LIBCXX_FLAGS[@]}" \
-    -Wno-unused-parameter -Wno-deprecated-declarations \
-    "${INCLUDES[@]}" "${SRCS[@]}" \
+    -fPIC -shared -nostdlib++ \
+    "${STORE_OBJS[@]}" \
     -llog -o "$OUT/libc2plugin_store.so"
 
 echo "built $OUT/libc2plugin_store.so"
