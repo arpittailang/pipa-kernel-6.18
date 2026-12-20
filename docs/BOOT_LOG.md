@@ -2116,3 +2116,31 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
   and the param header format differs (instance id). Our port always sends
   V5. Compare the 4624-byte ACDB audproc blob's record/header layout with
   the V5 vs V6 param_hdr definitions before the next DSP attempt.
+
+
+## P618-094 (offline: V5/V6 lead closed, P618-093 timeout corrected)
+
+- No boot change. Follow-up on the open question from P618-093.
+- Stock q6adm opcode scan (audio_q6.ko, movz/movk immediate pairs):
+  ADM_CMD_SET_PP_PARAMS_V5 (0x10328) is built in send_adm_apr, while
+  ADM_CMD_SET_PP_PARAMS_V6 (0x10329), GET_PP_PARAMS_V6 (0x10331) appear
+  nowhere. The stock kernel on this firmware always uses V5, so our V5 is
+  correct and the V5/V6/instance-id lead is closed.
+- adm_remap_and_send_cal_block (stock, .text+0x93f0) builds
+  mem_mapping_hdr{data_payload_addr_lsw = cal_block->cal_data.paddr,
+  msw = upper bits, mem_map_handle = cal_block->map_data.map_handle} and
+  calls adm_set_pp_params(port, copp, &mem_hdr, NULL, cal_block->cal_data.size)
+  - the raw cal block out of band, exactly like the port. adm_send_calibration
+  (.text+0xa200) is a separate in-band API and not the cal path.
+- Correction to P618-093: the pstore event ring contained only
+  "ADM ev 1 op 0x1036a st 0" (the V8 open), so the timed-out command was the
+  shared-mem map (adm_wait_for_topo), not the SET_PP_PARAMS. The boot log then
+  shows "routing for stream 5 failed" and a q6asm-dai ASoc timeout at 43 s,
+  i.e. the ADSP stopped responding after the open, before any PP payload was
+  sent. The "map succeeded, then PP hung" reading in P618-093 was wrong.
+- Implication: the next DSP step is not another send. Either the ADM
+  firmware's PP/map handling needs to be understood offline, or the cal
+  block selection must be proven identical to stock (adm_find_cal matches
+  path+app+acdb+rate exactly and falls back to app type; the port's match is
+  lenient). A read-only q6cal debugfs dump of stored blocks would give the
+  exact payloads without touching the DSP.
