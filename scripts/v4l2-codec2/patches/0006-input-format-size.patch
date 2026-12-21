@@ -1,0 +1,23 @@
+diff --git a/v4l2/V4L2Decoder.cpp b/v4l2/V4L2Decoder.cpp
+index 182c196..9a7abe0 100644
+--- a/v4l2/V4L2Decoder.cpp
++++ b/v4l2/V4L2Decoder.cpp
+@@ -198,8 +198,16 @@ bool V4L2Decoder::setupInputFormat(const uint32_t inputPixelFormat, const size_t
+         return false;
+     }
+ 
+-    // Setup the input format.
+-    auto format = mInputQueue->setFormat(inputPixelFormat, ui::Size(), inputBufferSize, 0);
++    // Setup the input format. The driver mirrors this size onto the capture
++    // queue and clamps a zero size to the maximum supported resolution, which
++    // makes the Venus core load check reject STREAMON. Use the minimum
++    // resolution: the real coded size arrives through V4L2_EVENT_SOURCE_CHANGE.
++    ui::Size minResolution, maxResolution;
++    mDevice->getSupportedResolution(inputPixelFormat, &minResolution, &maxResolution);
++    if (minResolution.isEmpty()) {
++        minResolution.set(128, 128);
++    }
++    auto format = mInputQueue->setFormat(inputPixelFormat, minResolution, inputBufferSize, 0);
+     if (!format) {
+         ALOGE("Failed to call IOCTL to set input format.");
+         return false;
