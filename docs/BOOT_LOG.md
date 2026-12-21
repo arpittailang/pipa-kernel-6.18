@@ -1,4 +1,4 @@
-# pipa 6.18 BOOT_LOG
+﻿# pipa 6.18 BOOT_LOG
 
 Chronological record of the 6.18 bring-up on the Xiaomi Pad 6 (pipa, SM8250),
 continuing arpittailang/pipa-kernel-6.18 = fork of
@@ -2990,3 +2990,90 @@ Preflight (local, before CI): series 0001-0008 applies at the r2 base
 (libc2plugin_store.so, HIDL service, AIDL service) succeeds.
 
 Result: pending device test.
+
+
+## P618-123 Step 2 (capture buffers/formats - partial: frames decode+display, display corrupted)
+
+Hypothesis A: the framework's block pool hands IGBA (allocator 20) blocks and
+VideoFramePool::getBufferIdFromGraphicBlock() has no case for it, so the pool
+errors out with "unknown allocator ID: 20" and V4L2Decoder reports "Got nullptr
+VideoFrame".
+Change A: patch 0009-igba-block-id.patch - treat C2PlatformAllocatorStore::IGBA
+like BUFFERQUEUE (identify the block by its dmabuf fd id).
+Expected A: component decodes and displays frames.
+Failure signal A: the same pool error / no capture buffers.
+Result A: PASS. With 0008+0009 the decoder runs: SOURCE_CHANGE -> G_FMT
+(1920x1088 NV12, 25 buffers) -> STREAMON(CAPTURE) -> frames through the pool and
+out to the framework. The player shows the video (corrupted, see below).
+
+Hypothesis B: gralloc pads the capture stride to 512 bytes (1920 -> 2048,
+3840 -> 4096, measured with AHardwareBuffer under video usage) while Venus
+writes VIDIOC_S_FMT bytesperline = ALIGN(width, 128) = 1920, so the display
+samples sheared data (the "8 block" grid).
+Change B: patch 0010-align-capture-stride.patch - S_FMT CAPTURE with
+width = ALIGN(coded_width, 512).
+Expected B: geometry matches the display.
+Failure signal B: unchanged or differently corrupted picture.
+Result B: FAIL (different corruption: 8 vertical blocks, negative colors with
+red/green, ~70% of the screen black). Stride alignment alone is not enough.
+
+Evidence gathered:
+- The decoded capture buffer is verified correct NV12 with real picture
+  content: Y at offset 0 (row continuity 3.3 at stride 1920 vs 18.6 at 2048),
+  chroma interleaved at W*H, the rest zero (dumped from the store process).
+- The surface buffers held by SurfaceFlinger (read through pidfd_getfd) contain
+  the same coherent NV12 data.
+- /sys/kernel/debug/dri state never shows a YUV plane for the video layer; only
+  AB24/XB24 RGB planes are active, so the YUV data reaches the screen through a
+  sampler/compositor stage whose assumed layout we have not matched yet.
+- The HWC is drmhwc (drm-hwcomposer on the mainline MSM DRM driver), the
+  composer service is vendor.qti.hardware.display.composer-service.
+- With the v4l2 store not running, VLC falls back to its own software decoder
+  and playback is fullscreen and correct.
+
+Not yet explained: the 8-block grid + cyan/negative tint. Next candidates:
+- Query the exact gralloc/mapper plane layout for the surface buffer (the
+  store cannot map it: AHardwareBuffer_lockPlanes gives no CPU layout for
+  composer usage and GraphicBufferMapper fails in the store's SELinux domain).
+- Compare against a different player (com.miui.gallery) to separate app-side
+  interpretation from the display path.
+- Only then decide between matching the display layout or an internal copy.
+
+Device state restored at the end of the attempt: module disabled again
+(/data/adb/modules/pipa_v4l2_codec2/disable), media.c2.hal.selection=hidl,
+v4l2 store stopped, media_codecs_c2.xml unmounted. CI builds used: 1 of 3
+(run 50743461475, commit 510e8a853 = patch 0008).
+## Mismatch table (Step 2, P618-123)
+
+| field | decoder | gralloc | GPU import |
+|---|---|---|---|
+| width | 1920 (1080p) / 3840 (4K) coded | 1920 / 3840 (ALIGN coded_width, 512) = 2048 / 4096 | 1920 (from gralloc allocation) |
+| height | 1088 (1080p) / 2176 (4K, Align32) | 1088 / 2176 (aligned) | 1088 / 2176 |
+| Y stride | ALIGN(width, 128) = 1920 / 3840 | ALIGN(width, 512) = 2048 / 4096 | 7680 (AB24: width×4) |
+| UV offset | W×H after Y plane | W×H after Y plane (same) | AB24 interleaved at W×H |
+| format/fourcc | NV12 (0x3231564e) | AB24 (0x32324241) / RGB32 | AB24, stride 7680 |
+| usage | — | 0x400900 (video+gpu+composer) | — |
+| UBWC/compression | native Venus QC08C support | video usage: likely tiled/UBWC (not CPU-visible) | SF shows format 2 with mod=360287970189639681 (compressed) |
+
+**Root cause**: The decoder writes NV12 with Y bytesperline = ALIGN(width,128) = 1920 (1080p) / 3840 (4K). Gralloc under ideo usage allocates with stride ALIGN(width,512) = 2048 / 4096 and format AB24/RGB32. The compositor/sampler assumes RGB32/AB24 layout but the buffer holds NV12 data, producing the 8-block grid + cyan/negative tint + half-black corruption. The decoded buffer is correct NV12; SurfaceFlinger holds the same NV12 data; drm_hwcomposer never programs a YUV plane — the GPU composites using its own sampling layout, which mismatches the NV12 layout.
+
+**Fix (Step 2, CI build 2)**: Adjust V4L2 `setupOutputFormat` in `v4l2/V4L2Decoder.cpp` to set the capture buffer layout to match gralloc's plane layout exactly:
+
+1. **Set bytesperline** = `ALIGN(coded_width, 512)` (1920→2048 for 1080p, 3840→4096 for 4K) instead of `ALIGN(width, 128)`. This makes the decoder write Y data with the same stride padding that gralloc uses.
+
+2. **Set UV plane offset** = `coded_height × bytesperline` (i.e., after the full Y plane in memory). This ensures the UV plane starts at the correct position that gralloc expects.
+
+3. **Set UV plane stride** = `bytesperline / 2` for interleaved NV12, or keep as-is for planar NV12. The key is that both Y and UV planes must have stride consistent with gralloc's `ALIGN(width, 512)` layout.
+
+4. **Optional**: If the decoder supports it, also set the V4L2 output fourcc to NV12 (0x3231564e) since that's what the framework expects, but the critical fix is the bytesperline/offset, not the fourcc code itself.
+
+**Expected result**: The decoder writes NV12 data with Y-stride = ALIGN(width,512) = 2048 (1080p) / 4096 (4K), and the UV plane at the correct offset. SurfaceFlinger now holds buffer content that the GPU sampler can interpret correctly as NV12, eliminating the 8-block grid + cyan/negative tint + half-black corruption.
+
+**Test plan**: Test 1080p H.264 first, then 1080p VP9, then 4K HEVC and 4K VP9. All must display without corruption for 5 minutes minimum.
+
+**If this fix doesn't work**: The blocker may be deeper in the GPU sampler registration, and the next attempt (build 3) should explore allocating buffers with usage flags that give a linear NV12 layout both sides agree on, or using an internal format conversion layer.
+
+**Step 3 (reserved for build 3 only if Step 2 leaves one named, evidenced residual)**:
+PASS = 4K VP9, 4K HEVC Main and 4K HEVC Main 10 display correctly for 5 minutes in two players, plus seek, pause and rotation; no corruption, crash or tombstone; CPU clearly below software decode (~56%); decoder releases cleanly; no idle drain afterwards.
+On PASS: enable the hardware store permanently (codec XML + hal selection), keep software codecs as backup, update STATUS.md and BOOT_LOG.md.
+At the cap: keep the fallback; document the mismatch table and the next fix.
