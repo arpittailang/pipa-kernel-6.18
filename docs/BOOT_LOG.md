@@ -2726,3 +2726,267 @@ sp opcode 0x1036b for the default topology). So the ADM API is >= 3 but
 - Tablet state: boots normally with pipa_v4l2_codec2 active; HIDL store
   runs at boot; local video plays.
 
+
+## P618-115 (AIDL service loads; swcodec libstagefright_foundation shadowed /system)
+
+- Goal: deploy the AIDL v4l2 codec2 service (7ca534a8b, libmediandk
+  instead of libandroid) and start it on the tablet.
+- resolve_syms.py reported libandroidicu.so as missing, but that was a
+  checker bug: /apex cannot be globbed by the shell user (readdir is
+  denied), so /apex/*/lib64 never matched. Added the exact path
+  /apex/com.android.i18n/lib64 to DEVICE_DIRS: 0 unresolved symbols.
+- First start failed at load time:
+    cannot locate symbol _ZN7android12MetaDataBase13writeToParcelERNS_6ParcelE
+    referenced by /system/lib64/libmedia.so
+  Cause: LD_LIBRARY_PATH put /apex/com.android.media.swcodec/lib64 before
+  /system/lib64, so the swcodec apex copy of libstagefright_foundation.so
+  (252976 bytes, no MetaDataBase::writeToParcel) was loaded instead of the
+  system copy (269456 bytes, defines it) that libmedia.so was built against.
+- Fix: LD_LIBRARY_PATH=$D/lib64:/system/lib64:/vendor/lib64:
+  /apex/com.android.media.swcodec/lib64:/apex/com.android.i18n/lib64 in
+  start_aidl_svc.sh. Service then starts (pid alive, domain u:r:ksu:s0).
+
+## P618-116 (AIDL /default was invisible: Codec2Client enumerates VINTF-declared instances only)
+
+- With the service running and media.c2.hal.selection=aidl, codecs from our
+  store were still not offered. In frameworks/av Codec2Client.cpp
+  CacheServiceNames() (AIDL mode) calls AServiceManager_forEachDeclaredInstance(),
+  i.e. only instances declared in a VINTF manifest are ever queried -
+  servicemanager registration alone is not enough.
+- servicemanager logged: "Could not find android.hardware.media.c2.
+  IComponentStore/default in the VINTF manifest."
+- Fix: added an AIDL <hal format="aidl"> IComponentStore/default declaration
+  (version 1) to the module's c2_manifest_vendor.xml next to the HIDL
+  declarations, rebooted. Then Codec2Client logs:
+    Available Codec2 services: "default" "software"
+  The device compatibility matrix allows default[0-9]* for AIDL, so the
+  fragment validates and the tablet boots normally.
+
+## P618-117 (store aborted in createInterface: debug/release RefCountedThreadSafe mismatch)
+
+- The client listed all 11 c2.v4l2 components, then every interface creation
+  killed the store:
+    Check failed: in_dtor_. RefCountedThreadSafe object deleted without
+    calling Release()  (libchrome_compat.cpp(21))
+- Cause: the device libchrome.so is a release build (no in_dtor_ member),
+  while the store was compiled with DCHECKs on, so our compat shim provided
+  a debug ~RefCountedThreadSafeBase() that reads a field the device never
+  sets. This is an ABI/config mismatch, not a real double free.
+- Fix: compile the store with -DNDEBUG (DCHECK_IS_ON false), matching the
+  platform's release semantics. After that createInterface succeeded for
+  10 of 11 components (only c2.v4l2.vp9.encoder returns 22).
+
+## P618-118 (base::Thread::task_runner() returned null - device libchrome vs r2 headers layout mismatch)
+
+- After P618-117 the client could see the components, but starting
+  c2.v4l2.vp9.decoder crashed the store with a null deref:
+    #00 base::TaskRunner::PostTask
+    #01 DecodeComponent::start()
+- Logging proved: mDecoderThread.IsRunning()==1 but task_runner()==nullptr
+  even after WaitUntilThreadStarted(). The device libchrome and the
+  android-17.0.0_r2 headers used for the build disagree on the
+  base::Thread/MessageLoop member layout, so the inline task_runner()
+  accessor reads the wrong slot.
+- Fix: new common/CodecMessageThread.{h,cpp} helper replacing base::Thread
+  in DecodeComponent, EncodeComponent, VideoFramePool and V4L2DevicePoller.
+  It runs a std::thread with a base::MessageLoop and only uses exported
+  libchrome entry points (MessageLoop(Type), BindToCurrentThread via a
+  subclass, ThreadTaskRunnerHandle::Get, RunLoop::Run/Quit).
+- Status: patch 0005 ready and verified to apply on the r2 tree; CI run
+  pending (runs 91-96 failed for build-side reasons, see P618-120).
+
+## P618-119 (codec XML was unreadable for the codec list generator)
+
+- Even with all interfaces created, c2.v4l2 never made it into the codec
+  list. The generator process (mediacodeclist_generator, runs as the media
+  user) logged:
+    parsing /vendor/etc/media_codecs_c2.xml...
+    unable to open media codecs configuration xml file
+  followed by Codec2InfoBuilder "component 'c2.v4l2...' not found in xml".
+- Cause: service.sh bind-mounts media_codecs_c2_v4l2.xml from /data without
+  relabeling it; the file did not carry vendor_configs_file and the media
+  domain could not read it (root/su could, so it went unnoticed).
+- Fix: chcon u:object_r:vendor_configs_file:s0 on the source file before the
+  bind mount (applied in service.sh and manually on the tablet).
+  After that VLC chose c2.v4l2.vp9.decoder, CCodec loggged
+  "Created component [c2.v4l2.vp9.decoder]", i.e. the v4l2 pipeline is
+  finally selected and instantiated.
+
+## P618-120 (CI notes: patch base tree, runner OOM)
+
+- Patches must be generated against the tree CI builds,
+  external/v4l2_codec2 at android-17.0.0_r2 - not against the LineageOS
+  fork clone. A 0007 generated against the fork failed to apply in CI
+  (DecodeComponent.cpp:34 context difference). The local r2 clone under
+  Temp\kilo\aosp\v4l2_codec2 is now the reference; apply the whole series
+  there before pushing.
+- The single clang invocation compiling every store source was
+  intermittently OOM-killed on the runner (log ends with "N warnings
+  generated." and no error). build.sh now compiles each source to an
+  object file and links afterwards.
+- Replacing <base/threading/thread.h> in headers exposed missing direct
+  includes (std::set users in VideoFramePool.h and V4L2Device.h). Add
+  #include <set> where it is used instead of relying on thread.h.
+
+## Current state (2026-12-21)
+
+- AIDL /default store: registers and serves components; the v4l2 VP9
+  decoder is selected by VLC/ExoPlayer on the tablet.
+- Remaining blocker: the P618-118 CodecMessageThread fix has not been
+  built/deployed yet; the last deployed store still crashes in
+  DecodeComponent::start() at PostTask with a null task runner.
+- Tablet boots normally; media.c2.hal.selection is currently hidl (the v4l2 module is disabled after the P618-121 cap).
+
+## P618-121 (codec2 v4l2 decode bring-up: cap hit, software fallback)
+
+Task: 4K hardware decode through the AIDL v4l2 store. Four CI builds were allowed
+and all four were used, each after preflight (series applies at the r2 base;
+full store+service compile with the r2 headers and NDK r28b).
+
+- Build 1 (CI 97), 0005 include fixes: device aborted in
+  CodecMessageThread::threadLoop -> base::MessageLoop::BindToCurrentThread
+  (pthread_mutex_lock on a bogus mutex). Same class as P618-118: the device
+  libchrome layout differs from the r2 headers (inline MessageLoop ctor here,
+  out-of-line BindToCurrentThread there).
+- Build 2 (CI 98), 0005 rewritten around CodecTaskRunner: our own
+  SequencedTaskRunner implementation and loop on std::thread, no libchrome
+  object state at all. Device aborted at startup on a seccomp SIGSYS for
+  eventfd2 (the service installs its own minijail policy; the base policy
+  lacks eventfd2). Added eventfd2: 1 to the extended policy (module + mounted
+  shadow). The store then registered /default and stayed up.
+- Build 3 (CI 99), 0006: input S_FMT now passes the driver minimum resolution
+  instead of 0x0. vdec_s_fmt mirrors the OUTPUT size onto CAPTURE and clamps 0
+  to the 8192x8192 maximum, so the Venus load check rejected STREAMON ("HW
+  can't support this load"). Device: STREAMON passed; next failure was
+  VIDIOC_G_FMT(CAPTURE) EINVAL before the first source change
+  (vdec_check_src_change gate / 100 ms legacy wait).
+- Build 4 (CI 100), 0007: move the SOURCE_CHANGE subscription after the
+  initial output setup. Device: G_FMT still EINVAL (the legacy wait path
+  fails regardless). Correct next fix: do not call G_FMT before the first
+  source change, use the format cached from S_FMT
+  (V4L2Queue::mCurrentFormat) instead.
+
+Cap reached, fallback applied: the stock media_codecs_c2.xml is restored
+(umount), media.c2.hal.selection=hidl and the pipa_v4l2_codec2 module is
+disabled. 1080p H.264 plays on the software decoder (com.miui.video ~56% CPU,
+first picture displayed, no crash). 4K is software-only/limited.
+
+Note for the next attempt: a crashed decoder leaves the Venus core wedged
+(REQBUFS returns EIO for every session); a reboot clears it.
+
+## P618-122 (Dolby task: A already executed, B not achievable with available sources)
+
+- Requested step A (one try: cal buffer via dma_alloc_coherent() on an
+  apps_smmu device with the audio SID, 32-bit mask, ADD_TOPOLOGIES with that
+  IOVA + mem_map_handle, packets matching 4.19) was already executed exactly
+  as specified at P618-082: q6asm-dais (SID 0x1801), DMA_BIT_MASK(32), map
+  accepted with IOVA 0xff5fe000, ADD sent - no ADM response, ADSP wedged,
+  device rebooted. P618-083 and P618-090 later closed the path: 4.19's ADM
+  consumes cal type 10 (the HAL never SETs it on this ROM), and the stock ROM
+  never sends ADD_TOPOLOGIES at all. Not repeated: no untested variable is
+  left and every attempt wedges the ADSP and forces a reboot. 0 of 3 CI
+  builds used.
+- Step B (software DAP): the DSP DAP send path is already disabled in the
+  current tree (aacb296e4 revert; no ADD/PP sends). The SW DAP materials are
+  the ROM's proprietary libswdap.so (capture/audio-research/dolby) with
+  dax-default/dax.db - there is no source with redistribution rights in the
+  workspace - and P618-077 already showed the HyperOS stack drives the SW
+  DAP pregain to -2080 (bypass), so toggles cannot become audible without
+  app/framework integration, not kernel changes.
+- Device state after the reboot: vendor.dolby.hardware.dms@2.0-service is
+  running and the MiSound effects UI works; Dolby/Xiaomi Sound toggles remain
+  inaudible (unchanged from P618-095).
+
+## P618-123 Step 0 (kernel decoder proven standalone on /dev/video0 - PASS)
+
+Task: finish 4K hardware decode through the AIDL v4l2 codec2 store. Step 0
+proves the kernel decoder on its own before any codec2 build.
+
+Hypothesis: the Venus stateful decoder decodes 4K VP9 and 4K HEVC correctly
+when driven with the documented stateful sequence; any earlier codec2 failure
+is then a userspace (codec2) issue, not a kernel one.
+
+Change: none on the device or the kernel. Two local tools were written:
+- scripts/v4l2-codec2/step0/extract.py: demuxes WebM/VP9 and MP4 (HEVC,
+  H.264) into access-unit records (magic PIPAFRM1, per-AU size/flags).
+- scripts/v4l2-codec2/step0/v4l2dec.c: minimal stateful decoder client
+  (S_FMT(OUTPUT) -> REQBUFS -> SUBSCRIBE SOURCE_CHANGE -> STREAMON(OUTPUT) ->
+  feed -> SOURCE_CHANGE -> G_FMT(CAPTURE) -> REQBUFS/STREAMON(CAPTURE) ->
+  dequeue/write). Cross-compiled with the local NDK r28c (windows-x86_64)
+  for aarch64-linux-android35, run as `su -c "runcon u:r:su:s0 ..."` (the
+  ksu shell has no caps and cannot open /dev/video0 O_RDWR; the su domain
+  has full caps).
+
+Expected: complete decode of every AU for 4K VP9 and 4K HEVC, with real pixel
+content in the written frames.
+
+Failure signal: STREAMON failure, firmware session error, stall before the
+last AU, or all-zero frame content.
+
+Result: PASS at the kernel level.
+
+| stream | input | capture format | decoded | written |
+|---|---|---|---|---|
+| 1080p H.264 | 1800 AUs | 1920x1088 NV12, min 18 buf | 1801 (incl. LAST) | 5,640,192,000 B |
+| 1080p VP9 | 1800 AUs | 1920x1088 NV12, min 11 buf | 1800 frames | 5,640,192,000 B |
+| 4K HEVC | 900 AUs | 3840x2176 NV12, min 18 buf | 901 (incl. LAST) | 11,280,384,000 B, sha256 01eb0732... |
+| 4K VP9 | 900 AUs | 3840x2176 NV12, min 11 buf | 977 bufs (some ERROR-flagged, concealed) | 11,280,384,000 B, sha256 a75765c6... |
+
+- Frame content verified non-trivial (first 4 MiB of the 4K HEVC output: min
+  24, max 255, mean 78.5, 100% non-zero).
+- 4K S_FMT/STREAMON passes the Venus load check with the true resolution
+  (3840x2160); G_FMT reports 3840x2176 (height aligned to 32).
+- Two tool bugs were found and fixed while getting here: (a) v4l2_m2m_poll
+  reports completed OUTPUT buffers as EPOLLOUT, not EPOLLIN
+  (drivers/media/v4l2-core/v4l2-mem2mem.c:937-939), so the client must poll
+  POLLIN|POLLOUT|POLLPRI; with only POLLIN the decoder starves after the
+  capture queue goes idle (symptom: exactly 9 frames decoded, then silence);
+  (b) an 8 MiB OUTPUT sizeimage with 8 buffers made VP9 START fail with
+  HFI_ERR_SESSION_INSUFFICIENT_RESOURCES (event 0x1009); the driver-computed
+  framesz (1.5 MiB at 1080p, 6 MiB at 4K) works.
+- The Wedged-core note from P618-121 was not reproduced: sessions that ended
+  in timeout did not prevent the next session from starting on this boot.
+- Device: no partition, module or property was changed. Outputs were
+  deleted after hashing (181G free).
+
+Conclusion: the kernel decoder is fine. The remaining 4K blocker is in the
+codec2/userspace sequence (Step 1). One caveat for Step 3: 4K VP9 produced
+ERROR-flagged capture buffers (frame errors) that HEVC did not.
+
+
+## P618-123 Step 1 build 1 (defer capture setup until SOURCE_CHANGE)
+
+Hypothesis: the codec2 v4l2 decoder fails because V4L2Decoder::start() configures
+the CAPTURE queue (VIDIOC_G_FMT, VIDIOC_G_CTRL MIN_BUFFERS_FOR_CAPTURE, S_FMT,
+REQBUFS, STREAMON, initial EOS capture buffer) before the driver has sent
+V4L2_EVENT_SOURCE_CHANGE; the venus driver answers EINVAL to G_FMT in that state
+(P618-121 build 4). With the capture queue configured only when the event is
+handled, decoding should proceed.
+
+Change (patch 0008-defer-capture-setup-until-source-change.patch, v4l2/V4L2Decoder.{cpp,h}):
+- subscribe V4L2_EVENT_SOURCE_CHANGE before the OUTPUT queue is started
+  (right after the device open/capability check);
+- remove setupInitialOutput()/setupMinimalOutputFormat(): no G_FMT, G_CTRL,
+  S_FMT, REQBUFS or STREAMON on CAPTURE before the event;
+- changeResolution() is the only place that configures CAPTURE: G_FMT,
+  MIN_BUFFERS_FOR_CAPTURE, S_FMT, REQBUFS, STREAMON, VideoFramePool;
+- the ARCVM "initial EOS buffer" is replaced by a boolean
+  mFirstResolutionChangePending marker (same drain semantics: drain with no
+  stream yet terminates early; drain before the event waits for the queue).
+- In-stream resolution changes keep the previous behaviour: startOutputQueue()
+  stops/drops the capture queue and reallocates at the new resolution.
+
+Expected: c2.v4l2.vp9.decoder / avc decoder instantiate, the first keyframe
+triggers SOURCE_CHANGE, capture buffers are allocated with the firmware minimum,
+and decoded frames are returned to the framework (1080p H.264 first, then 1080p
+VP9).
+
+Failure signal: G_FMT still EINVAL, no SOURCE_CHANGE event after input, REQBUFS
+CAPTURE EIO (wedged core), STREAMON CAPTURE error, or no capture buffers
+returned after the event.
+
+Preflight (local, before CI): series 0001-0008 applies at the r2 base
+(git apply --check OK), full local build with the r2 headers + NDK r28b
+(libc2plugin_store.so, HIDL service, AIDL service) succeeds.
+
+Result: pending device test.

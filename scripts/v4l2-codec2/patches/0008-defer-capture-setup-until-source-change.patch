@@ -1,0 +1,201 @@
+diff --git a/v4l2/V4L2Decoder.cpp b/v4l2/V4L2Decoder.cpp
+index eb54c15..b1a82c0 100644
+--- a/v4l2/V4L2Decoder.cpp
++++ b/v4l2/V4L2Decoder.cpp
+@@ -106,9 +106,6 @@ V4L2Decoder::~V4L2Decoder() {
+         mDevice->stopPolling();
+         mDevice = nullptr;
+     }
+-    if (mInitialEosBuffer) {
+-        mInitialEosBuffer = nullptr;
+-    }
+ }
+ 
+ bool V4L2Decoder::start(const VideoCodec& codec, const size_t inputBufferSize,
+@@ -149,6 +146,17 @@ bool V4L2Decoder::start(const VideoCodec& codec, const size_t inputBufferSize,
+         return false;
+     }
+ 
++    // Subscribe to the resolution change event before the output (bitstream)
++    // queue is started. The first source change is triggered by the first
++    // frames queued to that queue, and the event must not be missed.
++    struct v4l2_event_subscription sub;
++    memset(&sub, 0, sizeof(sub));
++    sub.type = V4L2_EVENT_SOURCE_CHANGE;
++    if (mDevice->ioctl(VIDIOC_SUBSCRIBE_EVENT, &sub) != 0) {
++        ALOGE("ioctl() failed: VIDIOC_SUBSCRIBE_EVENT: V4L2_EVENT_SOURCE_CHANGE");
++        return false;
++    }
++
+     // Create Input/Output V4L2Queue, and setup input queue.
+     mInputQueue = mDevice->getQueue(V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+     mOutputQueue = mDevice->getQueue(V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+@@ -160,23 +168,6 @@ bool V4L2Decoder::start(const VideoCodec& codec, const size_t inputBufferSize,
+         ALOGE("Failed to setup input format.");
+         return false;
+     }
+-    if (!setupInitialOutput()) {
+-        ALOGE("Unable to setup initial output");
+-        return false;
+-    }
+-
+-    // Subscribe to the resolution change event. This must happen after the
+-    // initial output setup: the venus driver rejects VIDIOC_G_FMT on the
+-    // capture queue while the source change event is subscribed and no
+-    // reconfiguration has happened yet. No bitstream has been queued at this
+-    // point, so no event can be missed.
+-    struct v4l2_event_subscription sub;
+-    memset(&sub, 0, sizeof(sub));
+-    sub.type = V4L2_EVENT_SOURCE_CHANGE;
+-    if (mDevice->ioctl(VIDIOC_SUBSCRIBE_EVENT, &sub) != 0) {
+-        ALOGE("ioctl() failed: VIDIOC_SUBSCRIBE_EVENT: V4L2_EVENT_SOURCE_CHANGE");
+-        return false;
+-    }
+ 
+     if (!mDevice->startPolling(mTaskRunner,
+                                ::base::BindRepeating(&V4L2Decoder::serviceDeviceTask, mWeakThis),
+@@ -229,74 +220,6 @@ bool V4L2Decoder::setupInputFormat(const uint32_t inputPixelFormat, const size_t
+     return true;
+ }
+ 
+-bool V4L2Decoder::setupInitialOutput() {
+-    ATRACE_CALL();
+-    ALOGV("%s()", __func__);
+-    ALOG_ASSERT(mTaskRunner->RunsTasksInCurrentSequence());
+-
+-    if (!setupMinimalOutputFormat()) {
+-        ALOGE("Failed to set minimal resolution for initial output buffers");
+-        return false;
+-    }
+-
+-    if (!startOutputQueue(1, V4L2_MEMORY_DMABUF)) {
+-        ALOGE("Failed to start initialy output queue");
+-        return false;
+-    }
+-
+-    std::optional<V4L2WritableBufferRef> eosBuffer = mOutputQueue->getFreeBuffer();
+-    if (!eosBuffer) {
+-        ALOGE("Failed to acquire initial EOS buffer");
+-        return false;
+-    }
+-
+-    mInitialEosBuffer =
+-            new GraphicBuffer(mCodedSize.getWidth(), mCodedSize.getHeight(),
+-                              static_cast<PixelFormat>(HalPixelFormat::YCBCR_420_888),
+-                              GraphicBuffer::USAGE_HW_VIDEO_ENCODER, "V4L2DecodeComponent");
+-
+-    if (mInitialEosBuffer->initCheck() != NO_ERROR) {
+-        return false;
+-    }
+-
+-    std::vector<int> fds;
+-    for (size_t i = 0; i < mInitialEosBuffer->handle->numFds; i++) {
+-        fds.push_back(mInitialEosBuffer->handle->data[i]);
+-    }
+-
+-    if (!std::move(*eosBuffer).queueDMABuf(fds)) {
+-        ALOGE("Failed to queue initial EOS buffer");
+-        return false;
+-    }
+-
+-    return true;
+-}
+-
+-bool V4L2Decoder::setupMinimalOutputFormat() {
+-    ui::Size minResolution, maxResolution;
+-
+-    for (const uint32_t& pixfmt :
+-         mDevice->enumerateSupportedPixelformats(V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)) {
+-        if (std::find(kSupportedOutputFourccs.begin(), kSupportedOutputFourccs.end(), pixfmt) ==
+-            kSupportedOutputFourccs.end()) {
+-            ALOGD("Pixel format %s is not supported, skipping...", fourccToString(pixfmt).c_str());
+-            continue;
+-        }
+-
+-        mDevice->getSupportedResolution(pixfmt, &minResolution, &maxResolution);
+-        if (minResolution.isEmpty()) {
+-            minResolution.set(128, 128);
+-        }
+-
+-        if (mOutputQueue->setFormat(pixfmt, minResolution, 0) != std::nullopt) {
+-            return true;
+-        }
+-    }
+-
+-    ALOGE("Failed to find supported pixel format");
+-    return false;
+-}
+-
+ bool V4L2Decoder::startOutputQueue(size_t minOutputBuffersCount, enum v4l2_memory memory) {
+     ALOGV("%s()", __func__);
+     ALOG_ASSERT(mTaskRunner->RunsTasksInCurrentSequence());
+@@ -375,7 +298,7 @@ void V4L2Decoder::decode(std::unique_ptr<ConstBitstreamBuffer> buffer, DecodeCB
+     // To determine if the DRC is pending, the access to the frame data is
+     // required. It's not possible to access the frame directly for the secure
+     // playback, so this check must be skipped. b/279834186
+-    if (!mIsSecure && mInitialEosBuffer && !mPendingDRC)
++    if (!mIsSecure && mFirstResolutionChangePending && !mPendingDRC)
+         mPendingDRC = waitForDRC(buffer->dmabuf, mCodec);
+ 
+     mDecodeRequests.push(DecodeRequest(std::move(buffer), std::move(decodeCb)));
+@@ -454,7 +377,7 @@ void V4L2Decoder::pumpDecodeRequest() {
+             // may trigger config from host side.
+             // Drain can only be finished if we are sure there was no stream = no
+             // single frame in the stack.
+-            if (mInitialEosBuffer && !mPendingDRC) {
++            if (mFirstResolutionChangePending && !mPendingDRC) {
+                 ALOGV("Terminate drain, because there was no stream");
+                 mTaskRunner->PostTask(FROM_HERE, ::base::BindOnce(std::move(request.decodeCb),
+                                                                   VideoDecoder::DecodeStatus::kOk));
+@@ -748,9 +671,11 @@ bool V4L2Decoder::changeResolution() {
+     ALOGV("%s()", __func__);
+     ALOG_ASSERT(mTaskRunner->RunsTasksInCurrentSequence());
+ 
+-    if (mInitialEosBuffer) {
+-        mInitialEosBuffer = nullptr;
+-    }
++    // The capture queue is configured for the first time here, or reallocated
++    // after an in-stream resolution change. In the latter case startOutputQueue
++    // stops and drops the capture buffers, so the decoder resumes with the new
++    // resolution.
++    mFirstResolutionChangePending = false;
+ 
+     if (!startOutputQueue(mMinNumOutputBuffers, V4L2_MEMORY_DMABUF)) {
+         ALOGE("Failed to start output queue during DRC.");
+diff --git a/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h b/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h
+index e537f0c..a634c70 100644
+--- a/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h
++++ b/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h
+@@ -15,7 +15,6 @@
+ #include <base/callback.h>
+ #include <base/memory/weak_ptr.h>
+ 
+-#include <ui/GraphicBuffer.h>
+ #include <ui/Rect.h>
+ #include <ui/Size.h>
+ #include <v4l2_codec2/common/Fourcc.h>
+@@ -74,11 +73,6 @@ private:
+                ErrorCB errorCb, bool isSecure);
+     bool setupInputFormat(const uint32_t inputPixelFormat, const size_t inputBufferSize);
+ 
+-    // Sets minimal resolution and allocates minimal amount of output buffers for
+-    // drain done signaling.
+-    bool setupInitialOutput();
+-    // Find the first output format and sets output to its minimal resolution.
+-    bool setupMinimalOutputFormat();
+     // Allocates the at least |minOutputBuffersCount| of output buffers using set format
+     bool startOutputQueue(size_t minOutputBuffersCount, enum v4l2_memory memory);
+ 
+@@ -109,8 +103,10 @@ private:
+     scoped_refptr<V4L2Queue> mInputQueue;
+     scoped_refptr<V4L2Queue> mOutputQueue;
+ 
+-    // Contains the initial EOS buffer, until DRC event is dequeued.
+-    sp<GraphicBuffer> mInitialEosBuffer;
++    // True until the first source change event has been handled. The capture
++    // queue is only configured after that event, so before it there is no
++    // decoded stream yet.
++    bool mFirstResolutionChangePending = true;
+ 
+     std::queue<DecodeRequest> mDecodeRequests;
+     std::map<int32_t, DecodeCB> mPendingDecodeCbs;
