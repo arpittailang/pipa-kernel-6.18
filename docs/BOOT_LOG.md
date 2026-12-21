@@ -3077,3 +3077,75 @@ v4l2 store stopped, media_codecs_c2.xml unmounted. CI builds used: 1 of 3
 PASS = 4K VP9, 4K HEVC Main and 4K HEVC Main 10 display correctly for 5 minutes in two players, plus seek, pause and rotation; no corruption, crash or tombstone; CPU clearly below software decode (~56%); decoder releases cleanly; no idle drain afterwards.
 On PASS: enable the hardware store permanently (codec XML + hal selection), keep software codecs as backup, update STATUS.md and BOOT_LOG.md.
 At the cap: keep the fallback; document the mismatch table and the next fix.
+
+
+## P618-124 (session recovery; corrected gralloc layout for decoder usage; poolmask regression)
+
+Recovered state (device + local preflight tree):
+- Module pipa_v4l2_codec2 is enabled and the AIDL service is running
+  (pid 5421). media.c2.hal.selection=aidl.
+- Module libc2plugin_store.so = 5bce08c4... = the 13:52 build that contains
+  patches 0001-0010 plus the VideoFramePool layout-diag logging (same hash as
+  /data/local/tmp/step0/ci/v4l2-out/libc2plugin_store.diag.so). So the 0010
+  change has only ever run with the diag logging present.
+- The broken 20:15 session set debug.stagefright.c2-poolmask=1507328
+  (0x170000) at runtime. 0x170000 has the BLOB bit (0x80000) clear, so
+  GetPreferredLinearAllocatorId() returns ION; with the v4l2 store active the
+  ion usage-mapper round trip fails and c2.android.aac.decoder cannot start
+  (the ExoPlayer "Decoder init failed: c2.android.aac.decoder" error the user
+  reported). Restored to 0xfc0000 (the module service.sh value) and verified
+  with getprop.
+- media.c2.dmabuf.padding=512 is a runtime property (not persisted in
+  service.sh). It only appends padding bytes to ION/DMABUF linear allocations
+  (C2AllocatorIon.cpp:533, C2DmaBufAllocator.cpp:548) and has no effect on
+  gralloc graphic buffers.
+- The local preflight tree's v4l2/V4L2Decoder.cpp was overwritten with a
+  19-line stub at 20:15 (by the broken session). The device binary is
+  unaffected (built 13:52 from the real source). Reset/re-apply patches
+  0001-0010 from the android-17.0.0_r2 base before any further local build.
+
+Corrected gralloc measurements (AHardwareBuffer_allocate on device, format 35
+= YCBCR_420_888, from the layoutprobe/stridegrid probes in out/p618-123):
+- usage VIDEO_DECODER|GPU_SAMPLED|COMPOSER_OVERLAY (0x400900 - the decoder's
+  actual usage): stride = width for 1920 (1920) and 3840 (3840);
+  1080->1088, 1440->1472, 2048->2304, 2304->2304, 2560->2816, 4096->4096.
+  lockPlanes reports 3 planes (Y, Cb, Cr), pixelStride 1/2/2.
+- usage VIDEO_ENCODE|GPU_SAMPLED (0x10100 - what the previous strideprobe_vid
+  used): stride = ALIGN(width, 512): 1920->2048, 3840->4096.
+  => The mismatch table's "gralloc stride ALIGN(width,512)" row was measured
+  with the encoder usage, not the decoder usage.
+- format IMPLEMENTATION_DEFINED (0x22) with decoder usage: single RGBA plane,
+  rowStride = width*4 (7680 for 1920, 15360 for 3840) = AB24.
+- Consequence: patch 0010 (S_FMT width aligned to 512) is wrong for 1080p: it
+  makes the decoder request a 2048-wide block, gralloc returns stride 2304,
+  and Venus writes bytesperline = ALIGN(2048,128) = 2048 -> sheared rows.
+  Without 0010, 1920->1920 and 3840->3840 already match. Revert 0010.
+
+Real remaining mismatch (evidence):
+- SurfaceFlinger dump (out/p618-123/sf2.txt, 13:42): the video layer
+  SurfaceView[com.miui.video/...LocalPlayerActivity]#5 buffers are 1920x1088,
+  usage 0x400900, req fmt 1 (RGBA_8888), fourcc/mod 875708993/0 = AB24, plane
+  R/G/B/A stride 7680 bytes, size 8160 KiB. No YCbCr buffer appears in the
+  SF buffer table.
+- diag log (out/p618-123/test2.log:5362): "C2AllocatorGralloc: invalid layout:
+  lockYCbCr (y=(null) cb=(null) cr=(null) ystride=0 cstride=0 chroma_step=0)"
+  then "capture block 1920x1088: map failed err=14". The C2 block's gralloc
+  metadata format is YCBCR_420_888 (the lockYCbCr branch is taken), but the
+  underlying buffer cannot be locked as YCbCr.
+- So the buffer allocated for the output surface is AB24/RGBA although the
+  decoder requests YCBCR_420_888 (35), and the compositor/GPU samples it as
+  RGBA. The decoded NV12 data itself is correct (verified earlier).
+
+Next steps (in order):
+1. Revert 0010 (setFormat(pixfmt, size, 0)) and rebuild 0001-0009 cleanly.
+2. Instrument the AIDL HAL LegacyGraphicBufferAllocator/GraphicsTracker
+   _allocate to log width/height/format/usage and the dequeued GraphicBuffer
+   pixelFormat/stride/usage, plus the BufferQueue producer format, to find
+   where the YCBCR_420_888 request becomes AB24. Candidates: the BLAST
+   consumer's default format (RGBA_8888), a format override in the HAL/client
+   path, or gralloc resolving YCBCR_420_888 to AB24 for this usage.
+3. If the request reaches BufferQueue as 35 but gralloc still allocates AB24,
+   try a different format/usage for the pool (e.g. IMPLEMENTATION_DEFINED
+   with usage that yields linear NV12) and re-measure the SF buffer table.
+4. Test 1080p H.264 first with the clean build.
+No CI build was consumed this session (device probes only).

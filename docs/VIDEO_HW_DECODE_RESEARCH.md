@@ -400,3 +400,26 @@ against empty stub libraries for DT_NEEDED entries (the device provides the
 real `.so` files) with `--unresolved-symbols=ignore-all`. Deployment still
 needs an init rc, sepolicy and a codec2 XML.
 
+### Current state (2026-12-21, P618-124)
+
+- Kernel decode is proven standalone. The userspace bring-up with patches
+  0001-0009 decodes and displays frames; the display is corrupted.
+- Corrected gralloc layout (AHardwareBuffer probes, format YCBCR_420_888):
+  - decoder usage 0x400900 (VIDEO_DECODER|GPU_SAMPLED|COMPOSER_OVERLAY):
+    stride = width for 1920/3840 (1080->1088, 1440->1472, 2048->2304,
+    2560->2816, 4096->4096), 3 planes.
+  - encoder usage 0x10100: stride = ALIGN(width, 512) (the earlier probe).
+  - IMPLEMENTATION_DEFINED with decoder usage: RGBA/AB24, rowStride = width*4.
+- Patch 0010 (512-aligned S_FMT width) is wrong for 1080p (2048 requested ->
+  gralloc stride 2304 vs Venus bytesperline 2048) and unnecessary for 4K
+  (3840/4096 already match). Revert it.
+- Open issue: the output surface buffers are AB24/RGBA (SF dump req fmt 1,
+  fourcc 875708993/0, stride 7680) even though the decoder requests
+  YCBCR_420_888 (35); the diag build logs "invalid layout: lockYCbCr" and
+  "capture block ... map failed". Next: log the HAL _allocate format and the
+  dequeued GraphicBuffer format/stride to find where the format becomes AB24.
+- Poolmask: 0xfc0000 (BLOB bit set) is required with the v4l2 store active;
+  0x170000 (BLOB clear -> ION) breaks linear allocations (AAC init failure).
+- Preflight tree note: v4l2/V4L2Decoder.cpp was clobbered to a stub by a
+  broken session; reset the tree and re-apply patches before building.
+
