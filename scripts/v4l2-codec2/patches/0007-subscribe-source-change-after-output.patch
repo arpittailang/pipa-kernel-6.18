@@ -1,0 +1,40 @@
+diff --git a/v4l2/V4L2Decoder.cpp b/v4l2/V4L2Decoder.cpp
+index 9a7abe0..eb54c15 100644
+--- a/v4l2/V4L2Decoder.cpp
++++ b/v4l2/V4L2Decoder.cpp
+@@ -149,15 +149,6 @@ bool V4L2Decoder::start(const VideoCodec& codec, const size_t inputBufferSize,
+         return false;
+     }
+ 
+-    // Subscribe to the resolution change event.
+-    struct v4l2_event_subscription sub;
+-    memset(&sub, 0, sizeof(sub));
+-    sub.type = V4L2_EVENT_SOURCE_CHANGE;
+-    if (mDevice->ioctl(VIDIOC_SUBSCRIBE_EVENT, &sub) != 0) {
+-        ALOGE("ioctl() failed: VIDIOC_SUBSCRIBE_EVENT: V4L2_EVENT_SOURCE_CHANGE");
+-        return false;
+-    }
+-
+     // Create Input/Output V4L2Queue, and setup input queue.
+     mInputQueue = mDevice->getQueue(V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+     mOutputQueue = mDevice->getQueue(V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+@@ -174,6 +165,19 @@ bool V4L2Decoder::start(const VideoCodec& codec, const size_t inputBufferSize,
+         return false;
+     }
+ 
++    // Subscribe to the resolution change event. This must happen after the
++    // initial output setup: the venus driver rejects VIDIOC_G_FMT on the
++    // capture queue while the source change event is subscribed and no
++    // reconfiguration has happened yet. No bitstream has been queued at this
++    // point, so no event can be missed.
++    struct v4l2_event_subscription sub;
++    memset(&sub, 0, sizeof(sub));
++    sub.type = V4L2_EVENT_SOURCE_CHANGE;
++    if (mDevice->ioctl(VIDIOC_SUBSCRIBE_EVENT, &sub) != 0) {
++        ALOGE("ioctl() failed: VIDIOC_SUBSCRIBE_EVENT: V4L2_EVENT_SOURCE_CHANGE");
++        return false;
++    }
++
+     if (!mDevice->startPolling(mTaskRunner,
+                                ::base::BindRepeating(&V4L2Decoder::serviceDeviceTask, mWeakThis),
+                                ::base::BindRepeating(&V4L2Decoder::onError, mWeakThis))) {
