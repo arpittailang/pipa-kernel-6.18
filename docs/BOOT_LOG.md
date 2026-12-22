@@ -3149,3 +3149,158 @@ Next steps (in order):
    with usage that yields linear NV12) and re-measure the SF buffer table.
 4. Test 1080p H.264 first with the clean build.
 No CI build was consumed this session (device probes only).
+
+
+## P618-125 (BOOTLOOP root cause: v4l2 store must NOT run in u:r:su:s0)
+
+Symptom: after the P618-124 build was installed and the service was restarted
+in the su domain, the device entered a boot loop (system_server restarting on
+every boot).
+
+Root cause (confirmed from dropbox, read-only):
+- /data/system/dropbox/system_server_native_crash@1797881307752.txt.gz and
+  SYSTEM_TOMBSTONE@1797881307762.txt.gz, both at 2026-12-22 00:58:04:
+  "Abort message: 'Check failed: mClient Failed to create Codec2Client to
+  service "default". (Index = 0).'"
+  backtrace: libcodec2_client.so Codec2Client::Cache::getClient() ->
+  Cache::getTraits() -> __call_once -> libbase LogMessage abort.
+  Thread: StorageManagerService, pid = system_server.
+- system_server enumerates the Codec2 services during early boot
+  (StorageManager/Media storage probing). It calls
+  Codec2Client::CreateFromService("default"), which returns null, and
+  libcodec2_client's CHECK aborts the whole process. system_server restarts,
+  enumerates again, aborts again => boot loop.
+- The "default" Codec2 service is our v4l2 store. It was started as
+  "nohup setsid runcon u:r:su:s0 $BIN" in service.sh. A codec2 HAL running in
+  the su domain is not servicemanager-visible/connectable to system_server
+  under the platform sepolicy (the earlier ksu-domain launch was stable), so
+  client creation fails and the CHECK fires.
+- The su domain was only needed to open /dev/video0 (uid system, group camera,
+  0660). Launching the whole service as su is the wrong fix: it makes the HAL
+  unreachable and turns a decoder failure into a system_server boot loop.
+
+Actions taken:
+- Module disabled on device (touch /data/adb/modules/pipa_v4l2_codec2/disable)
+  and service killed. Device booted normally afterwards, confirming the
+  module was the trigger.
+- service.sh restored to the previous ksu-domain launch semantics; the
+  runcon edit is reverted and must not be reintroduced.
+- Backup of the pre-edit script: service.sh.p618-124.bak on device.
+- Diagnostic build (store e6bd0ab2 -> 25983816, patches 0001-0009, 0010
+  reverted, "capture block hw" AHardwareBuffer format/stride log) is still
+  installed; it runs fine (it decoded and logged) as long as the service runs
+  in a domain system_server can reach.
+
+Open items / next steps:
+1. Re-enable the module with the original (ksu-domain) launch. Do NOT use
+   runcon for the service.
+2. Device access to /dev/video0 is the real constraint: if the ksu domain
+   cannot open it, grant it via sepolicy (a proper vendor codec2 HAL domain
+   or an allow rule for the camera_device chr_file), not by moving the whole
+   service to su. Do not put a media HAL in su.
+3. Then capture the "capture block hw" line for 1080p H.264 to see the
+   requested format (YCBCR_420_888) vs the allocated AHWB format (AB24) and
+   continue the P618-124 format fix.
+4. Before any future restart of this service, verify the device still boots:
+   a codec2 HAL that cannot be reached by system_server bricks the UI.
+
+
+## P618-126 (bootloop fix shipped; gralloc ruled out as the AB24 cause)
+
+Shipped and verified on device:
+- post-fs-data.sh reordered so a broken policy can never declare a store that
+  then fails to start (the exact P618-125 bootloop condition):
+  1. build the seccomp shadow, 2. verify
+  /vendor/etc/seccomp_policy/android.hardware.media.c2-default-seccomp_policy
+  is non-empty *through* /vendor, 3. only then bind the VINTF fragment,
+  4. set media.c2.hal.selection=aidl only if the bind is really in /proc/mounts.
+  Any gate failure logs and exits without declaring the store.
+- service.sh hard gate: refuses to start when the base seccomp policy is
+  missing (aborting store + declared manifest = system_server CHECK abort loop).
+  Launch stays in the ksu domain (no runcon; see P618-125).
+- Backups on device: post-fs-data.sh.p618-126.bak, service.sh.p618-126.bak.
+- Reboot test passed: boot_completed=1, bootanim stopped, system_server pid
+  unchanged, no new system_server_native_crash, seccomp+vintf+codec XML all
+  mounted, store alive, hal.selection=aidl, poolmask=0xfc0000.
+- Component enumeration now works: dumpsys media.player lists
+  c2.v4l2.avc/hevc/vp8/vp9.decoder (previously 0 v4l2 entries).
+- Device enumeration is cached per process (V4L2Device::getDeviceInfosForType
+  static sDeviceInfosCache), so a store started before /dev/video0 exists keeps
+  an empty device list for its lifetime ("No devices supporting H264" while the
+  node is fine). Restarting the store after boot clears it.
+
+Decode status: 1080p H.264 plays on c2.v4l2.avc.decoder (Qin 154, Drop 0) and
+the capture blocks are correct NV12: "capture block hw: req 1920x1088 fmt=35
+usage=0x400000 -> ahwb 1920x1088 fmt=35 stride=1920 usage=0x400900".
+
+Store-side pixel format pin (built, installed, sha 94da100a, NOT sufficient):
+- DecodeInterface now also declares a const output pixel format:
+  DefineParam(mOutputPixelFormat, C2_PARAMKEY_PIXEL_FORMAT)
+      .withConstValue(new C2StreamPixelFormatInfo::output(0u, YCBCR_420_888))
+  (member added to DecodeInterface.h). This did not change the display layer.
+
+gralloc ruled out (fmtprobe, out/p618-123/fmtprobe.c, AHardwareBuffer_allocate
+with the decoder usage 0x400900 / 0x400903):
+- fmt=35 -> desc fmt=35, stride=1920, 3 planes (NV12), for 1080p and 3840x2176.
+- fmt=1  -> desc fmt=1, stride=1920, 1 plane, rowStride 7680 bytes (AB24).
+=> gralloc honors what it is asked for; it never turns YCBCR_420_888 into AB24.
+
+Actual culprit location: the compositor-visible surface buffer is requested as
+RGBA by someone upstream of gralloc. Both MIUI Video and VLC produce layers with
+"req fmt:1, fourcc/mod:875708993/0, planes: R/G/B/A stride 7680 bytes,
+size 8160 KiB (=1920*1088*4)". The codec2 client lives in the platform library
+/system/lib64/libcodec2_client.so (confirmed via /proc/<pid>/maps), i.e. the
+LegacyGraphicsTracker/CCodecBuffers path that calls
+igbp->dequeueBuffer(w, h, format, usage) - not the v4l2 store and not
+rebuildable with the current store-only NDK build.
+
+Next step options:
+1. Instrument/replace libcodec2_client.so (platform build) to log the format it
+   passes to dequeueBuffer, or
+2. Give the app a surface that is not RGBA (e.g. force the SurfaceView format),
+   or
+3. Check whether the BLAST consumer's default format wins over the producer's
+   requested format, and whether that default is RGBA for this app.
+
+
+## P618-127 (AB24 root cause localised to the platform client; no runtime knob)
+
+The store and the HAL parameter plumbing are correct. From a fresh 1080p H.264
+playback (logcat, pid = com.miui.video):
+
+    D CCodec : int32_t android._color-format = 2135033992
+    D CCodec : int32_t color-format          = 2130708361
+
+- 2130708361 (0x7F000789) = COLOR_FormatSurface - what the app requests.
+- 2135033992 (0x7F420888) = COLOR_FormatYUV420Flexible - what codec2 reports
+  back through android._color-format, i.e. our v4l2 store advertises flexible
+  YUV correctly (this is also what the P618-126 C2_PARAMKEY_PIXEL_FORMAT pin
+  reinforced; it was already reporting YUV before the pin).
+
+BufferQueue format precedence (native/libs/gui/BufferQueueProducer.cpp):
+- dequeueBuffer():527   if (format == 0) format = mCore->mDefaultBufferFormat;
+- doAllocate path :1705 allocFormat = format != 0 ? format : mCore->mDefaultBufferFormat;
+=> An explicit non-zero format always wins; the consumer default only fills in
+   when the caller passes 0. Our video layers show "req fmt:1", i.e. an explicit
+   RGBA_8888 was requested by the producer, so setDefaultBufferFormat /
+   BLASTBufferQueue::convertBufferFormat (TRANSPARENT/TRANSLUCENT->RGBA_8888,
+   OPAQUE->RGBX_8888) cannot be the deciding factor.
+
+Conclusion: the RGBA request comes from the platform codec2 client
+(/system/lib64/libcodec2_client.so, the LegacyGraphicsTracker /
+igbp->dequeueBuffer(w, h, format, usage) path) which is part of the MIUI system
+image and not rebuildable with this store-only NDK build. There is NO runtime
+property that overrides an explicit producer format at BufferQueue, so:
+- fixing AB24 needs a platform-side change (patch/replace libcodec2_client.so),
+  or
+- a consumer that accepts YUV (GL/SurfaceTexture-based player) as a workaround.
+
+Evidence collected in this session that stays valid:
+- gralloc honours the request: AHardwareBuffer fmt=35 with decoder usage yields
+  real NV12 (3 planes), fmt=1 yields AB24 (fmtprobe, out/p618-123/fmtprobe.c).
+- allocator IDs: PLATFORM_START=0x10 => ION 16, GRALLOC 17, BUFFERQUEUE 18,
+  BLOB 19, IGBA 20. Logs show input pool allocatorID 19 (BLOB, linear) and
+  output pool allocatorID 18 (BUFFERQUEUE), so the output surface is the app's
+  own queue, not a v4l2-allocated buffer.
+- Decode itself is healthy: c2.v4l2.avc.decoder, Qin/Render steady, Drop 0,
+  capture blocks NV12 at stride 1920 for 1080p.
