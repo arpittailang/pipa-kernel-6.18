@@ -1,7 +1,7 @@
-diff --git a/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp b/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp
+diff --git a/frameworks/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp b/frameworks/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp
 index f2cf474..cfbb29e 100644
---- a/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp
-+++ b/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp
+--- a/frameworks/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp
++++ b/frameworks/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp
 @@ -16,8 +16,11 @@
  // #define LOG_NDEBUG 0
  #define LOG_TAG "LegacyGraphicsTracker"
