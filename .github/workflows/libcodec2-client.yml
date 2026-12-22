@@ -8,7 +8,9 @@ name: libcodec2_client build (self-hosted AOSP tree)
 # Required runner labels: [self-hosted, linux, aosp17]
 # Required runner environment:
 #   AOSP_ROOT   absolute path of the Android 17 tree (has build/envsetup.sh)
-#   AOSP_LUNCH  lunch target, e.g. aosp_pipa-userdebug  (default: aosp_pipa-userdebug)
+#   AOSP_LUNCH  lunch target (default: aosp_arm64-userdebug)
+#               A device target like aosp_pipa-userdebug needs a vendor tree; a
+#               generic target is enough to build libcodec2_client.
 #
 # The runner is expected to keep the tree in sync itself (`repo sync`). This
 # workflow never downloads sources; it only applies patches, builds and packages.
@@ -19,7 +21,7 @@ on:
       lunch_target:
         description: lunch target inside the AOSP tree
         required: false
-        default: aosp_pipa-userdebug
+        default: aosp_arm64-userdebug
       revert_patch:
         description: Set to 1 to build WITHOUT the YUV-surface patch (control build)
         required: false

@@ -65,8 +65,15 @@ if grep -rqs "$LUNCH_TARGET" "$TREE/device" 2>/dev/null; then
     echo "lunch target '$LUNCH_TARGET' appears in the tree"
 else
     echo "NOTE: '$LUNCH_TARGET' not found under $TREE/device."
-    echo "The workflow calls 'lunch $LUNCH_TARGET'; it must exist or the build"
-    echo "fails immediately after checkout. Adjust the second argument if needed."
+    echo
+    echo "A device target needs a vendor/device tree. libcodec2_client only needs"
+    echo "platform sources, so a generic target works and avoids that dependency:"
+    echo
+    echo "  aosp_arm64-userdebug     (generic arm64, always present in AOSP)"
+    echo
+    echo "Use that if you synced plain AOSP, and pass the same value to the"
+    echo "workflow's lunch_target input. Otherwise the build fails right after"
+    echo "checkout on an unknown target."
 fi
 
 say "4/4 register the runner"
