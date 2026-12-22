@@ -1,36 +1,56 @@
 diff --git a/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp b/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp
-index f2cf474..11e27b5 100644
+index f2cf474..cfbb29e 100644
 --- a/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp
 +++ b/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp
-@@ -18,6 +18,9 @@
+@@ -16,8 +16,11 @@
+ // #define LOG_NDEBUG 0
+ #define LOG_TAG "LegacyGraphicsTracker"
  #include <fcntl.h>
++#include <stdlib.h>
  #include <unistd.h>
  
-+#include <stdlib.h>
-+
 +#include <cutils/properties.h>
++
  #include <gui/BufferItemConsumer.h>
  #include <gui/BufferQueue.h>
  #include <gui/Surface.h>
-@@ -803,6 +806,21 @@ c2_status_t LegacyGraphicsTracker::_allocate(const std::shared_ptr<BufferCache>&
+@@ -803,8 +806,39 @@ c2_status_t LegacyGraphicsTracker::_allocate(const std::shared_ptr<BufferCache>&
      uint64_t outBufferAge;
      sp<Fence> fence;
  
-+    // pipa: ask the surface for a YCbCr buffer instead of RGBA. The v4l2
-+    // decoders produce NV12, and letting the surface allocate AB24 makes the
-+    // compositor read 4-byte pixels out of 1.5-byte-per-pixel rows, which shows
-+    // up as 4x repeated columns, wrong colours and a black lower half.
-+    if (format == ::android::PIXEL_FORMAT_IMPLEMENTATION_DEFINED ||
-+        format == ::android::PIXEL_FORMAT_RGBA_8888) {
++    // pipa: ask the surface for a YCbCr buffer instead of RGBA. The v4l2 decoders
++    // produce NV12, and letting the surface allocate AB24 makes the compositor read
++    // 4-byte pixels out of 1.5-byte-per-pixel rows: 4x repeated columns, wrong
++    // colours and a black lower half. Gated by persist.pipa.codec2.surface_format.
++    const ::android::PixelFormat requestedFormat = format;
++    bool triedYuvSurface = false;
++    {
 +        char value[PROPERTY_VALUE_MAX] = {};
 +        property_get("persist.pipa.codec2.surface_format", value, "1");
-+        if (atoi(value) != 0) {
++        if (atoi(value) != 0 &&
++            (format == ::android::PIXEL_FORMAT_IMPLEMENTATION_DEFINED ||
++             format == ::android::PIXEL_FORMAT_RGBA_8888)) {
 +            ALOGD("pipa: requesting YCBCR_420_888 surface instead of format %d",
 +                  static_cast<int>(format));
 +            format = ::android::PIXEL_FORMAT_YCBCR_420_888;
++            triedYuvSurface = true;
 +        }
 +    }
 +
      ::android::status_t status = igbp->dequeueBuffer(&slotId, &fence, width, height, format, usage,
                                                       &outBufferAge, nullptr);
++
++    // Never make a working surface unusable: if the surface refuses the YCbCr
++    // request, fall back to the format the client originally asked for. This can
++    // only improve the output or leave behaviour unchanged.
++    if (triedYuvSurface && status < ::android::OK) {
++        ALOGW("pipa: YCbCr surface rejected (%d), falling back to format %d", (int)status,
++              static_cast<int>(requestedFormat));
++        format = requestedFormat;
++        status = igbp->dequeueBuffer(&slotId, &fence, width, height, format, usage, &outBufferAge,
++                                     nullptr);
++    }
++
      if (status < ::android::OK) {
+         if (status == ::android::TIMED_OUT || status == ::android::WOULD_BLOCK) {
+             ALOGW("BQ might not be ready for dequeueBuffer()");

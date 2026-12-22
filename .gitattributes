@@ -3,3 +3,7 @@
 *.dts diff=dts
 *.dts[io] diff=dts
 *.rs diff=rust
+
+# Patch files must reach Linux build hosts byte-exact (CRLF breaks 'patch').
+*.patch text eol=lf
+*.sh text eol=lf
