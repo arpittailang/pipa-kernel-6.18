@@ -3395,3 +3395,84 @@ Consequences for queued work already in the repo:
 
 Next: validate 4K (HEVC Main10 and VP9) with the same layer/format check, then
 retire the diagnostic `capture block hw` log before any long-term build.
+
+
+## P618-130 (4K: driver proven good, display surface is the defect; FIX NOT YET VERIFIED)
+
+STATUS: the 4K fix is NOT confirmed. It has not been built or run on the device.
+Do not close this entry until a user-observed NewPipe/MIUI playback of 4K looks
+correct with `req fmt:35` on the video layer.
+
+### 4K decode itself works
+
+Direct driver test, bypassing codec2 entirely:
+
+    /data/local/tmp/step0/v4l2dec /dev/video0 hevc 3840 2160 \
+        /data/local/tmp/step0/4k_hevc.frames out.nv12
+    RESULT: decoded=901 written=11280384000 bytes captured=3840x2176 NV12
+
+901 frames of the exact 4K HEVC sample, NV12, padded height 2176
+(12533760 = 3840*2176*1.5 per frame). So venus + the a94f6fb45 driver commit
+handle this stream, and the sample is valid.
+
+The store hardware-decodes too, confirmed with the counters added in this
+session: `pipa-decode: output DQBUF #11490 ...` on `c2.v4l2.avc.decoder`, and
+`c2.v4l2.hevc.decoder` reaching `Idle => Decoding` with 16 output buffers.
+
+### What actually breaks the picture
+
+Decoder output is real NV12, the compositor surface is RGBA:
+
+    decoder:   bytesused = 1413120 for 1280x736  (= w*h*1.5)
+    surface:   req fmt:1, planes R/G/B/A, stride:5120 (= 1280*4)
+    ratio:     4x row-stride mismatch
+
+Same 4x signature as the original P618-124 corruption, now on NewPipe's
+SurfaceView instead of MIUI Video's. 1080p MIUI Video looked correct because
+that path received a real YV12 surface (P618-129). The defect is per-client:
+NewPipe and VLC request an RGBA surface, MIUI Video did not.
+
+### Earlier false leads, for the record
+
+- `No devices supporting HEVC for type: 0` was stale enumeration state in a
+  long-lived store process, not a capability gap. With a restarted store the
+  instrumentation shows `enum found /dev/video0 (type=0) fourccs: H264 VP80
+  VP90 HEVC MPG2`, and 4K HEVC then decodes.
+- VLC's 4K runs were AV1 (`dav1d-worker` threads, no AV1 hardware decoder on
+  this build); the `c2.v4l2.vp9` configure there destructed immediately.
+- NewPipe once negotiated 1280x736, so a "corrupted 4K" report was actually a
+  720p-class session. Always confirm the negotiated size before drawing
+  conclusions: `dumpsys media.metrics` width/height, and the layer w/h.
+
+### The fix (built, NOT yet verified)
+
+`scripts/v4l2-codec2/platform/patches/0001-legacy-graphics-tracker-yuv-surface.patch`
+makes the platform codec2 client request `YCBCR_420_888` from the surface when
+the client asks for `IMPLEMENTATION_DEFINED` or `RGBA_8888`, keeping the
+original format and retrying once if that dequeue is rejected. Gated by
+`persist.pipa.codec2.surface_format` (default 1; `0` restores stock).
+
+Hardening done in this session, all validated locally:
+- paths corrected to `frameworks/av/media/codec2/hal/client/` (the bare
+  `av/media/codec2` prefix could never apply in a real tree)
+- explicit `#include <ui/PixelFormat.h>` (the file used neither property_get nor
+  any PIXEL_FORMAT_* constant before this change)
+- `.gitattributes` pins `*.patch`/`*.sh` to LF so the build host gets a
+  byte-exact patch
+- workflow apply step no longer aborts under `set -e` when the reverse dry-run
+  legitimately fails on a clean tree; it now distinguishes "not applied yet",
+  "already applied", and real drift, and greps the patched file for
+  `PIXEL_FORMAT_YCBCR_420_888` before spending build time. Exercised against a
+  tree-shaped sandbox: clean apply rc=0, re-run rc=0, fallback hunk intact.
+
+Commits: 9918f98a0 (paths), 5f8e65aad (include), 783611703 (workflow).
+
+### Remaining work
+
+1. Build on the self-hosted Android 17 runner (`libcodec2_client build`,
+   labels self-hosted,linux,aosp17; needs AOSP_ROOT and AOSP_LUNCH).
+2. Install `libcodec2client_yuv.zip` as a KernelSU module, reboot.
+3. Verify on device: `dumpsys SurfaceFlinger | grep -A2 'SurfaceView.*Consumer'`
+   must show `req fmt:35` (YCbCr) instead of `req fmt:1` with a width*4 stride,
+   and 4K must look correct in NewPipe.
+4. Only then mark 4K fixed and retire the `pipa-*` diagnostic logging.
