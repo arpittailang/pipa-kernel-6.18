@@ -1,8 +1,8 @@
 diff --git a/frameworks/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp b/frameworks/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp
-index f2cf474..cfbb29e 100644
+index f2cf474..3f0f72e 100644
 --- a/frameworks/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp
 +++ b/frameworks/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp
-@@ -16,8 +16,11 @@
+@@ -16,11 +16,15 @@
  // #define LOG_NDEBUG 0
  #define LOG_TAG "LegacyGraphicsTracker"
  #include <fcntl.h>
@@ -14,7 +14,11 @@ index f2cf474..cfbb29e 100644
  #include <gui/BufferItemConsumer.h>
  #include <gui/BufferQueue.h>
  #include <gui/Surface.h>
-@@ -803,8 +806,39 @@ c2_status_t LegacyGraphicsTracker::_allocate(const std::shared_ptr<BufferCache>&
++#include <ui/PixelFormat.h>
+ #include <media/stagefright/foundation/ADebug.h>
+ #include <private/android/AHardwareBufferHelpers.h>
+ #include <vndk/hardware_buffer.h>
+@@ -803,8 +807,39 @@ c2_status_t LegacyGraphicsTracker::_allocate(const std::shared_ptr<BufferCache>&
      uint64_t outBufferAge;
      sp<Fence> fence;
  
