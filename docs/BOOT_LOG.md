@@ -3476,3 +3476,30 @@ Commits: 9918f98a0 (paths), 5f8e65aad (include), 783611703 (workflow).
    must show `req fmt:35` (YCbCr) instead of `req fmt:1` with a width*4 stride,
    and 4K must look correct in NewPipe.
 4. Only then mark 4K fixed and retire the `pipa-*` diagnostic logging.
+
+## P618-131 (surface format is state-dependent: store restart breaks it, reboot fixes it)
+
+STATUS: 4K is still NOT fixed. This is a reproducible instability, not a fix.
+
+Reproduction, same app, same file, same binary (store sha 94da100a...):
+
+| state | layer format | picture |
+|---|---|---|
+| after reboot | req fmt:842094169 (YV12), Y plane, stride:1920, 1920x1080 | correct |
+| after pkill + relaunch of the v4l2 store | req fmt:1, R/G/B/A, stride:7680, 1920x1088 | 4 vertical bands, cyan/BW |
+
+Two consecutive store restarts reproduced the broken state both times.
+Rebooting restores the correct state.
+
+Ruled out:
+- decode path: the store emits true NV12 (bytesused=3133440 = 1920x1088x1.5) in both states
+- store build: the P618-129-era binary (94da100a, no enum instrumentation) shows both states
+- enumeration/mounting: broken state still lists c2.v4l2.avc/hevc/vp8/vp9 and mounts are identical
+  (vintf=2 seccomp=2 xml=1, selection=aidl, poolmask=0xfc0000)
+- the app: the same clip plays correctly after a reboot
+
+Operational rule: DO NOT restart the v4l2 store without rebooting afterwards.
+Every earlier "corrupted for no reason" observation had a manual store restart before it.
+
+Next: test 4K on a clean boot with NO store restart, then the platform
+libcodec2_client patch (P618-130), which removes this dependence on cached state.
