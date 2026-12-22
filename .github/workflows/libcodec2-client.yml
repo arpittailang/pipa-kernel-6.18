@@ -60,18 +60,56 @@ jobs:
       - name: Apply platform patch
         if: ${{ inputs.revert_patch != '1' }}
         run: |
-          set -eu
+          # No `set -e`: the reverse pass is *expected* to fail on a clean tree,
+          # and with -e that failure would abort the step before anything is
+          # applied (the first run could never build). Failures are still fatal
+          # where they matter, via explicit checks below.
+          set -u
           TREE="${{ steps.tree.outputs.tree }}"
           PATCHDIR="$PWD/scripts/v4l2-codec2/platform/patches"
-          # Keep the tree clean: reverse any previous run, then apply fresh.
+
+          echo "=== tree: $TREE"
+          ls -d "$TREE/frameworks/av/media/codec2" >/dev/null || {
+            echo "FATAL: $TREE does not contain frameworks/av/media/codec2" >&2; exit 1; }
+
+          # 1. Undo a previous run if it is present (idempotent re-runs).
           for p in "$PATCHDIR"/*.patch; do
-            patch -p1 -R --dry-run -d "$TREE" -i "$p" >/dev/null 2>&1 \
-              && patch -p1 -R -d "$TREE" -i "$p"
+            [ -e "$p" ] || continue
+            if patch -p1 -R --dry-run -d "$TREE" -i "$p" >/dev/null 2>&1; then
+              echo "reverting $(basename "$p") from a previous run"
+              patch -p1 -R -d "$TREE" -i "$p" >/dev/null || {
+                echo "FATAL: could not revert $(basename "$p")" >&2; exit 1; }
+            else
+              echo "$(basename "$p"): not applied yet"
+            fi
           done
+
+          # 2. Apply. If it is already applied, leave it alone rather than fail.
           for p in "$PATCHDIR"/*.patch; do
-            echo "applying $(basename "$p")"
-            patch -p1 -d "$TREE" -i "$p"
+            [ -e "$p" ] || continue
+            name=$(basename "$p")
+            if patch -p1 --dry-run -d "$TREE" -i "$p" >/dev/null 2>&1; then
+              echo "applying $name"
+              patch -p1 -d "$TREE" -i "$p" || {
+                echo "FATAL: failed to apply $name" >&2; exit 1; }
+            elif patch -p1 -R --dry-run -d "$TREE" -i "$p" >/dev/null 2>&1; then
+              echo "$name: already applied, skipping"
+            else
+              echo "FATAL: $name neither applies nor is applied; tree has drifted" >&2
+              patch -p1 --dry-run -d "$TREE" -i "$p" 2>&1 | head -20 >&2
+              exit 1
+            fi
           done
+
+          # 3. Prove the change is really in the tree before spending build time.
+          if grep -q 'PIXEL_FORMAT_YCBCR_420_888' \
+               "$TREE/frameworks/av/media/codec2/hal/client/LegacyGraphicsTracker.cpp"; then
+            echo "verified: YCbCr surface change present in the tree"
+          else
+            echo "FATAL: patch applied but the expected change is absent" >&2
+            exit 1
+          fi
+
           git -C "$TREE/frameworks/av" diff --stat || true
 
       - name: Build libcodec2_client
