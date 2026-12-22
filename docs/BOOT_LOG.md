@@ -3304,3 +3304,39 @@ Evidence collected in this session that stays valid:
   own queue, not a v4l2-allocated buffer.
 - Decode itself is healthy: c2.v4l2.avc.decoder, Qin/Render steady, Drop 0,
   capture blocks NV12 at stride 1920 for 1080p.
+
+
+## P618-128 (no YUV layer exists anywhere on this build; device facts)
+
+Decisive measurement - every buffer format SurfaceFlinger knows about during
+playback (`dumpsys SurfaceFlinger`, full dump):
+
+    29  req fmt:1, fourcc/mod:875708993/0    (RGBA_8888 / AB24)
+     2  req fmt:2, fourcc/mod:875709016/360287970189639681
+
+There is not a single YCbCr layer on this device, at any resolution, from any
+app. Combined with the code evidence:
+
+- C2BqBuffer (BUFFERQUEUE pool) forwards the caller's format verbatim to
+  dequeueBuffer (vndk/platform/C2BqBuffer.cpp:617-664 -> :423), so the HAL is
+  not being silently converted.
+- Our capture blocks are logged as fmt=35 with stride 1920, yet the layer that
+  is actually composed is AB24 with stride 7680 (=1920*1088*4 for the 1088-row
+  allocation), i.e. the composed buffers are not the blocks we decode into.
+
+Interpretation: on this MIUI build the compositor only ever receives RGBA
+buffers, so writing NV12 to the SurfaceView queue cannot display correctly. The
+fix has to make RGBA (or an RGBA-converting path) appear on the composed queue,
+either by a platform-side change in libcodec2_client.so / the graphics path, or
+by an app-level GL conversion; a store-only change cannot do it.
+
+Device/build facts for anyone continuing:
+- ro.build.fingerprint Xiaomi/pipa/pipa:17/CP2A.260605.016/OS4.0.21.0.XBMCNXM:user/release-keys
+- sdk 37, release 17
+- /system/lib64/libcodec2_client.so 506904 bytes (platform, not rebuildable here)
+- /system/lib64/libstagefright_foundation.so 269456 bytes
+- module scripts versioned at scripts/v4l2-codec2/module/ (commit 0e5f1e8a0)
+
+Reminder for future sessions: this repo's shell is PowerShell; `adb shell`
+commands with quoting/sleeps must pass the correct tool timeout (a wrong
+parameter name silently falls back to 120s and kills long scripts mid-run).
