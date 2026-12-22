@@ -3535,3 +3535,42 @@ Remaining and only blocker: build the platform patch
 (scripts/v4l2-codec2/platform/patches/0001-legacy-graphics-tracker-yuv-surface.patch)
 on the self-hosted Android 17 runner. Nothing in the kernel, driver, or v4l2
 store can change the surface format the platform client requests.
+
+
+## P618-133 (store-side surface work exhausted; codec list verified good)
+
+Two store-side attempts to make clients negotiate a YCbCr surface both failed,
+and the reason is now understood rather than assumed:
+
+1. raw.pixel-format const pin (C2_PARAMKEY_PIXEL_FORMAT, YCBCR_420_888) - no change.
+2. Multi-value declaration advertising YCBCR_420_888 AND IMPLEMENTATION_DEFINED
+   via .withFields({C2F(mOutputPixelFormat, value).oneOf({pixelFormats})}),
+   matching the software VP9/AV1 decoders - also no change.
+   Store sha 109fc65e, installed and rebooted.
+
+Measured after (2), NewPipe: the layer stayed "req fmt:1, R/G/B/A, stride:3584"
+for an 864x480 stream (stride = 896*4). The client keeps requesting RGBA whatever
+the store advertises. This matches P618-127: LegacyGraphicsTracker passes its own
+format into dequeueBuffer, and BufferQueueProducer only substitutes
+mDefaultBufferFormat when that format is 0.
+
+Verified NOT broken, so no scheduling change is needed:
+- live codec list contains c2.v4l2.avc/hevc/vp8/vp9.decoder (count 8)
+- owner labels: 4 x codec2::default, 33 x codec2::software
+- 2160/3840 capability present in the list
+- android.hardware.media.c2.IComponentStore/default registered (id 45)
+
+The boot-time mediacodeclist_generator warning ("Tried to start aidl service
+IComponentStore/default as a lazy service, but was unable to") appears because the
+generator polls before service.sh starts the store at roughly boot_completed+6s.
+It re-enumerates and resolves later: the store becomes the default owner. Starting
+the store earlier from post-fs-data.sh is therefore NOT required, and was dropped
+as an optimisation with no evidence behind it.
+
+Also observed: NewPipe repeatedly negotiated 720p/480p (1280x720, 864x480) instead
+of 2160p, so several "4K is broken" reports were really low-resolution sessions.
+Always confirm the negotiated size from media.metrics and the layer w/h first.
+
+Remaining and only fix for the display corruption: the platform
+libcodec2_client.so patch (P618-130), which needs the self-hosted Android 17
+runner. Store, kernel and driver work is complete.
