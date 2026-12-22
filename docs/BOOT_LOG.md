@@ -3340,3 +3340,58 @@ Device/build facts for anyone continuing:
 Reminder for future sessions: this repo's shell is PowerShell; `adb shell`
 commands with quoting/sleeps must pass the correct tool timeout (a wrong
 parameter name silently falls back to 120s and kills long scripts mid-run).
+
+
+## P618-129 (PASS: hardware video decode displays correctly)
+
+The AB24 display corruption is fixed. The fix was NOT the platform codec2
+client: it was the venus driver.
+
+Commit: a94f6fb45, cherry-picked from mengguizzz/pipa-mainline-ack6.18
+(upstream 48273bcdae63eb58e575dabbcbd0358ac9fc3787), three hunks:
+- helpers.c: dma_buf_end_cpu_access() in venus_helper_vb2_buf_prepare() for
+  DMABUF buffers (DMA_TO_DEVICE on output, DMA_FROM_DEVICE on capture)
+- vdec.c: only reset inst->crop when S_FMT targets OUTPUT_MPLANE, so a capture
+  S_FMT no longer clobbers the firmware's crop
+- vdec.c: release the session in vdec_close() when buffers were never queued
+
+CI: pipa-build run 183 (51010935349) SUCCESS on a94f6fb45;
+ci-output 67a736e04, Image sha256 2c8df7b5...c8ca7b7f5.
+
+Deployed: repacked with magiskboot into the existing boot_b ramdisk
+(mkboot keeps kernels uncompressed, so the embedded kernel hashes raw).
+boot_b backup /data/local/tmp/boot_b_p618-129.img md5 b9e345d5...; write
+verified (md5 3ad9e1ab...). Running kernel: "#1 SMP PREEMPT Tue Dec 22
+08:34:05 UTC 2026", 6.18.68-android16-6-g3a452cfdd7ca-Elaina-4k.
+
+Evidence of the fix (1080p H.264, com.miui.video, fullscreen):
+- Before: SurfaceView layer "req fmt:1, fourcc/mod:875708993/0, planes:
+  R/G/B/A ... stride:7680 bytes" = AB24 read as 4-byte rows over 1.5 B/px
+  data -> 4x repeated columns, green/violet tint, black lower half.
+- After:  "req fmt:842094169 (0x32315659 = YV12), usage 0x933, dataspace
+  0x8810000, planes: Y 1920x1080 stride 1920 (2073600), Cb 960x540 stride 960
+  (518400), Cr 960x540 stride 960 (518400)", size 3040 KiB.
+- User confirmed: full-screen playback is correct.
+
+Why the earlier theories were wrong (kept so they are not re-chased):
+- gralloc was already ruled out by fmtprobe (fmt=35 -> real NV12 3 planes).
+- The v4l2 store was already correct: capture blocks logged fmt=35 stride 1920,
+  output pool allocatorID 18 = BUFFERQUEUE, input 19 = BLOB.
+- C2BqBuffer forwards the requested format verbatim; BufferQueueProducer only
+  applies mDefaultBufferFormat when the caller passes 0, which explained why
+  store-side and property-level overrides did nothing. Those observations were
+  accurate but not causal: the frames themselves were being prepared with stale
+  CPU cache state / the wrong crop, so the compositor path downstream simply
+  never received valid 4:2:0 content until the driver was fixed.
+
+Consequences for queued work already in the repo:
+- The self-hosted libcodec2_client patch (LegacyGraphicsTracker requesting
+  YCBCR_420_888) and its workflow are NOT needed for this fix. Keep them as an
+  unused, gated option (persist.pipa.codec2.surface_format defaults to 1, so if
+  anyone ever builds it the behaviour change is opt-out). Do not spend a
+  platform build on it unless a new defect appears.
+- All of P618-127/P618-128's BufferQueue precedence analysis remains valid as
+  background but is now superseded by this result.
+
+Next: validate 4K (HEVC Main10 and VP9) with the same layer/format check, then
+retire the diagnostic `capture block hw` log before any long-term build.
