@@ -161,7 +161,16 @@ jobs:
             exit 1
           fi
 
+          # Real build identity for BUILD_INFO. build_id.mk starts with a licence
+          # header, so reading its first line reports nothing useful; ask the
+          # build system, which is only available in this step (envsetup sourced).
+          FP="$(get_build_var BUILD_FINGERPRINT 2>/dev/null || true)"
+          BD="$(get_build_var BUILD_DISPLAY_ID 2>/dev/null || true)"
           echo "lib=$LIB" >> "$GITHUB_OUTPUT"
+          echo "fingerprint=${FP}" >> "$GITHUB_OUTPUT"
+          echo "display_id=${BD}" >> "$GITHUB_OUTPUT"
+          echo "lib_sha256=$AFTER" >> "$GITHUB_OUTPUT"
+          echo "fingerprint=${FP:-unknown} display_id=${BD:-unknown}"
           ls -l "$LIB"
           sha256sum "$LIB"
 
@@ -184,14 +193,27 @@ jobs:
           cp "$SRC/post-fs-data.sh" "$MOD/post-fs-data.sh"
           cp "$SRC/service.sh" "$MOD/service.sh"
 
-          cat > "$MOD/module.prop" <<EOF
-          id=libcodec2client_yuv
-          name=codec2 client YUV surface
-          version=$(date -u +%Y%m%d-%H%M)
-          versionCode=$(date -u +%Y%m%d%H%M)
-          author=pipa
-          description=Patched /system/lib64/libcodec2_client.so requesting a YCbCr surface for c2.v4l2 decoder output. Toggle with persist.pipa.codec2.surface_format (0 = stock behaviour).
-          EOF
+          # printf, not a heredoc: inside a YAML run block the heredoc body keeps
+          # the block's leading spaces, which ships module.prop with indented
+          # "          id=..." keys that KernelSU will not parse.
+          {
+            printf 'id=libcodec2client_yuv\n'
+            printf 'name=codec2 client YUV surface\n'
+            printf 'version=%s\n' "$(date -u +%Y%m%d-%H%M)"
+            printf 'versionCode=%s\n' "$(date -u +%Y%m%d%H%M)"
+            printf 'author=pipa\n'
+            printf 'description=Patched /system/lib64/libcodec2_client.so requesting a YCbCr surface for c2.v4l2 decoder output. Toggle with persist.pipa.codec2.surface_format (0 = stock behaviour).\n'
+          } > "$MOD/module.prop"
+
+          # Refuse to ship a malformed module.prop (leading space or missing key).
+          if grep -qE '^[[:space:]]' "$MOD/module.prop" || \
+             ! grep -qx 'id=libcodec2client_yuv' "$MOD/module.prop"; then
+            echo "FATAL: module.prop is malformed" >&2
+            cat -A "$MOD/module.prop" >&2
+            exit 1
+          fi
+          echo "=== module.prop"
+          cat "$MOD/module.prop"
           chmod 755 "$MOD/post-fs-data.sh" "$MOD/service.sh"
           ( cd out-module && zip -qr ../libcodec2client_yuv.zip libcodec2client_yuv )
           sha256sum libcodec2client_yuv.zip
@@ -223,8 +245,12 @@ jobs:
             echo "lunch: ${{ inputs.lunch_target }}"
             echo "patch applied: ${{ inputs.revert_patch != '1' }}"
             echo "built: $(date -u +%FT%TZ)"
-            echo "fingerprint: $(cat "${{ steps.tree.outputs.tree }}/build/make/core/build_id.mk" 2>/dev/null | head -1)"
+            echo "fingerprint: ${{ steps.build.outputs.fingerprint }}"
+            echo "display id: ${{ steps.build.outputs.display_id }}"
+            echo "library sha256: ${{ steps.build.outputs.lib_sha256 }}"
           } > BUILD_INFO.txt
+          echo "=== BUILD_INFO.txt"
+          cat BUILD_INFO.txt
           sha256sum libcodec2_client.so libcodec2client_yuv.zip > SHA256SUMS
           git add -A
           git commit -m "codec2 client build ${{ github.run_id }}"
