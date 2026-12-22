@@ -131,13 +131,18 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
-          git config user.name  "pipa-ci"
-          git config user.email "pipa-ci@users.noreply.github.com"
+          git config --global user.name  "pipa-ci"
+          git config --global user.email "pipa-ci@users.noreply.github.com"
           WORK="$(mktemp -d)"
-          git clone --depth 1 --branch codec2-client-output \
-            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$WORK" \
-            || { mkdir -p "$WORK"; cd "$WORK"; git init; git checkout -b codec2-client-output; }
+
+          # Clone the source branch (always exists) so the temp repo has a valid
+          # origin. Cloning the output branch directly would fail on the first
+          # ever run, before that branch exists.
+          git clone --depth 1 \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$WORK"
           cd "$WORK"
+          git checkout --orphan codec2-client-output
+          git rm -rf --quiet . || true
           rm -f libcodec2_client.so libcodec2client_yuv.zip SHA256SUMS BUILD_INFO.txt
           cp "${{ steps.build.outputs.lib }}" libcodec2_client.so
           cp "$GITHUB_WORKSPACE/libcodec2client_yuv.zip" .
@@ -152,7 +157,9 @@ jobs:
           sha256sum libcodec2_client.so libcodec2client_yuv.zip > SHA256SUMS
           git add -A
           git commit -m "codec2 client build ${{ github.run_id }}"
-          git push origin codec2-client-output
+          # The output branch only holds build products, so it is replaced each
+          # run rather than accumulating history.
+          git push --force origin codec2-client-output
 
       - name: Upload build log on failure
         if: failure()
