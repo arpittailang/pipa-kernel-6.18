@@ -1,0 +1,161 @@
+name: libcodec2_client build (self-hosted AOSP tree)
+
+# Builds a patched /system/lib64/libcodec2_client.so on a self-hosted runner that
+# already owns a checked-out Android 17 tree, then publishes the library plus a
+# ready-to-flash KernelSU overlay module to the `codec2-client-output` branch.
+# Fetch results with:  git fetch origin codec2-client-output
+#
+# Required runner labels: [self-hosted, linux, aosp17]
+# Required runner environment:
+#   AOSP_ROOT   absolute path of the Android 17 tree (has build/envsetup.sh)
+#   AOSP_LUNCH  lunch target, e.g. aosp_pipa-userdebug  (default: aosp_pipa-userdebug)
+#
+# The runner is expected to keep the tree in sync itself (`repo sync`). This
+# workflow never downloads sources; it only applies patches, builds and packages.
+
+on:
+  workflow_dispatch:
+    inputs:
+      lunch_target:
+        description: lunch target inside the AOSP tree
+        required: false
+        default: aosp_pipa-userdebug
+      revert_patch:
+        description: Set to 1 to build WITHOUT the YUV-surface patch (control build)
+        required: false
+        default: "0"
+
+concurrency:
+  group: libcodec2-client-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: [self-hosted, linux, aosp17]
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve AOSP tree
+        id: tree
+        run: |
+          set -eu
+          TREE="${AOSP_ROOT:-}"
+          if [ -z "$TREE" ]; then
+            echo "AOSP_ROOT is not set on this runner" >&2
+            exit 1
+          fi
+          if [ ! -f "$TREE/build/envsetup.sh" ]; then
+            echo "no build/envsetup.sh under $TREE" >&2
+            exit 1
+          fi
+          echo "tree=$TREE" >> "$GITHUB_OUTPUT"
+          echo "Using AOSP tree: $TREE"
+
+      - name: Apply platform patch
+        if: ${{ inputs.revert_patch != '1' }}
+        run: |
+          set -eu
+          TREE="${{ steps.tree.outputs.tree }}"
+          PATCHDIR="$PWD/scripts/v4l2-codec2/platform/patches"
+          # Keep the tree clean: reverse any previous run, then apply fresh.
+          for p in "$PATCHDIR"/*.patch; do
+            patch -p1 -R --dry-run -d "$TREE" -i "$p" >/dev/null 2>&1 \
+              && patch -p1 -R -d "$TREE" -i "$p"
+          done
+          for p in "$PATCHDIR"/*.patch; do
+            echo "applying $(basename "$p")"
+            patch -p1 -d "$TREE" -i "$p"
+          done
+          git -C "$TREE/frameworks/av" diff --stat || true
+
+      - name: Build libcodec2_client
+        id: build
+        run: |
+          set -eu
+          TREE="${{ steps.tree.outputs.tree }}"
+          LUNCH="${{ inputs.lunch_target }}"
+          cd "$TREE"
+          # shellcheck disable=SC1091
+          source build/envsetup.sh
+          lunch "$LUNCH"
+          m libcodec2_client 2>&1 | tee /tmp/libcodec2_client_build.log
+          LIB="$(find "$OUT" -name 'libcodec2_client.so' -path '*lib64*' | head -1)"
+          if [ -z "$LIB" ]; then
+            echo "libcodec2_client.so not found under $OUT" >&2
+            exit 1
+          fi
+          echo "lib=$LIB" >> "$GITHUB_OUTPUT"
+          ls -l "$LIB"
+          sha256sum "$LIB"
+
+      - name: Assemble KernelSU overlay module
+        run: |
+          set -eu
+          LIB="${{ steps.build.outputs.lib }}"
+          SRC="$PWD/scripts/v4l2-codec2/platform/module"
+          MOD="out-module/libcodec2client_yuv"
+          rm -rf out-module && mkdir -p "$MOD/system/lib64" "$MOD/files"
+
+          cp "$LIB" "$MOD/system/lib64/libcodec2_client.so"
+          # Sidecar hash: post-fs-data.sh refuses to mount a library that does
+          # not match, so a truncated copy can never replace a system library.
+          sha256sum "$MOD/system/lib64/libcodec2_client.so" \
+            | sed 's# .*/#  #' > "$MOD/files/libcodec2_client.so.sha256"
+          cat "$MOD/files/libcodec2_client.so.sha256"
+
+          # Use the reviewed scripts verbatim rather than regenerating them here.
+          cp "$SRC/post-fs-data.sh" "$MOD/post-fs-data.sh"
+          cp "$SRC/service.sh" "$MOD/service.sh"
+
+          cat > "$MOD/module.prop" <<EOF
+          id=libcodec2client_yuv
+          name=codec2 client YUV surface
+          version=$(date -u +%Y%m%d-%H%M)
+          versionCode=$(date -u +%Y%m%d%H%M)
+          author=pipa
+          description=Patched /system/lib64/libcodec2_client.so requesting a YCbCr surface for c2.v4l2 decoder output. Toggle with persist.pipa.codec2.surface_format (0 = stock behaviour).
+          EOF
+          chmod 755 "$MOD/post-fs-data.sh" "$MOD/service.sh"
+          ( cd out-module && zip -qr ../libcodec2client_yuv.zip libcodec2client_yuv )
+          sha256sum libcodec2client_yuv.zip
+          ls -l libcodec2client_yuv.zip
+
+      - name: Publish to codec2-client-output branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          git config user.name  "pipa-ci"
+          git config user.email "pipa-ci@users.noreply.github.com"
+          WORK="$(mktemp -d)"
+          git clone --depth 1 --branch codec2-client-output \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$WORK" \
+            || { mkdir -p "$WORK"; cd "$WORK"; git init; git checkout -b codec2-client-output; }
+          cd "$WORK"
+          rm -f libcodec2_client.so libcodec2client_yuv.zip SHA256SUMS BUILD_INFO.txt
+          cp "${{ steps.build.outputs.lib }}" libcodec2_client.so
+          cp "$GITHUB_WORKSPACE/libcodec2client_yuv.zip" .
+          {
+            echo "commit: ${{ github.sha }}"
+            echo "run: ${{ github.run_id }}"
+            echo "lunch: ${{ inputs.lunch_target }}"
+            echo "patch applied: ${{ inputs.revert_patch != '1' }}"
+            echo "built: $(date -u +%FT%TZ)"
+            echo "fingerprint: $(cat "${{ steps.tree.outputs.tree }}/build/make/core/build_id.mk" 2>/dev/null | head -1)"
+          } > BUILD_INFO.txt
+          sha256sum libcodec2_client.so libcodec2client_yuv.zip > SHA256SUMS
+          git add -A
+          git commit -m "codec2 client build ${{ github.run_id }}"
+          git push origin codec2-client-output
+
+      - name: Upload build log on failure
+        if: failure()
+        run: |
+          ls -l /tmp/libcodec2_client_build.log || true
+          tail -200 /tmp/libcodec2_client_build.log || true
