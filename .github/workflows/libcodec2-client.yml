@@ -115,19 +115,52 @@ jobs:
       - name: Build libcodec2_client
         id: build
         run: |
-          set -eu
+          # No `set -u`: AOSP's envsetup.sh/lunch reference unset variables and
+          # abort under nounset. pipefail is required so a failed `m` cannot be
+          # masked by a successful `tee`, which would otherwise let a stale
+          # library get packaged and published as if the build had succeeded.
+          set -o pipefail
           TREE="${{ steps.tree.outputs.tree }}"
           LUNCH="${{ inputs.lunch_target }}"
+          LOG=/tmp/libcodec2_client_build.log
           cd "$TREE"
+
           # shellcheck disable=SC1091
           source build/envsetup.sh
-          lunch "$LUNCH"
-          m libcodec2_client 2>&1 | tee /tmp/libcodec2_client_build.log
-          LIB="$(find "$OUT" -name 'libcodec2_client.so' -path '*lib64*' | head -1)"
-          if [ -z "$LIB" ]; then
-            echo "libcodec2_client.so not found under $OUT" >&2
+          lunch "$LUNCH" || { echo "FATAL: lunch $LUNCH failed" >&2; exit 1; }
+
+          # Record pre-existing state so a no-op "success" cannot masquerade as
+          # a fresh build.
+          OUT_REL="$(get_build_var PRODUCT_OUT 2>/dev/null || true)"
+          [ -n "$OUT_REL" ] || { echo "FATAL: no PRODUCT_OUT after lunch" >&2; exit 1; }
+          echo "PRODUCT_OUT=$OUT_REL"
+          BEFORE=""
+          [ -f "$OUT_REL/lib64/libcodec2_client.so" ] && \
+            BEFORE=$(sha256sum "$OUT_REL/lib64/libcodec2_client.so" | cut -d' ' -f1)
+          echo "before=${BEFORE:-absent}"
+
+          m libcodec2_client 2>&1 | tee "$LOG"
+          build_rc=${PIPESTATUS[0]}
+          if [ "$build_rc" -ne 0 ]; then
+            echo "FATAL: m libcodec2_client exited $build_rc" >&2
+            tail -80 "$LOG" >&2
+            exit "$build_rc"
+          fi
+
+          LIB="$TREE/$OUT_REL/lib64/libcodec2_client.so"
+          [ -f "$LIB" ] || {
+            echo "FATAL: $LIB missing after a successful build" >&2
+            find "$TREE" -name 'libcodec2_client.so' -path '*lib64*' | head -5 >&2
+            exit 1
+          }
+
+          AFTER=$(sha256sum "$LIB" | cut -d' ' -f1)
+          echo "after=$AFTER"
+          if [ -n "$BEFORE" ] && [ "$BEFORE" = "$AFTER" ]; then
+            echo "FATAL: library hash unchanged - the patch did not affect the build" >&2
             exit 1
           fi
+
           echo "lib=$LIB" >> "$GITHUB_OUTPUT"
           ls -l "$LIB"
           sha256sum "$LIB"
