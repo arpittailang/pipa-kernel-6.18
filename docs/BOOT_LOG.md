@@ -3503,3 +3503,35 @@ Every earlier "corrupted for no reason" observation had a manual store restart b
 
 Next: test 4K on a clean boot with NO store restart, then the platform
 libcodec2_client patch (P618-130), which removes this dependence on cached state.
+## P618-132 (4K decode confirmed at 3840x2176; corruption is only the surface format)
+
+NewPipe, clean boot, empty-cache fix installed (store sha 8c471054...), VP9 4K:
+
+    decoder    c2.v4l2.vp9.decoder
+    resolution 3840x2176
+    output     bytesused=12533760  (= 3840*2176*1.5, exact NV12)
+    surface    req fmt:1, R/G/B/A, stride:15360  (= 3840*4)
+    frames     advancing (1740 -> 4290+ across sessions)
+
+So 4K hardware decode is PROVEN WORKING at true 4K. The visible artefact is
+purely the surface format: the compositor reads 4-byte pixels out of
+1.5-byte-per-pixel rows, giving 4 vertical bands + cyan/BW. The ratio scales
+with resolution (1280x736 -> stride 5120; 3840x2176 -> stride 15360), which is
+exactly the signature of a stride mismatch and not a decode defect.
+
+Also fixed this session (empty-cache self-heal, store sha 8c471054):
+V4L2Device::getDeviceInfosForType cached an EMPTY device list when enumeration
+first ran before the venus nodes existed, so every later request failed with
+"No devices supporting H264/HEVC" for the life of the process. It now
+re-enumerates instead of trusting an empty cache. That removed the
+MediaCodec start failures (Failed to create V4L2Decoder, CodecException at
+native_start) and is why 4K now plays at all.
+
+Measurement note: the venus IRQ counter in /proc/interrupts reads static even
+while decode is demonstrably running, so it is NOT a usable hardware-activity
+signal on this kernel. Use the pipa-decode frame counters instead.
+
+Remaining and only blocker: build the platform patch
+(scripts/v4l2-codec2/platform/patches/0001-legacy-graphics-tracker-yuv-surface.patch)
+on the self-hosted Android 17 runner. Nothing in the kernel, driver, or v4l2
+store can change the surface format the platform client requests.
