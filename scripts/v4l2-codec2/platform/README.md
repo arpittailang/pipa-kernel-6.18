@@ -90,20 +90,51 @@ Fetch the artifact branch (no auth needed for a public repo):
     git fetch origin codec2-client-output
     git show FETCH_HEAD:SHA256SUMS
 
-Then either install the zip as a KernelSU module (Modules → Install from storage)
-or push the library by hand:
+Install **only** through the KernelSU manager (Modules → Install from storage).
 
-    adb push libcodec2_client.so /data/local/tmp/
-    adb shell su -c 'cp /data/local/tmp/libcodec2_client.so /data/adb/modules/libcodec2client_yuv/system/lib64/'
-    adb shell su -c 'chown root:root /data/adb/modules/libcodec2client_yuv/system/lib64/libcodec2_client.so'
-    adb shell su -c 'chmod 644 /data/adb/modules/libcodec2client_yuv/system/lib64/libcodec2_client.so'
-    adb shell su -c 'chcon u:object_r:system_lib_file:s0 /data/adb/modules/libcodec2client_yuv/system/lib64/libcodec2_client.so'
-    adb reboot
+Do **not** adb-push the library into `/data/adb/modules/libcodec2client_yuv/system/`.
+This device already uses `meta-overlayfs`, which copies each module's partition
+directories into a ext4 image (`/data/adb/modules/meta-overlayfs/modules.img`) at
+install time and mounts it as
+`lowerdir=/data/adb/modules/meta-overlayfs/mnt/<module>/system:/system`.
+Files adb-pushed afterwards never enter that image, so the overlay silently
+ignores them and the module appears to "do nothing":
 
-The module's `post-fs-data.sh` re-checks the sha256 sidecar, relabels the copy and
-bind-mounts it over `/system/lib64/libcodec2_client.so`, so the replacement also
-works where the overlay is inactive. It refuses to mount anything that does not
-match the sidecar — a truncated library must never shadow a system one.
+    # verified on device (P618-131)
+    lowerdir=/data/adb/modules/meta-overlayfs/mnt/pipa_pen_keyboard_hyperos_fix/system:/system
+
+The manager-driven install is what puts the library into the image. The module's
+`post-fs-data.sh` additionally re-checks the sha256 sidecar, relabels the copy and
+bind-mounts it over `/system/lib64/libcodec2_client.so`, which covers setups where
+the overlay is not active. It refuses to mount anything that does not match the
+sidecar — a truncated library must never shadow a system one.
+
+### Why this module can bootloop, and how to recover
+
+`/system/lib64/libcodec2_client.so` is mapped by 106 processes on this build,
+**including `system_server`**. The overlay replaces it at boot, before any module
+script runs, so:
+
+* the sha256 guard in `post-fs-data.sh` does **not** protect the overlay path
+* an ABI-incompatible or crashing build takes `system_server` down and loops —
+  the same failure class as P618-125
+
+Recovery, in order:
+
+1. KernelSU safe mode (hold **volume-down** while booting) disables all modules.
+2. From a shell with root:
+   `touch /data/adb/modules/libcodec2client_yuv/disable` then reboot.
+3. If the device still loops, add `skip_mount` inside the module directory so the
+   content is left under `/data/adb/modules` instead of the image:
+   `touch /data/adb/modules/libcodec2client_yuv/skip_mount`
+4. Last resort: restore the stock library from the OTA image or a previous
+   `libcodec2_client.so` backup taken before the first install.
+
+**Before the first install, save the stock library:**
+
+    adb shell su -c 'cp /system/lib64/libcodec2_client.so /sdcard/stock_libcodec2_client.so'
+
+That single file is what makes the risky step reversible.
 
 ## 5. Verify
 
